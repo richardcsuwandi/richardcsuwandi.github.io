@@ -16,7 +16,7 @@
   venue: '<a href="https://luma.com/8po3irq5" target="_blank" rel="noopener noreferrer">Cohere Labs Open Science Community</a>'
   slides: cohere_open_science_slides.pdf
   thumbnail: cohere_open_science.jpg
-  recording:
+  recording: https://youtu.be/0TNus9K7MIg
 
 - date: "October 14, 2026"
   sort_date: 2026-10-14
