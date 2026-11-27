@@ -3,7 +3,7 @@ layout: page
 permalink: /research/
 title: Research
 description: >-
-  I develop **adaptive inductive biases for data-efficient optimization and discovery**: assumptions that can be learned from limited data, revised during search, and proposed by open-ended search.
+  I develop **adaptive inductive biases for data-efficient optimization and discovery**. These are assumptions that open-ended search can propose, optimization can revise, and limited data can fit.
 nav: true
 nav_order: 0
 ---
@@ -140,17 +140,46 @@ nav_order: 0
 <script src="{{ '/assets/js/gp-separator.js' | relative_url }}"></script>
 
 
-**How can a learning system use limited data and computation effectively when its modeling assumptions may need to change?**
+**How can a learning system use limited data and computation well when its modeling assumptions may need to change?**
 {: .no-readmore }
 
-I study this through **inductive bias**, the assumptions that make some patterns easier to learn than others. A kernel sets which inputs count as similar, how observations constrain unseen points, and where uncertainty sends the next experiment. Two flexible models can still disagree about a small dataset, because one makes the useful pattern cheap and the other makes it expensive. My PhD thesis makes these choices [efficient to fit](#efficient-learning), [revisable during optimization](#adaptive-optimization), and [open to discovery](#open-ended-model-discovery).
+I study this through **inductive bias**, the assumptions that make some patterns easier to learn than others. A kernel is a clear example. It sets which inputs count as similar, how observations constrain unseen points, and where uncertainty sends the next experiment. Two flexible models can disagree on a small dataset, because one makes the useful pattern cheap to learn and the other makes it expensive. My PhD thesis asks how to [discover these assumptions](#open-ended-model-discovery), [revise them during optimization](#adaptive-optimization), and [fit them efficiently](#efficient-learning).
 {: .no-readmore }
+
+## Open-ended model discovery
+
+A search can only use an assumption that it is able to propose. My most developed work on this question uses language models and coding agents to propose kernels.
+
+[CAKE](#suwandi2025cake) puts kernel design inside the Bayesian optimization loop. A language model proposes and revises kernel compositions from the task description and the data seen so far. Each candidate is ranked by how well it fits and by the experiments it would recommend.
+
+[Kernel Autoresearch (Kernaut)](#suwandi2026kernaut) extends this from compositions to programs and treats kernel design as open-ended model discovery. Coding agents write kernels as code. Construction contracts make sure that every accepted program is a valid kernel, and a quality-diversity archive keeps high-performing kernels whose behavior differs. As a result, the search keeps a varied set of strong designs instead of a single one.
+
+The same idea applies when an agent proposes a whole workflow instead of a kernel. [LLM4Chip-R1](#li2026llm4chip) has a language model write and debug electromagnetic simulation code and configure the optimizer, so users without photonics expertise can build inverse-design pipelines for photonic-crystal surface-emitting lasers.
+
+<div class="publications research-pubs">
+{% bibliography --group_by none --query @*[key=suwandi2025cake]* %}
+{% bibliography --group_by none --query @*[key=suwandi2026kernaut]* %}
+{% bibliography --group_by none --query @*[key=li2026llm4chip]* %}
+</div>
+
+## Adaptive optimization
+
+When each evaluation is expensive, the inductive bias also decides which point to query next. [GRAPE](#suwandi2026grape) targets high-dimensional black-box search, including adversarial attacks and LLM prompt optimization. It first reduces uncertainty about the local gradient, then picks the direction with the largest expected decrease conditional on descent. This matters because a step that is almost sure to descend can still be too small to justify the query.
+
+[Q-exponential Bayesian optimization](#suwandi2026qed) keeps a closed-form acquisition function and adds a shape parameter that sets how heavily large deviations are weighted. On beamformer and adaptive-filter tuning, the heavier tail improves the search under impulsive outliers.
+
+In ongoing work on **Multiverse Bayesian Optimization (MvBO)**, I ask how a finite representation budget should be shared across complementary kernels whose features are fitted jointly. Which useful directions survive that budget, and how does the structure that is left out change later optimization?
+
+<div class="publications research-pubs">
+{% bibliography --group_by none --query @*[key=suwandi2026grape]* %}
+{% bibliography --group_by none --query @*[key=suwandi2026qed]* %}
+</div>
 
 ## Efficient learning
 
-Fitting the bias has to stay cheap enough to leave budget for experiments. [Grid spectral mixture kernels](#suwandi2022gaussian) give multidimensional covariance a structured spectrum. [SLIM-KL](#suwandi2023gaussian) uses the sparsity of those weights so agents can fit a kernel while raw data stays local. [ZAP](#suwandi2026breaking) estimates a full hyperparameter gradient from two loss evaluations, however many parameters there are.
+Fitting the bias must stay cheap enough to leave budget for experiments. [Grid spectral mixture kernels](#suwandi2022gaussian) give multidimensional covariance a structured spectrum. [SLIM-KL](#suwandi2023gaussian) uses the sparsity of those weights, so agents can fit a kernel while raw data stays local. [ZAP](#suwandi2026breaking) estimates the full hyperparameter gradient from two loss evaluations, however many parameters there are.
 
-The same interest in computational structure shows up outside kernels. [FedMAvg](#wang2021demystifying) pairs alternating minimization with model averaging for communication-efficient federated matrix factorization. [MIMOMamba](#li2026mimomamba) uses a matrix polynomial so a state-space model can mix channels and still train in linear time.
+The same interest in computational structure appears outside kernels. [FedMAvg](#wang2021demystifying) pairs alternating minimization with model averaging for communication-efficient federated matrix factorization. [MIMOMamba](#li2026mimomamba) uses a matrix polynomial, so a state-space model can mix channels and still train in linear time.
 
 <div class="publications research-pubs">
 {% bibliography --group_by none --query @*[key=suwandi2022gaussian]* %}
@@ -160,39 +189,13 @@ The same interest in computational structure shows up outside kernels. [FedMAvg]
 {% bibliography --group_by none --query @*[key=li2026mimomamba]* %}
 </div>
 
-## Adaptive optimization
-
-When each evaluation is expensive, the bias also chooses the next query. [GRAPE](#suwandi2026grape) first reduces uncertainty about a local gradient, then picks the direction with the largest expected decrease conditional on descent. The target is high-dimensional black-box search, including adversarial attacks and LLM prompt optimization, where a step that is almost sure to descend can still be too small to justify the query.
-
-[Q-exponential Bayesian optimization](#suwandi2026qed) keeps a closed-form acquisition and uses a shape parameter to set how heavily large deviations are weighted. On beamformer and adaptive-filter tuning, the heavier tail improves the search under impulsive outliers.
-
-In ongoing work on **Multiverse Bayesian Optimization (MvBO)**, I study how a finite representation budget should be shared across complementary kernels whose features are fitted jointly. The question is which useful directions survive that budget, and how the structure left out changes later optimization.
-
-<div class="publications research-pubs">
-{% bibliography --group_by none --query @*[key=suwandi2026grape]* %}
-{% bibliography --group_by none --query @*[key=suwandi2026qed]* %}
-</div>
-
-## Open-ended model discovery
-
-A search can only use an assumption it is able to propose. [CAKE](#suwandi2025cake) puts kernel structure inside the optimization loop. A language model proposes and revises compositions from the task and the data so far, and each candidate is ranked by fit and by the experiments it would recommend.
-
-[Kernel Autoresearch (Kernaut)](#suwandi2026kernaut) treats kernel design as open-ended model discovery. Coding agents write kernels as programs. Construction contracts keep every accepted program a valid kernel, and a quality-diversity archive retains high-performing kernels whose behavior differs.
-
-The same idea applies when the thing an agent proposes is a whole workflow. [LLM4Chip-R1](#li2026llm4chip) has a language model write and debug electromagnetic simulation code and configure the optimizer, so users without photonics expertise can build inverse-design pipelines for photonic-crystal surface-emitting lasers. 
-<div class="publications research-pubs">
-{% bibliography --group_by none --query @*[key=suwandi2025cake]* %}
-{% bibliography --group_by none --query @*[key=suwandi2026kernaut]* %}
-{% bibliography --group_by none --query @*[key=li2026llm4chip]* %}
-</div>
-
 ## Prediction under interaction
 
-An approximate universal predictor is trained under one policy and then used to plan under another. [Approximate Universal Prediction under Interaction](#suwandi2026universal) asks which error guarantees survive that change. The transfer coefficient factors into a policy likelihood ratio and the task evidence available before each prediction, so a rare task and a rarely visited action branch can compound. Inside one fixed universal mixture, excess prediction error of order κη 2^K(μ) is sharp, and for bounded returns the value error is the probability of a poorly covered branch plus a square-root term in the training KL budget.
+An approximate universal predictor is trained under one policy and then used to plan under another. [Approximate Universal Prediction under Interaction](#suwandi2026universal) asks which error guarantees survive that change. The transfer coefficient factors into a policy likelihood ratio and the task evidence available before each prediction, so a rare task and a rarely visited action branch can compound. Within one fixed universal mixture, excess prediction error of order κη 2^K(μ) is sharp. For bounded returns, the value error is the probability of a poorly covered branch plus a square-root term in the training KL budget.
 
 <div class="publications research-pubs">
 {% bibliography --group_by none --query @*[key=suwandi2026universal]* %}
 </div>
 
-What a model treats as cheap to learn, how fast that preference can be fitted, and which alternatives search can propose, decide what limited data can teach. I combine algorithm design, mathematical analysis, and empirical evaluation. If this overlaps with your interests, [email me](mailto:{{ site.email | encode_email }})!
+Three things decide what limited data can teach. They are which alternatives search can propose, what a model treats as cheap to learn, and how fast that preference can be fitted. I combine algorithm design, mathematical analysis, and empirical evaluation. If this overlaps with your interests, [email me](mailto:{{ site.email | encode_email }})!
 {: .no-readmore }
