@@ -179,13 +179,11 @@ A search can only use an assumption it is able to propose. [CAKE](#suwandi2025ca
 
 [Kernel Autoresearch (Kernaut)](#suwandi2026kernaut) treats kernel design as open-ended model discovery. Coding agents write kernels as programs. Construction contracts keep every accepted program a valid kernel, and a quality-diversity archive retains high-performing kernels whose behavior differs.
 
-Kernels found this way transfer to optimization, forecasting, and scientific tasks withheld from search, with no further language-model calls. I study what those programs preserve, which symmetries they favor, and when a bias found on one family of tasks still helps on another.
-
-Kernaut is the kernel case of a broader question I work on with the [AIDDA Institute](https://algorithmdiscovery.org/): open-ended algorithm and model discovery, where agents propose candidates and the result has to hold on problems the search did not see.
-
+The same idea applies when the thing an agent proposes is a whole workflow. [LLM4Chip-R1](#li2026llm4chip) has a language model write and debug electromagnetic simulation code and configure the optimizer, so users without photonics expertise can build inverse-design pipelines for photonic-crystal surface-emitting lasers. 
 <div class="publications research-pubs">
 {% bibliography --group_by none --query @*[key=suwandi2025cake]* %}
 {% bibliography --group_by none --query @*[key=suwandi2026kernaut]* %}
+{% bibliography --group_by none --query @*[key=li2026llm4chip]* %}
 </div>
 
 ## Prediction under interaction

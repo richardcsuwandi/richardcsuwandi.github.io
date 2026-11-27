@@ -103,6 +103,22 @@
 }
 
 
+@article{li2026llm4chip,
+  home={7},
+  author_limit={4},
+  title={LLM4Chip-R1: LLM-Guided Construction of Inverse-Design Workflows for PCSEL Optimization},
+  author={Li, Renjie and Zhang, Ceyao and Mao, Sixuan and Suwandi, Richard Cornelius and Zhou, Xiyuan and Gu, Shangding and Li, Ke and Yin, Feng and Theodoridis, Sergios and Zhang, Zhaoyu},
+  journal={IEEE Journal of Selected Topics in Quantum Electronics},
+  year={2026},
+  preview={llm4chip.png},
+  subtitle = {true},
+  paper={https://ieeexplore.ieee.org/abstract/document/11802856},
+  tldr={Building photonic inverse-design workflows takes deep domain expertise. LLM4Chip-R1 has an LLM write and debug the simulation code and configure the optimizer, and users built working pipelines in 80% of attempts without manual coding, reaching a PCSEL with a 10× higher Q-factor.},
+  open_question={The LLM turns a user's intent into simulation and optimization code that runs in most attempts, but code that runs is not necessarily physically correct. Deriving how to verify that a generated simulation setup is physically valid, and that the discovered PCSEL design holds up beyond the cases tested, remains open.},
+  abstract={Artificial intelligence (AI) has advanced semiconductor device design, but constructing simulation and optimization workflows still requires substantial domain expertise. We introduce LLM4Chip-R1, a large language model (LLM) framework for human-supervised construction of photonic inverse-design workflows. The LLM generates and debugs electromagnetic simulation code, configures reinforcement learning (RL) optimizers, and assists with workflow execution. Five users of varying experience built executable simulation–optimization pipelines in 32 of 40 attempts (80%) without manual coding. Applied to photonic-crystal surface-emitting lasers (PCSELs), the framework discovers a PCSEL candidate with a Q-factor of 37,000, 10× higher than the initial design, and normalized radiation loss nearly 18× lower. Substituting Bayesian optimization (BO) for RL improved the observed Q–wavelength tradeoff in repeated runs, demonstrating support for different optimizers. A fine-tuned vision–language model (VLM) showed preliminary prediction accuracy for wavelength, divergence angle, and beam quality on 40 unseen devices. These results demonstrate that LLMs can assist in constructing and operating photonic inverse-design workflows and motivate further evaluation of their physical validity, reproducibility, and generalizability.}
+}
+
+
 @inproceedings{suwandi2026breaking,
   home={4},
   title={Breaking the Curse of Dimensionality in Gaussian Process Training With Zeroth-Order Adaptive Perturbation},

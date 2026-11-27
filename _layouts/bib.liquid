@@ -18,8 +18,9 @@
       <div class="publication-authors">
         {% assign author_array_size = entry.author_array | size %}
         {% assign author_array_limit = author_array_size %}
-        {% if site.max_author_limit and author_array_size > site.max_author_limit %}
-          {% assign author_array_limit = site.max_author_limit %}
+        {% assign max_authors = entry.author_limit | default: site.max_author_limit | plus: 0 %}
+        {% if max_authors > 0 and author_array_size > max_authors %}
+          {% assign author_array_limit = max_authors %}
         {% endif %}
         {%- assign more_authors = author_array_size | minus: author_array_limit -%}
 
