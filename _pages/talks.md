@@ -47,7 +47,7 @@ nav_order: 4
   {% if talk.poster %}
     {% assign poster_href = '/assets/pdf/' | append: talk.poster | relative_url %}
   {% endif %}
-  {% assign thumb_href = slides_href | default: poster_href %}
+  {% assign thumb_href = slides_href | default: poster_href | default: talk.recording %}
 
 <div class="blog-post-card-horizontal paper-card talk-card mb-4"{% if talk.id %} id="{{ talk.id }}"{% endif %}>
   <div class="paper-card-main">
@@ -84,7 +84,7 @@ nav_order: 4
     </div>
 
     {% if talk.thumbnail %}
-      <a class="paper-card-figure talk-thumb" href="{{ thumb_href }}" target="_blank" rel="noopener noreferrer" aria-label="Open {% if slides_href %}slides{% else %}poster{% endif %} for {{ talk.title | escape }}">
+      <a class="paper-card-figure talk-thumb" href="{{ thumb_href }}" target="_blank" rel="noopener noreferrer" aria-label="Open {% if slides_href %}slides{% elsif poster_href %}poster{% else %}recording{% endif %} for {{ talk.title | escape }}">
         <img src="{{ '/assets/img/talks/thumbs/' | append: talk.thumbnail | relative_url }}" alt="" class="paper-thumbnail" loading="lazy">
       </a>
     {% endif %}

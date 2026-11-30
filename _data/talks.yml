@@ -2,6 +2,15 @@
 # Used by: _pages/talks.md
 # thumbnail: a file in assets/img/talks/thumbs/, made with scripts/talk_thumbnail.sh
 
+- date: "November 27, 2026"
+  sort_date: 2026-11-27
+  id: apac-devfest-2026
+  title: "Can AI Agents Discover New Scientific Models?"
+  venue: '<a href="https://gdg.community.dev/events/details/google-gdg-ai-for-science-australia-presents-apac-ai-for-science-devfest/" target="_blank" rel="noopener noreferrer">APAC AI for Science DevFest</a>, Google Researcher Groups (Virtual)'
+  slides: apac_devfest2026_slides.pdf
+  thumbnail: apac_devfest2026.jpg
+  recording: https://youtu.be/fHRrAPM2pDM
+
 - date: "November 14, 2026"
   sort_date: 2026-11-14
   title: "Kernel Autoresearch for Open-Ended Model Discovery"
