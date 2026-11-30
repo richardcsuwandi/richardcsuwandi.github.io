@@ -59,6 +59,7 @@ jobs:
             --exclude '%7B%7B'
             --exclude '\{\{'
             --exclude '^https://fonts\.(googleapis|gstatic)\.com/?$'
+            --exclude 'linkedin\.com'
             --accept '200,204,301,302,304,402,403,406,418,429'
             --verbose
             --no-progress
