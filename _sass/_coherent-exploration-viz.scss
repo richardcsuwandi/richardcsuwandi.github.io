@@ -20,7 +20,7 @@
   color: var(--global-text-color);
 }
 
-html[data-theme='dark'] .cev {
+html[data-theme="dark"] .cev {
   --cev-accent-soft: rgba(104, 178, 255, 0.14);
   --cev-success: #65bd8d;
   --cev-present: #c9a94f;
@@ -89,7 +89,7 @@ html[data-theme='dark'] .cev {
   font-weight: 600;
 }
 
-.cev input[type='range'] {
+.cev input[type="range"] {
   width: 100%;
   margin: 0;
   accent-color: var(--cev-accent);
@@ -213,11 +213,21 @@ html[data-theme='dark'] .cev {
   fill: var(--cev-wrong);
 }
 
-.cev-bar[data-hypothesis='api'] { fill: var(--cev-h1); }
-.cev-bar[data-hypothesis='runtime'] { fill: var(--cev-h2); }
-.cev-bar[data-hypothesis='input'] { fill: var(--cev-h3); }
-.cev-bar[data-hypothesis='parser'] { fill: var(--cev-h4); }
-.cev-bar[data-hypothesis='concurrency'] { fill: var(--cev-h5); }
+.cev-bar[data-hypothesis="api"] {
+  fill: var(--cev-h1);
+}
+.cev-bar[data-hypothesis="runtime"] {
+  fill: var(--cev-h2);
+}
+.cev-bar[data-hypothesis="input"] {
+  fill: var(--cev-h3);
+}
+.cev-bar[data-hypothesis="parser"] {
+  fill: var(--cev-h4);
+}
+.cev-bar[data-hypothesis="concurrency"] {
+  fill: var(--cev-h5);
+}
 
 .cev-legend {
   display: flex;
@@ -287,7 +297,7 @@ html[data-theme='dark'] .cev {
   --cev-wordle-key: #d3d6da;
 }
 
-html[data-theme='dark'] .cev-wordle {
+html[data-theme="dark"] .cev-wordle {
   --cev-wordle-correct: #538d4e;
   --cev-wordle-present: #b59f3b;
   --cev-wordle-absent: #3a3a3c;
@@ -346,9 +356,15 @@ html[data-theme='dark'] .cev-wordle {
   color: #fff;
 }
 
-.cev-wordle-correct-swatch { background: var(--cev-wordle-correct); }
-.cev-wordle-present-swatch { background: var(--cev-wordle-present); }
-.cev-wordle-absent-swatch { background: var(--cev-wordle-absent); }
+.cev-wordle-correct-swatch {
+  background: var(--cev-wordle-correct);
+}
+.cev-wordle-present-swatch {
+  background: var(--cev-wordle-present);
+}
+.cev-wordle-absent-swatch {
+  background: var(--cev-wordle-absent);
+}
 
 .cev-wordle-keyboard {
   display: grid;
@@ -385,13 +401,22 @@ html[data-theme='dark'] .cev-wordle {
   line-height: 1;
 }
 
-html[data-theme='dark'] .cev-wordle-key {
+html[data-theme="dark"] .cev-wordle-key {
   color: #fff;
 }
 
-.cev-wordle-key.is-correct { background: var(--cev-wordle-correct); color: #fff; }
-.cev-wordle-key.is-present { background: var(--cev-wordle-present); color: #fff; }
-.cev-wordle-key.is-absent { background: var(--cev-wordle-absent); color: #fff; }
+.cev-wordle-key.is-correct {
+  background: var(--cev-wordle-correct);
+  color: #fff;
+}
+.cev-wordle-key.is-present {
+  background: var(--cev-wordle-present);
+  color: #fff;
+}
+.cev-wordle-key.is-absent {
+  background: var(--cev-wordle-absent);
+  color: #fff;
+}
 
 .cev-wordle-belief {
   min-width: 0;
@@ -560,7 +585,7 @@ html[data-theme='dark'] .cev-wordle-key {
   cursor: pointer;
 }
 
-.cev-lab-room[tabindex='-1'] {
+.cev-lab-room[tabindex="-1"] {
   cursor: default;
 }
 

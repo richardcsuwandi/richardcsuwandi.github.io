@@ -139,7 +139,6 @@ nav_order: 0
 </div>
 <script src="{{ '/assets/js/gp-separator.js' | relative_url }}"></script>
 
-
 **How can a learning system use limited data and computation well when its modeling assumptions may need to change?**
 {: .no-readmore }
 

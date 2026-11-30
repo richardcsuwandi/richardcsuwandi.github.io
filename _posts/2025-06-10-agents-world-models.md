@@ -17,10 +17,10 @@ htmlwidgets: true
 #       name: Anonymous
 
 authors:
- - name: Richard Cornelius Suwandi
-   url: "https://richardcsuwandi.github.io/"
-   affiliations:
-     name: The Chinese University of Hong Kong, Shenzhen
+  - name: Richard Cornelius Suwandi
+    url: "https://richardcsuwandi.github.io/"
+    affiliations:
+      name: The Chinese University of Hong Kong, Shenzhen
 
 # must be the exact same name as your blogpost
 bibliography: 2025-06-10-agents-world-models.bib
@@ -125,7 +125,7 @@ _styles: >
     border-radius: 5px 3px 3px 5px;
     position: relative;
   }
-  
+
   /* Title styling for boxes */
   .box-note[title]::before, .box-warning[title]::before, .box-error[title]::before, .box-important[title]::before {
     content: attr(title);
@@ -136,7 +136,7 @@ _styles: >
     padding-bottom: 5px;
     border-bottom: 1px solid rgba(0,0,0,0.1);
   }
-  
+
   d-article .box-note {
     background-color: #f9f9f9;
     border-left-color: #9db2d8;
@@ -144,7 +144,7 @@ _styles: >
   d-article .box-note[title]::before {
     color:rgb(0, 0, 0);
   }
-  
+
   d-article .box-warning {
     background-color: #f9f9f9;
     border-left-color: #f8de92;
@@ -152,7 +152,7 @@ _styles: >
   d-article .box-warning[title]::before {
     color:rgb(0, 0, 0);
   }
-  
+
   d-article .box-error {
     background-color: #f9f9f9;
     border-left-color: #ddb4be;
@@ -160,7 +160,7 @@ _styles: >
   d-article .box-error[title]::before {
     color:rgb(0, 0, 0);
   }
-  
+
   d-article .box-important {
     background-color: #f9f9f9;
     border-left-color: #a8c08a;
@@ -168,7 +168,7 @@ _styles: >
   d-article .box-important[title]::before {
     color:rgb(0, 0, 0);
   }
-  
+
   html[data-theme='dark'] d-article .box-note {
     background-color: #2f2f2f;
     border-left-color: #9db2d8;
@@ -177,7 +177,7 @@ _styles: >
     color:rgb(255, 255, 255);
     border-bottom-color: #686868;
   }
-  
+
   html[data-theme='dark'] d-article .box-warning {
     background-color: #2f2f2f;
     border-left-color: #f8de92;
@@ -186,7 +186,7 @@ _styles: >
     color:rgb(255, 255, 255);
     border-bottom-color: #686868;
   }
-  
+
   html[data-theme='dark'] d-article .box-error {
     background-color: #2f2f2f;
     border-left-color: #ddb4be;
@@ -195,7 +195,7 @@ _styles: >
     color:rgb(255, 255, 255);
     border-bottom-color: #686868;
   }
-  
+
   html[data-theme='dark'] d-article .box-important {
     background-color: #2f2f2f;
     border-left-color: #a8c08a;
@@ -215,7 +215,7 @@ _styles: >
     line-height: 1.2;
     text-align: left;
   }
-  
+
   /* Fix spacing in references section */
   d-citation-list .references .title {
     margin-bottom: -5px;
@@ -481,11 +481,12 @@ _styles: >
     }
   }
 ---
-Imagine if we could build an AI that thinks and plans like a human. Recent breakthroughs in large language models (LLMs) have brought us closer to this goal. As these models grow larger and trained on more data, they develop the so-called *emergent abilities*<d-cite key="wei2022emergent"></d-cite> that significantly improve their performance on a wide range of downstream tasks. This has sparked a new wave of research into creating general AI agents that can tackle complex, long-horizon tasks in the real world environments<d-cite key="yao2023react"></d-cite><d-cite key="hao2023reasoning"></d-cite>. But here is the fascinating part: humans do not just react to what they see, we build rich [mental models](https://www.youtube.com/watch?v=OKkEdTchsiE)<d-cite key="johnson1983mental"></d-cite><d-cite key="lecun2022path"></d-cite> of how the world works. These [world models](https://worldmodels.github.io)<d-cite key="ha2018world"></d-cite> help us set ambitious goals<d-cite key="locke2013goal"></d-cite> and make thoughtful plans<d-cite key="bratman1987intention"></d-cite>. Hence, based on this observation, it is natural to ask:
+
+Imagine if we could build an AI that thinks and plans like a human. Recent breakthroughs in large language models (LLMs) have brought us closer to this goal. As these models grow larger and trained on more data, they develop the so-called _emergent abilities_<d-cite key="wei2022emergent"></d-cite> that significantly improve their performance on a wide range of downstream tasks. This has sparked a new wave of research into creating general AI agents that can tackle complex, long-horizon tasks in the real world environments<d-cite key="yao2023react"></d-cite><d-cite key="hao2023reasoning"></d-cite>. But here is the fascinating part: humans do not just react to what they see, we build rich [mental models](https://www.youtube.com/watch?v=OKkEdTchsiE)<d-cite key="johnson1983mental"></d-cite><d-cite key="lecun2022path"></d-cite> of how the world works. These [world models](https://worldmodels.github.io)<d-cite key="ha2018world"></d-cite> help us set ambitious goals<d-cite key="locke2013goal"></d-cite> and make thoughtful plans<d-cite key="bratman1987intention"></d-cite>. Hence, based on this observation, it is natural to ask:
 
 > "Is learning a world model useful to achieve a human-level AI?"
 
-Recently, researchers at Google DeepMind showed that learning a world model is not only beneficial, but also *necessary* for general agents<d-cite key="richens2025generalagentsneedworld"></d-cite>. In this post, we will discuss the key findings from the paper and the implications for the future of AI agents.
+Recently, researchers at Google DeepMind showed that learning a world model is not only beneficial, but also _necessary_ for general agents<d-cite key="richens2025generalagentsneedworld"></d-cite>. In this post, we will discuss the key findings from the paper and the implications for the future of AI agents.
 
 ## Do we need a world model?
 
@@ -496,9 +497,10 @@ In 1991, [Rodney Brooks](https://en.wikipedia.org/wiki/Rodney_Brooks) made a fam
 **Figure 1.** In *Intelligence without representation*, Rodney Brooks famously proposed that "the world is its own best model".
 </div>
 
-He argued that intelligent behavior could emerge naturally from model-free agents simply by interacting with their environment through a cycle of actions and perceptions, without needing to build explicit representations of how the world works. Brooks' argument has been strongly supported by the remarkable success of *model-free* agents, which have demonstrated impressive generalization capabilities across diverse tasks and environments<d-cite key="reed2022generalist"></d-cite><d-cite key="driess2023palm"></d-cite><d-cite key="raad2024scaling"></d-cite>. This model-free approach offers an appealing path to creating general AI agents while avoiding the complexities of learning explicit world models. However, recent works suggest an intriguing possibility: even these supposedly model-free agents might be learning *implicit* world models<d-cite key="li2023emergent"></d-cite> and planning algorithms<d-cite key="hou2023towards"></d-cite> beneath the surface.
+He argued that intelligent behavior could emerge naturally from model-free agents simply by interacting with their environment through a cycle of actions and perceptions, without needing to build explicit representations of how the world works. Brooks' argument has been strongly supported by the remarkable success of _model-free_ agents, which have demonstrated impressive generalization capabilities across diverse tasks and environments<d-cite key="reed2022generalist"></d-cite><d-cite key="driess2023palm"></d-cite><d-cite key="raad2024scaling"></d-cite>. This model-free approach offers an appealing path to creating general AI agents while avoiding the complexities of learning explicit world models. However, recent works suggest an intriguing possibility: even these supposedly model-free agents might be learning _implicit_ world models<d-cite key="li2023emergent"></d-cite> and planning algorithms<d-cite key="hou2023towards"></d-cite> beneath the surface.
 
 ### Ilya was right all along?
+
 Looking back to March 2023, [Ilya Sutskever](https://en.wikipedia.org/wiki/Ilya_Sutskever) made a profound claim that large neural networks are doing far more than just next-word prediction and are actually [learning "world models"](https://www.youtube.com/watch?v=I6qQinoY9WM). The way he put it,
 
 <div class="center">
@@ -508,7 +510,8 @@ Looking back to March 2023, [Ilya Sutskever](https://en.wikipedia.org/wiki/Ilya_
 He believed that what neural networks learn are not just textual information, but rather a compressed representation of our world. Thus, the more accurately we can predict the next word, the higher fidelity of the world model we can achieve.
 
 ## Agents and world models
-While Ilya's claim was intriguing, it was not clear how to formalize it at that time. But now, [researchers at Google DeepMind](https://x.com/jonathanrichens/status/1930221408199516657) have proven that what Ilya said is not just a hypothesis, but a fundamental law governing *all* general agents<d-cite key="richens2025generalagentsneedworld"></d-cite>. In the paper, the authors showed that,
+
+While Ilya's claim was intriguing, it was not clear how to formalize it at that time. But now, [researchers at Google DeepMind](https://x.com/jonathanrichens/status/1930221408199516657) have proven that what Ilya said is not just a hypothesis, but a fundamental law governing _all_ general agents<d-cite key="richens2025generalagentsneedworld"></d-cite>. In the paper, the authors showed that,
 
 > "Any agent capable of generalizing to a broad range of simple goal-directed tasks must have learned a predictive model capable of simulating its environment, and this model can always be recovered from the agent."
 
@@ -517,8 +520,8 @@ While Ilya's claim was intriguing, it was not clear how to formalize it at that 
 **Figure 2.** Any agent satisfying a regret bound must have learned an environment transition function, which can be extracted from its goal-conditional policy. This holds true for agents that can handle basic tasks like reaching specific states.
 </div>
 
-1. *There is no "model-free shortcut" to building general AI agents*. If we want agents that generalize to diverse tasks, we cannot avoid learning world models.
-2. *Better performance requires better world models*. The only path to lower regret or handling more complex goals is through learning increasingly accurate world models.
+1. _There is no "model-free shortcut" to building general AI agents_. If we want agents that generalize to diverse tasks, we cannot avoid learning world models.
+2. _Better performance requires better world models_. The only path to lower regret or handling more complex goals is through learning increasingly accurate world models.
 
 <aside class="l-body box-note" markdown="1" title="Note">
 The above only holds true for agents that plan over multi-step horizons, as they need to understand how actions affect future states. However, "myopic" agents that only consider immediate rewards can potentially avoid learning world models since they do not need to predict long-term consequences.
@@ -527,19 +530,23 @@ The above only holds true for agents that plan over multi-step horizons, as they
 To make the above claims more precise, the authors develop a rigorous mathematical framework built on 4 key components: environments, goals, agents, and world models.
 
 ### Environments
+
 The environment is assumed to be a controlled Markov process (cMP)<d-cite key="sutton1998reinforcement"></d-cite>, which is essentially a Markov decision process without a specified reward function. A cMP consists of a state space $$\boldsymbol{S}$$, an action space $$\boldsymbol{A}$$, and a transition function $$P_{ss'}(a) = P(S_{t+1} = s' \mid A_t = a, S_t = s)$$. The authors assume the environment is irreducible<d-footnote>A Markov process is irreducible if every state is reachable from every other state.</d-footnote> and stationary<d-footnote>A Markov process is stationary if the transition probabilities do not change over time.</d-footnote>.
 
 ### Goals
+
 Rather than defining complex goal structures, the paper focused on simple, intuitive goals expressed in Linear Temporal Logic (LTL)<d-cite key="pnueli1977temporal"></d-cite><d-cite key="baier2008principles"></d-cite>. A goal $$\varphi$$ has the form $$\varphi = \mathcal{O}([(s,a) \in \boldsymbol{g}])$$ where $$\boldsymbol{g}$$ is a set of goal states and $$\mathcal{O} \in \{\bigcirc, \diamond, \top\}$$ specifies the time horizon ($$\bigcirc$$ = next, $$\diamond$$ = eventually, $$\top$$ = now). More complex composite goals $$\psi$$ can be formed by combining sequential goals in ordered sequences: $$\psi = \langle\varphi_1, \varphi_2, \ldots, \varphi_n\rangle$$ where the agent must achieve each sub-goal in order. The depth of a goal as the number of sub-goals: $$\text{depth}(\psi) = n$$.
 
 ### Agents
-The authors focused on *goal-conditioned agents*<d-cite key="liu2022goal"></d-cite>, which are defined as a policy $$\pi(a_t \mid h_t; \psi)$$ that maps a history $$h_t$$ to an action $$a_t$$ conditioned on a goal $$\psi$$. This leads to a natural definition of an optimal goal-conditioned agent for a given environment and set of goals $$\boldsymbol{\Psi}$$, which is a policy that maximizes the probability that $$\psi$$ is achieved, for all $$\psi \in \boldsymbol{\Psi}$$. However, real agents are rarely optimal, especially when operating in complex environments and for tasks that require coordinating many sub-goals over long time horizons. Instead of requiring perfect optimality, the authors define a *bounded* agent that is capable of achieving goals of some maximum goal depth with a failure rate that is bounded relative to the optimal agent. A bounded goal-conditioned agent $$\pi(a_t \mid h_t; \psi)$$ satisfies:
+
+The authors focused on _goal-conditioned agents_<d-cite key="liu2022goal"></d-cite>, which are defined as a policy $$\pi(a_t \mid h_t; \psi)$$ that maps a history $$h_t$$ to an action $$a_t$$ conditioned on a goal $$\psi$$. This leads to a natural definition of an optimal goal-conditioned agent for a given environment and set of goals $$\boldsymbol{\Psi}$$, which is a policy that maximizes the probability that $$\psi$$ is achieved, for all $$\psi \in \boldsymbol{\Psi}$$. However, real agents are rarely optimal, especially when operating in complex environments and for tasks that require coordinating many sub-goals over long time horizons. Instead of requiring perfect optimality, the authors define a _bounded_ agent that is capable of achieving goals of some maximum goal depth with a failure rate that is bounded relative to the optimal agent. A bounded goal-conditioned agent $$\pi(a_t \mid h_t; \psi)$$ satisfies:
 
 $$P(\tau \models \psi \mid \pi, s_0) \geq \max_{\pi'} P(\tau \models \psi \mid \pi', s_0)(1-\delta)$$
 
 for all goals $$\psi \in \boldsymbol{\Psi}_n$$, where $$\boldsymbol{\Psi}_n$$ is the set of all composite goals with depth at most $$n$$ and $$\delta \in [0,1]$$ is the failure rate parameter.
 
 ### World Models
+
 The authors considered the predictive world models, which can be used by agents to plan. They defined a world model as any approximation $$\hat{P}_{ss'}(a)$$ of the transition function of the environment $$P_{ss'}(a) = P(S_{t+1} = s' \mid A_t = a, S_t = s)$$, with bounded error $$\left|\hat{P}_{ss'}(a) - P_{ss'}(a)\right| \leq \varepsilon$$. The authors showed that, for any such bounded goal-conditioned agent, an approximation of the environment's transition function (a world model) can be recovered from the agent's policy alone:
 
 <div class="box-important" markdown="1" title="Theorem">
@@ -548,15 +555,18 @@ Let $$\pi$$ be a goal-conditioned agent with maximum failure rate $$\delta$$ for
 $$\left|\hat{P}_{ss'}(a) - P_{ss'}(a)\right| \leq \sqrt{\frac{2P_{ss'}(a)(1-P_{ss'}(a))}{(n-1)(1-\delta)}}$$
 
 For $$\delta \ll 1$$ and $$n \gg 1$$, the error scales as $$\mathcal{O}(\delta/\sqrt{n}) + \mathcal{O}(1/n)$$.
+
 </div>
 
 The above result reveals two crucial insights:
+
 1. As agents become more competent ($$\delta \to 0$$), the recoverable world model becomes more accurate.
 2. As agents handle longer-horizon goals (larger $$n$$), they must learn increasingly precise world models.
 
-It also implies that learning a sufficiently general goal-conditioned policy is *informationally equivalent* to learning an accurate world model.
+It also implies that learning a sufficiently general goal-conditioned policy is _informationally equivalent_ to learning an accurate world model.
 
 ## How to recover the world model?
+
 The authors also derived an algorithm to recover the world model from a bounded agent. The algorithm works by querying the agent with carefully designed composite goals that correspond to "either-or" decisions. For instance, it presents goals like "achieve transition $$(s,a) \to s'$$ at most $$r$$ times out of $$n$$ attempts" versus "achieve it more than $$r$$ times". The agent's choice of action reveals information about which outcome has higher probability, allowing us to estimate $$P_{ss'}(a)$$.
 
 <img src="{{ '/assets/img/recovering_world_models.png' | relative_url }}" alt="Algorithm for recovering world models" class="center" width="100%" class="l-body rounded z-depth-1 center">
@@ -565,7 +575,9 @@ The authors also derived an algorithm to recover the world model from a bounded 
 </div>
 
 ## Experiments
+
 To test the effectiveness of the algorithm, the authors conducted experiments on a randomly generated controlled Markov process with 20 states and 5 actions, featuring a sparse transition function to make learning more challenging. They trained agents using trajectories sampled from the environment under a random policy, increasing agent competency by extending the training trajectory length ($$N_{\text{samples}}$$). The results show that:
+
 - Even when agents strongly violated the theoretical assumptions (achieving worst-case regret $$\delta = 1$$ for some goals), their algorithm still recovered accurate world models.
 - The average error in recovered world models decreased as $$\mathcal{O}(n^{-1/2})$$, matching the theoretical scaling relationship between error bounds and goal depth.
 - As agents learned to handle longer-horizon goals (larger maximum depth $$n$$), the extracted world models became increasingly accurate. This confirms the fundamental link between agent capabilities and world model quality.
@@ -576,6 +588,7 @@ To test the effectiveness of the algorithm, the authors conducted experiments on
 </div>
 
 ### Connection to related works
+
 The results of this work complement several other areas of AI research:
 
 - The proposed algorithm completes a the "triangle" between environment, goal, and policy. Planning determines an optimal policy given a world model and goal (world model + goal → policy), while inverse reinforcement learning (IRL)<d-cite key="ng2000algorithms"></d-cite> recovers goals given a world model and policy (world model + policy → goal). The proposed algorithm fills in the remaining direction by recovering the world model given the agent's policy and goal (policy + goal → world model). Just as IRL requires observing policies across multiple environments to fully determine goals<d-cite key="amin2016towards"></d-cite>, the algorithm needs to observe the agent's behavior across multiple goals to fully recover the world model.
@@ -594,6 +607,7 @@ The findings also have significant implications for AI development and safety. T
 </aside>
 
 ## Takeaways
+
 Perhaps Ilya's 2023 prediction was more prophetic than we realized. If the above results hold true, then the current race toward artificial superintelligence (ASI) through scaling language models might be secretly a race toward building more sophisticated world models. It is also possible that we may be witnessing something even more profound: the transition from what David Silver and Richard Sutton call the ["Era of Human Data" to the "Era of Experience"](https://storage.googleapis.com/deepmind-media/Era-of-Experience%20/The%20Era%20of%20Experience%20Paper.pdf). While current AI systems have achieved remarkable capabilities by imitating human-generated data, Silver and Sutton argue that superhuman intelligence will emerge through agents learning predominantly from their own experience<d-cite key="silver2025welcome"></d-cite>. For example, with recent developments in foundation world models like [Genie 2](https://deepmind.google/discover/blog/genie-2-a-large-scale-foundation-world-model/), we can generate endless 3D environments from single images<d-cite key="parker2024genie"></d-cite> and allow agents to inhabit "streams of experience" in richly grounded environments that adapt and evolve with their capabilities.
 
 <video src="{{ '/assets/img/genie2.mp4' | relative_url }}" alt="Genie 2" class="center" width="100%" autoplay muted loop controls>

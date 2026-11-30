@@ -13,7 +13,7 @@
   --global-footer-text-color: #{$grey-color-dark};
   --global-footer-link-color: #{$accent-primary};
   --global-distill-app-color: #{$grey-color};
-  --global-divider-color: rgba(0,0,0,.05);
+  --global-divider-color: rgba(0, 0, 0, 0.05);
   --global-card-bg-color: #{$white-color};
   --global-highlight-color: transparent;
   --global-highlight-border-color: transparent;
@@ -77,7 +77,7 @@
   }
 }
 
-html[data-theme='dark'] {
+html[data-theme="dark"] {
   --global-bg-color: #{$dark-bg};
   --global-code-bg-color: #{$code-bg-color-dark};
   --global-text-color: #{$dark-text};
@@ -88,7 +88,7 @@ html[data-theme='dark'] {
   --global-footer-text-color: #{$dark-text};
   --global-footer-link-color: #{$accent-primary};
   --global-distill-app-color: #{$dark-text-lighter};
-  --global-divider-color: rgba(255,255,255,.05);
+  --global-divider-color: rgba(255, 255, 255, 0.05);
   --global-card-bg-color: #{$dark-bg-lighter};
   --global-highlight-color: transparent;
   --global-highlight-border-color: transparent;

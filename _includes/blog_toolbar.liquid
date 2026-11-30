@@ -1,4 +1,4 @@
-{% assign all_blog_tags = "" | split: "" %}
+{% assign all_blog_tags = '' | split: '' %}
 {% for tag_item_pair in site.tags %}
   {% assign all_blog_tags = all_blog_tags | push: tag_item_pair[0] %}
 {% endfor %}
@@ -29,7 +29,9 @@
               href="{{ '/blog/' | relative_url }}?tag={{ tag_slug }}"
               data-tag="{{ tag_slug }}"
               aria-pressed="false"
-            >{{ tag_name }}</a>
+            >
+              {{- tag_name -}}
+            </a>
           {% endfor %}
         </div>
       </div>

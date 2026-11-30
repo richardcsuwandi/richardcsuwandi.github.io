@@ -6,33 +6,31 @@
 {% endcomment %}
 
 {% comment %} Corrected logic to collect tag names {% endcomment %}
-{% assign all_tags = "" | split: "" %} 
+{% assign all_tags = '' | split: '' %}
 {% for tag_item_pair in site.tags %}
   {% assign all_tags = all_tags | push: tag_item_pair[0] %}
 {% endfor %}
 {% assign all_tags = all_tags | sort_natural %}
 
 {% if all_tags.size > 0 %}
-<div class="tags-sidebar pe-2" style="max-height: calc(100vh - 70px); overflow-y: auto;">
-  <h5 class="mb-3 ps-2" style="color: var(--global-text-color);"><i class="fa-solid fa-tags fa-xs me-2"></i>Tags</h5>
-  <ul class="list-unstyled nav flex-column">
-    <li class="nav-item mb-2">
-      <a href="#" id="show-all-tags" class="nav-link py-2 px-3" onclick="filterPostsByTag(null); setActiveTag(this); return false;">
-        All
-      </a>
-    </li>
-    {% for tag_name in all_tags %}
-      {% assign tag_slug = tag_name | slugify %}
+  <div class="tags-sidebar pe-2" style="max-height: calc(100vh - 70px); overflow-y: auto;">
+    <h5 class="mb-3 ps-2" style="color: var(--global-text-color);"><i class="fa-solid fa-tags fa-xs me-2"></i>Tags</h5>
+    <ul class="list-unstyled nav flex-column">
       <li class="nav-item mb-2">
-        <a href="#" class="nav-link py-2 px-3" onclick="filterPostsByTag('{{ tag_slug }}'); setActiveTag(this); return false;">
-          {{ tag_name }}
-        </a>
+        <a href="#" id="show-all-tags" class="nav-link py-2 px-3" onclick="filterPostsByTag(null); setActiveTag(this); return false;"> All </a>
       </li>
-    {% endfor %}
-  </ul>
-</div>
+      {% for tag_name in all_tags %}
+        {% assign tag_slug = tag_name | slugify %}
+        <li class="nav-item mb-2">
+          <a href="#" class="nav-link py-2 px-3" onclick="filterPostsByTag('{{ tag_slug }}'); setActiveTag(this); return false;">
+            {{ tag_name }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
 {% else %}
-{% comment %} No explicit message needed if no tags are found by default, sidebar just won't render its main content. {% endcomment %}
+  {% comment %} No explicit message needed if no tags are found by default, sidebar just won't render its main content. {% endcomment %}
 {% endif %}
 
 <style>
@@ -61,4 +59,4 @@
     color: #ffffff !important;
     border-color: var(--global-theme-color) !important;
   }
-</style> 
+</style>

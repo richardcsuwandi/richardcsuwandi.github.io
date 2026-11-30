@@ -137,7 +137,10 @@ html[data-theme="dark"] .blog-post-card-horizontal:hover {
   padding: 0.32rem 0.78rem;
   text-decoration: none;
   font-size: 0.76rem;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
   line-height: 1.2;
   font-weight: 500;
   white-space: nowrap;
@@ -249,7 +252,10 @@ html[data-theme="dark"] .post-tags-left .tag-link:hover {
   line-height: 1.2;
   white-space: nowrap;
   overflow: visible;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 .view-paper-badge span {
@@ -382,7 +388,10 @@ html[data-theme="dark"] .blog-post-card .view-paper-badge:hover {
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 .alphaxiv-link-badge span {
@@ -444,7 +453,10 @@ html[data-theme="dark"] .blog-post-card .alphaxiv-link-badge:hover {
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 .x-thread-badge span {
@@ -504,7 +516,10 @@ html[data-theme="dark"] .blog-post-card .x-thread-badge:hover {
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 .github-code-badge span {
@@ -582,7 +597,7 @@ html[data-theme-setting="dark"] .publication-abstract .abstract-heading,
 }
 
 .post-title-horizontal {
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 1.3rem;
   font-weight: 700;
   line-height: 1.25;
@@ -649,7 +664,6 @@ object.paper-thumbnail-svg {
   pointer-events: none;
 }
 
-
 /* Landing section - Updated styling */
 .landing-section {
   padding: 5rem 0 4rem 0; /* Increased top padding, removed bottom */
@@ -690,8 +704,6 @@ object.paper-thumbnail-svg {
 .tags-sidebar .nav-link.active-tag-filter {
   color: var(--global-theme-color);
 }
-
-
 
 /* Pagination */
 .pagination {
@@ -883,7 +895,9 @@ object.paper-thumbnail-svg {
   border: none;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .blog-post-card:hover {
@@ -928,7 +942,7 @@ object.paper-thumbnail-svg {
 
 .blog-post-card .post-tags .badge:hover {
   background-color: #e9ecef;
-} 
+}
 /* BibTeX panel opened by the Cite button */
 .publication-bibtex {
   position: relative;
@@ -950,4 +964,6 @@ object.paper-thumbnail-svg {
   overflow-wrap: anywhere;
 }
 
-.publication-bibtex[hidden] { display: none !important; }
+.publication-bibtex[hidden] {
+  display: none !important;
+}

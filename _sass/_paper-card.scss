@@ -157,7 +157,9 @@
   line-height: 1.2;
   text-decoration: none !important;
   white-space: nowrap;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
 
   svg {
     width: 0.9rem;
@@ -184,13 +186,13 @@
   color: #c4302b !important;
 }
 
-html[data-theme='dark'] .talk-link-badge {
+html[data-theme="dark"] .talk-link-badge {
   border-color: #3a3a3a;
   background: #222222;
   color: #f0f0f0 !important;
 }
 
-html[data-theme='dark'] .talk-link-badge-recording {
+html[data-theme="dark"] .talk-link-badge-recording {
   color: #ff7b72 !important;
 }
 
@@ -202,7 +204,9 @@ a.paper-card-figure.talk-thumb {
   border-radius: 8px;
   background: #ffffff;
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 
   .paper-thumbnail {
     width: 100%;

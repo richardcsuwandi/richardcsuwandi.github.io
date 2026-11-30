@@ -152,7 +152,9 @@
     border-left: 2px solid var(--global-divider-color);
     color: var(--global-text-color-light) !important;
     text-decoration: none !important;
-    transition: color 160ms ease, border-color 160ms ease;
+    transition:
+      color 160ms ease,
+      border-color 160ms ease;
 
     &:hover {
       color: var(--global-text-color) !important;
@@ -199,7 +201,7 @@
     line-height: 1.3;
 
     &::before {
-      content: '';
+      content: "";
       position: absolute;
       left: 0;
       top: 0.2em;

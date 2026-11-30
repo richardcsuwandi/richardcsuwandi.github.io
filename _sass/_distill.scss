@@ -16,7 +16,8 @@ d-byline h3 {
   letter-spacing: 0.04em;
 }
 
-d-byline a, d-article d-byline a {
+d-byline a,
+d-article d-byline a {
   color: var(--global-text-color) !important;
   &:hover {
     color: var(--global-hover-color) !important;
@@ -25,7 +26,16 @@ d-byline a, d-article d-byline a {
 
 d-article {
   border-top-color: var(--global-divider-color) !important;
-  a, p, h1, h2, h3, h4, h5, h6, li, table {
+  a,
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  li,
+  table {
     color: var(--global-text-color) !important;
   }
   // Match about-page links: blue, no underline
@@ -41,7 +51,12 @@ d-article {
       text-decoration: none !important;
     }
   }
-  h1, h2, hr, table, table th, table td {
+  h1,
+  h2,
+  hr,
+  table,
+  table th,
+  table td {
     border-bottom-color: var(--global-divider-color) !important;
   }
   b i {
@@ -63,7 +78,7 @@ d-article {
     border-right: 1px solid var(--global-divider-color);
     width: calc(max(70%, 300px));
     margin-right: 0px;
-    margin-top:  0em;
+    margin-top: 0em;
     display: grid;
     grid-template-columns:
       minmax(8px, 1fr) [toc] auto
@@ -125,10 +140,13 @@ d-article {
 d-appendix {
   border-top-color: var(--global-divider-color) !important;
   color: var(--global-distill-app-color) !important;
-  h3, li, span {
+  h3,
+  li,
+  span {
     color: var(--global-distill-app-color) !important;
   }
-  a, a.footnote-backlink {
+  a,
+  a.footnote-backlink {
     color: var(--global-distill-app-color) !important;
     &:hover {
       color: var(--global-hover-color) !important;

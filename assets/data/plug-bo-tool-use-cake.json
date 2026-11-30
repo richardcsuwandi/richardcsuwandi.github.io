@@ -1,13 +1,5 @@
 {
-  "categories": [
-    "submit",
-    "suggest",
-    "score",
-    "status",
-    "incumbent",
-    "diagnostics",
-    "trials"
-  ],
+  "categories": ["submit", "suggest", "score", "status", "incumbent", "diagnostics", "trials"],
   "nRuns": 17,
   "nCalls": 1534,
   "nEvals": 950,

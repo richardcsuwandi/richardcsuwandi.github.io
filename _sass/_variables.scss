@@ -34,9 +34,9 @@ $black-color: #0f172a !default;
 // Accent colors for different elements
 // $accent-primary: #3b82f6 !default; // Changed to blue
 $accent-primary: #0063c9 !default; // Changed to blue
-$accent-secondary: #68b2ff  !default; // Sky blue
+$accent-secondary: #68b2ff !default; // Sky blue
 $accent-tertiary: #6366f1 !default; // Indigo
-$accent-quaternary: #68b2ff  !default; // Cyan
+$accent-quaternary: #68b2ff !default; // Cyan
 
 // Highlighter colors - minimal effects
 $highlighter-yellow: rgba(254, 240, 138, 0.2) !default;
@@ -55,8 +55,16 @@ $code-bg-color-light: #f1f5f9 !default;
 $code-bg-color-dark: #1a1a1a !default;
 
 // Font families
-$font-family-sans-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !default;
-$font-family-monospace: 'SF Mono', Monaco, Inconsolata, 'Roboto Mono', 'Source Code Pro', monospace !default;
+$font-family-sans-serif:
+  "Inter",
+  -apple-system,
+  BlinkMacSystemFont,
+  "Segoe UI",
+  Roboto,
+  "Helvetica Neue",
+  Arial,
+  sans-serif !default;
+$font-family-monospace: "SF Mono", Monaco, Inconsolata, "Roboto Mono", "Source Code Pro", monospace !default;
 
 // Font weights
 $font-weight-light: 300 !default;

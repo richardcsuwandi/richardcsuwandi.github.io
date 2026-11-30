@@ -17,10 +17,10 @@ htmlwidgets: true
 #       name: Anonymous
 
 authors:
- - name: Richard Cornelius Suwandi
-   url: "https://richardcsuwandi.github.io/"
-   affiliations:
-     name: The Chinese University of Hong Kong, Shenzhen
+  - name: Richard Cornelius Suwandi
+    url: "https://richardcsuwandi.github.io/"
+    affiliations:
+      name: The Chinese University of Hong Kong, Shenzhen
 
 # must be the exact same name as your blogpost
 bibliography: 2026-08-12-wm-discovery.bib
@@ -486,6 +486,7 @@ _styles: >
     }
   }
 ---
+
 Most AI systems are judged by a simple test: given observations they have not seen before, can they predict the right answer? A model can pass every such test, forecast the next observation, and reproduce familiar trajectories while still misunderstanding the system it describes. [Evaluations of LLMs for science](https://alphaxiv.org/abs/2512.15567) expose a related gap: even perfect performance on static, decontextualized questions does not establish readiness for discovery, which also demands iterative reasoning, hypothesis generation, and evidence interpretation<d-cite key="song2026sde"></d-cite>. Such tests reveal whether a model can produce the right answer, but not whether it can identify the variables and mechanisms behind that answer, anticipate the effects of an intervention, or explain what evidence would prove it wrong. The model may know what happens next without understanding why.
 
 That gap matters because science advances by doing more than extending observed patterns. Scientists propose hidden mechanisms, design experiments that force competing explanations apart, and sometimes replace the very concepts with which a problem was framed. An autonomous scientific agent must therefore maintain a model that can be questioned and revised, not just queried for another prediction.
@@ -515,7 +516,7 @@ where $$x_t$$ is an observation and $$a_t$$ is an action. If its predictions are
 
 Accurate prediction, however, does not guarantee that the model represents the world in scientifically meaningful terms. One model might describe a trajectory using familiar quantities such as position, mass, and force, while another might reproduce the same trajectory using an opaque feature vector. If both are evaluated solely by prediction error, there may be no reason to prefer the interpretable representation over the opaque one.
 
-[Vafa et al.](https://alphaxiv.org/abs/2507.06952) showed why this distinction has practical consequences by training foundation models to predict planetary motion and then probing the physical structure they had learned<d-cite key="vafa2025foundation"></d-cite>. Accurate orbital predictions did not imply that the models had recovered Newtonian mechanics: they could reproduce the visible trajectories while organizing the underlying system incorrectly. 
+[Vafa et al.](https://alphaxiv.org/abs/2507.06952) showed why this distinction has practical consequences by training foundation models to predict planetary motion and then probing the physical structure they had learned<d-cite key="vafa2025foundation"></d-cite>. Accurate orbital predictions did not imply that the models had recovered Newtonian mechanics: they could reproduce the visible trajectories while organizing the underlying system incorrectly.
 
 <img src="{{ '/assets/img/newtonian-forces.png' | relative_url }}" alt="True Newtonian force vectors compared with force vectors predicted by a transformer across the planets, alongside the true and recovered force laws." class="center rounded z-depth-1 l-body" width="100%">
 <div class="l-gutter caption" markdown="1">
@@ -548,11 +549,11 @@ A scientific model should therefore be judged not only by its performance on hel
 
 The term **world model** is now broad enough to describe several different objects. For scientific discovery, it helps to distinguish them as follows:
 
-| Model | What it represents | Central question | Capability added |
-|---|---|---|---|
-| Predictive world model | State and dynamics | What happens next? | Prediction and planning |
-| Mechanistic world model | Variables, mechanisms, their composition, and possible interventions | Why does it happen, and what changes under intervention? | Explanation, intervention, and transfer |
-| Scientific world model | Mechanisms and scientific beliefs linked to samples, instruments, protocols, provenance, and physical state | What should we investigate next, and can we do so reliably? | Experiment selection and execution, provenance tracking, and belief revision |
+| Model                   | What it represents                                                                                          | Central question                                            | Capability added                                                             |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Predictive world model  | State and dynamics                                                                                          | What happens next?                                          | Prediction and planning                                                      |
+| Mechanistic world model | Variables, mechanisms, their composition, and possible interventions                                        | Why does it happen, and what changes under intervention?    | Explanation, intervention, and transfer                                      |
+| Scientific world model  | Mechanisms and scientific beliefs linked to samples, instruments, protocols, provenance, and physical state | What should we investigate next, and can we do so reliably? | Experiment selection and execution, provenance tracking, and belief revision |
 
 <div class="l-gutter caption" markdown="1">
 **Table 1.** Three scopes of world modeling, distinguished by what they represent and the questions they answer.
@@ -585,7 +586,6 @@ This decomposition supports five scientific operations:
 **Figure 3.** A predictive world model learns a monolithic transition through latent states. A mechanistic world model instead binds reusable mechanisms to scientifically meaningful variables, allowing related environments to share explanatory structure. Source: Posner, Lei, and Schölkopf<d-cite key="posner2026mechanistic"></d-cite>.
 </div>
 
-
 ### Variables, mechanisms, and structure
 
 **Variable discovery** comes first because scientific variables are more than compressed observations or features with high predictive weight. They are abstractions chosen for the stable relationships they reveal. Temperature, for example, is useful because many physical mechanisms take a simpler form when expressed in terms of it. Likewise, a reaction coordinate makes progress through a chemical transformation easier to describe. If the variables are poorly chosen, even the correct law may appear needlessly complicated or become impossible to express.
@@ -616,7 +616,7 @@ If a mechanism $$f_k$$ appears across environments $$e=1,\ldots,E$$, learning it
 
 This gives a concrete test for a scientific abstraction: does it make many systems simpler without erasing the differences that matter? A good mechanism should support reuse, sparse recombination, and targeted modification. Whereas a monolithic predictor must relearn the whole mapping whenever the environment changes, a mechanistic model can ask which module changed.
 
-Modularity also creates a subtler danger: explanations can *look* scientific merely because they contain named parts and arrows. The architecture supplies a grammar of explanation, not a guarantee that the explanation is true, so a proposed mechanism earns its status only by surviving interventions designed to distinguish it from plausible alternatives.
+Modularity also creates a subtler danger: explanations can _look_ scientific merely because they contain named parts and arrows. The architecture supplies a grammar of explanation, not a guarantee that the explanation is true, so a proposed mechanism earns its status only by surviving interventions designed to distinguish it from plausible alternatives.
 
 ## The missing jump
 
@@ -633,10 +633,10 @@ Zahavy frames this through Einstein's description of invention as a jump from se
 
 The three modes of inference play different roles:
 
-| Mode | Schematic move | Role in discovery |
-|---|---|---|
-| Deduction | rule + case $$\rightarrow$$ result | Derive predictions and check logical consequences |
-| Induction | cases + results $$\rightarrow$$ rule | Learn recurring regularities from data |
+| Mode      | Schematic move                                         | Role in discovery                                           |
+| --------- | ------------------------------------------------------ | ----------------------------------------------------------- |
+| Deduction | rule + case $$\rightarrow$$ result                     | Derive predictions and check logical consequences           |
+| Induction | cases + results $$\rightarrow$$ rule                   | Learn recurring regularities from data                      |
 | Abduction | surprising result $$\rightarrow$$ possible explanation | Propose a mechanism that would make the result intelligible |
 
 <div class="l-gutter caption" markdown="1">
@@ -765,7 +765,7 @@ The common picture of autonomous science places a robot at the bench and a langu
 
 Mechanistic world models would make that process more explicit without removing scientists from it. A shared model can expose assumptions that were previously scattered across notebooks and individual memory, preserve uncertainty across handoffs, compare theories against interventions, and keep experimental execution coupled to scientific intent. In turn, scientists may spend less time on routine coordination and more on the parts of discovery that remain difficult to formalize: framing questions, noticing meaningful anomalies, judging explanations, inventing measurements, and deciding which risks are worth taking.
 
-For the foreseeable future, the right principle is not merely *human in the loop*, which imagines a person waiting to rescue a machine. It is **human in the lead**: humans set the scientific and ethical direction, while agents maintain models, execute bounded actions, and surface the moments where judgment is required.
+For the foreseeable future, the right principle is not merely _human in the loop_, which imagines a person waiting to rescue a machine. It is **human in the lead**: humans set the scientific and ethical direction, while agents maintain models, execute bounded actions, and surface the moments where judgment is required.
 
 The most consequential scientific world model may therefore be judged less by how accurately it predicts familiar observations than by whether it helps us choose experiments that change how we understand them.
 

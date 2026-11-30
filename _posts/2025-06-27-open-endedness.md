@@ -17,10 +17,10 @@ htmlwidgets: true
 #       name: Anonymous
 
 authors:
- - name: Richard Cornelius Suwandi
-   url: "https://richardcsuwandi.github.io/"
-   affiliations:
-     name: The Chinese University of Hong Kong, Shenzhen
+  - name: Richard Cornelius Suwandi
+    url: "https://richardcsuwandi.github.io/"
+    affiliations:
+      name: The Chinese University of Hong Kong, Shenzhen
 
 # must be the exact same name as your blogpost
 bibliography: 2025-06-27-open-endedness.bib
@@ -127,7 +127,7 @@ _styles: >
     border-radius: 5px 3px 3px 5px;
     position: relative;
   }
-  
+
   /* Title styling for boxes */
   .box-note[title]::before, .box-warning[title]::before, .box-error[title]::before, .box-important[title]::before {
     content: attr(title);
@@ -138,7 +138,7 @@ _styles: >
     padding-bottom: 5px;
     border-bottom: 1px solid rgba(0,0,0,0.1);
   }
-  
+
   d-article .box-note {
     background-color: #f9f9f9;
     border-left-color: #9db2d8;
@@ -146,7 +146,7 @@ _styles: >
   d-article .box-note[title]::before {
     color:rgb(0, 0, 0);
   }
-  
+
   d-article .box-warning {
     background-color: #f9f9f9;
     border-left-color: #f8de92;
@@ -154,7 +154,7 @@ _styles: >
   d-article .box-warning[title]::before {
     color:rgb(0, 0, 0);
   }
-  
+
   d-article .box-error {
     background-color: #f9f9f9;
     border-left-color: #ddb4be;
@@ -162,7 +162,7 @@ _styles: >
   d-article .box-error[title]::before {
     color:rgb(0, 0, 0);
   }
-  
+
   d-article .box-important {
     background-color: #f9f9f9;
     border-left-color: #a8c08a;
@@ -170,7 +170,7 @@ _styles: >
   d-article .box-important[title]::before {
     color:rgb(0, 0, 0);
   }
-  
+
   html[data-theme='dark'] d-article .box-note {
     background-color: #2f2f2f;
     border-left-color: #9db2d8;
@@ -179,7 +179,7 @@ _styles: >
     color:rgb(255, 255, 255);
     border-bottom-color: #686868;
   }
-  
+
   html[data-theme='dark'] d-article .box-warning {
     background-color: #2f2f2f;
     border-left-color: #f8de92;
@@ -188,7 +188,7 @@ _styles: >
     color:rgb(255, 255, 255);
     border-bottom-color: #686868;
   }
-  
+
   html[data-theme='dark'] d-article .box-error {
     background-color: #2f2f2f;
     border-left-color: #ddb4be;
@@ -197,7 +197,7 @@ _styles: >
     color:rgb(255, 255, 255);
     border-bottom-color: #686868;
   }
-  
+
   html[data-theme='dark'] d-article .box-important {
     background-color: #2f2f2f;
     border-left-color: #a8c08a;
@@ -217,7 +217,7 @@ _styles: >
     line-height: 1.2;
     text-align: left;
   }
-  
+
   /* Fix spacing in references section */
   d-citation-list .references .title {
     margin-bottom: -5px;
@@ -483,7 +483,8 @@ _styles: >
     }
   }
 ---
-Why do humans keep inventing new musical genres, designing cities that float on water, and imagining life beyond our universe? It’s because we've inherited nature’s restless, boundary-pushing creativity. We are an **open-ended species**—driven by curiosity, dissatisfied with "good enough", and always reaching for what’s next. But here’s the catch: most of our AI systems today are not quite there yet. They’re built for specific tasks, optimized for efficiency rather than exploration. While this approach has taken us far, researchers at Google DeepMind recently argued<d-cite key="hughes2024position"></d-cite> that it won’t be enough to reach artificial superintelligence (ASI). So, the big question is: 
+
+Why do humans keep inventing new musical genres, designing cities that float on water, and imagining life beyond our universe? It’s because we've inherited nature’s restless, boundary-pushing creativity. We are an **open-ended species**—driven by curiosity, dissatisfied with "good enough", and always reaching for what’s next. But here’s the catch: most of our AI systems today are not quite there yet. They’re built for specific tasks, optimized for efficiency rather than exploration. While this approach has taken us far, researchers at Google DeepMind recently argued<d-cite key="hughes2024position"></d-cite> that it won’t be enough to reach artificial superintelligence (ASI). So, the big question is:
 
 > Can we teach AI to be as endlessly creative as humans or even nature itself?
 
@@ -492,21 +493,23 @@ In this post, we’ll dive into the fascinating world of open-ended AI and explo
 ## The endless creativity of nature
 
 Before we talk about AI, let's take a moment to appreciate the masterpiece that is biological evolution. Over 3.5 billion years, evolution has produced an almost unimaginable diversity of life forms. From extremophile bacteria that party in boiling volcanic vents to the 86 billion neurons in your brain that somehow let you understand these words, nature has been running the ultimate open-ended algorithm. What makes evolution so special? It's the ultimate improvisational artist. There's no predetermined goal, no final "perfect organism" to achieve, no optimization objective written in stone. Instead, evolution continuously explores the space of possible life forms through three deceptively simple ingredients:
+
 - **Variation** (mutation and recombination create new possibilities)
-- **Selection** (the environment acts as a brutal but fair critic)  
+- **Selection** (the environment acts as a brutal but fair critic)
 - **Retention** (successful innovations become building blocks for the next experiment)
 
 This process has given us everything from the compound eyes of dragonflies (which inspired fiber optic technology) to the echolocation abilities of bats (which influenced radar development) to the language capabilities of humans (which... well, led to this blog post). Each innovation becomes a stepping stone for further exploration, creating an open-ended spiral of increasing complexity and capability. But perhaps most remarkably, evolution never gets "stuck" in local optima for long. When faced with mass extinctions (e.g., ice ages, asteroid impacts, dramatic atmospheric changes), life doesn't just survive, it reinvents itself. Not through careful planning, but through relentless exploration of what [Stuart Kauffman](https://en.wikipedia.org/wiki/Stuart_Kauffman) calls ["the adjacent possible"](https://www.youtube.com/watch?v=nEtATZePGmg)<d-footnote>The "adjacent possible" is a concept introduced by theoretical biologist Stuart Kauffman, referring to the space of potential next steps that are one step away from the current state. In evolution, this represents all the possible immediate mutations, combinations, or adaptations that could emerge from existing life forms.</d-footnote>. Thus, evolution is basically the universe's way of asking: "I wonder what would happen if...?", and now imagine if we could capture even a fraction of this creative restlessness in our AI systems. This is where open-endedness comes in.
 
 ## What is open-endedness?
-Imagine you're playing with LEGO blocks. A *closed system* is like following the instruction manual to build the exact model shown on the box — step by step, brick by brick. You follow steps 1–47, and voilà: you’ve built a sleek-looking car that looks just like everyone else’s.
+
+Imagine you're playing with LEGO blocks. A _closed system_ is like following the instruction manual to build the exact model shown on the box — step by step, brick by brick. You follow steps 1–47, and voilà: you’ve built a sleek-looking car that looks just like everyone else’s.
 
 <img src="{{ '/assets/img/lego.jpeg' | relative_url }}" alt="LEGO bricks" class="center" width="100%" class="l-body rounded z-depth-1 center">
 <div class="l-gutter caption" markdown="1">
 **Figure 1.** A pile of LEGO bricks.
 </div>
 
-But an *open-ended system* is what happens when you toss the instructions aside and let curiosity take the wheel. You start building a car, but then wonder: "What if it could fly?" So you add propellers. Then you think, "What if it could go underwater too?" So you give it fins and a submersible dome. Before long, you’ve created something entirely new — a flying, diving, transforming vehicle that reconfigures itself depending on where it is. The beauty of open-endedness is this endless sense of possibility — no fixed goal, no final answer. Just a continuous chain of ideas sparking even better ones.
+But an _open-ended system_ is what happens when you toss the instructions aside and let curiosity take the wheel. You start building a car, but then wonder: "What if it could fly?" So you add propellers. Then you think, "What if it could go underwater too?" So you give it fins and a submersible dome. Before long, you’ve created something entirely new — a flying, diving, transforming vehicle that reconfigures itself depending on where it is. The beauty of open-endedness is this endless sense of possibility — no fixed goal, no final answer. Just a continuous chain of ideas sparking even better ones.
 
 More formally, researchers from Google DeepMind define a system as open-ended if it continuously produces artifacts that are both **novel** (new and different) and **learnable** (useful and comprehensible)<d-cite key="hughes2024position"></d-cite>. Think of it as the sweet spot between pure randomness (novel but useless) and pure repetition (learnable but boring).
 
@@ -565,15 +568,15 @@ Fast forward to the 2010s, and we hit the modern era of open-ended AI. Generativ
 
 ## Limitations of current AI systems
 
-Most AI systems today follow a predictable pattern: they are trained to optimize for a specific objective, and then they are deployed to solve that problem. This is a very efficient way to solve problems, but it has a few limitations. As [Kenneth Stanley](https://www.kenstanley.net/) and [Joel Lehman](https://joellehman.com) brilliantly articulate in "Why Greatness Cannot Be Planned"<d-cite key="stanley2015greatness"></d-cite>, this goal-oriented approach creates the so-called *objective deception*<d-footnote>Objective deception refers to the counterintuitive phenomenon where directly pursuing a specific goal often leads away from achieving it. Stanley and Lehman argue that the most significant discoveries and innovations often come as byproducts of exploration rather than targeted optimization.</d-footnote>, such that the pursuit of specific goals often leads us away from more interesting discoveries. Once these systems reach their optimization target, they become what I call *intellectual fossils*<d-footnote>By "intellectual fossils," I mean AI systems whose capabilities are permanently fixed at the moment their training ended—like prehistoric creatures preserved in amber, they retain their form but cannot adapt or evolve further.</d-footnote>– perfectly preserved specimens that can't evolve further. Their capabilities are frozen at the moment their training ended, unable to learn from new experiences or develop novel skills.
+Most AI systems today follow a predictable pattern: they are trained to optimize for a specific objective, and then they are deployed to solve that problem. This is a very efficient way to solve problems, but it has a few limitations. As [Kenneth Stanley](https://www.kenstanley.net/) and [Joel Lehman](https://joellehman.com) brilliantly articulate in "Why Greatness Cannot Be Planned"<d-cite key="stanley2015greatness"></d-cite>, this goal-oriented approach creates the so-called _objective deception_<d-footnote>Objective deception refers to the counterintuitive phenomenon where directly pursuing a specific goal often leads away from achieving it. Stanley and Lehman argue that the most significant discoveries and innovations often come as byproducts of exploration rather than targeted optimization.</d-footnote>, such that the pursuit of specific goals often leads us away from more interesting discoveries. Once these systems reach their optimization target, they become what I call _intellectual fossils_<d-footnote>By "intellectual fossils," I mean AI systems whose capabilities are permanently fixed at the moment their training ended—like prehistoric creatures preserved in amber, they retain their form but cannot adapt or evolve further.</d-footnote>– perfectly preserved specimens that can't evolve further. Their capabilities are frozen at the moment their training ended, unable to learn from new experiences or develop novel skills.
 
 Open-ended systems offer an elegant escape from these limitations. Instead of optimizing for fixed objectives, they embrace what we might call "productive uncertainty", or the willingness to explore without knowing exactly what they're looking for. Here's how open-endedness may break through each barrier:
 
-| Barrier | Open-ended systems |
-|---------|--------------------------------|
+| Barrier             | Open-ended systems                                                                                                                                            |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Fixed Problem Space | Discover new problems worth solving rather than just solving predefined problems. Develop meta-skills to learn, adapt, and transfer knowledge across domains. |
-| Narrow Objectives | Use novelty search<sup>2</sup> and quality-diversity<sup>3</sup> approaches. Ask "What's interesting?" rather than "What optimizes metric X?" |
-| Static Capabilities | Treat achievements as stepping stones rather than destinations. Use mastered skills as foundations for exploring new challenges. |
+| Narrow Objectives   | Use novelty search<sup>2</sup> and quality-diversity<sup>3</sup> approaches. Ask "What's interesting?" rather than "What optimizes metric X?"                 |
+| Static Capabilities | Treat achievements as stepping stones rather than destinations. Use mastered skills as foundations for exploring new challenges.                              |
 
 <div class="box-warning" markdown="1" title="Side-note">
 <sup>2</sup> Novelty search refers to an algorithm that searches with no objective other than continually finding novel behaviors in the search space<d-cite key="lehman2011novelty"></d-cite>.
@@ -583,9 +586,11 @@ Open-ended systems offer an elegant escape from these limitations. Instead of op
 </div>
 
 ## Open-endedness in action
+
 Enough theory let's see open-endedness in action! Below are some of the most exciting demonstrations of open-ended AI systems that I have come across.
 
 ### Voyager
+
 Our first example is [Voyager](https://github.com/MineDojo/Voyager)<d-cite key="wang2023voyager"></d-cite>, an AI agent that explores Minecraft with endless curiosity. Unlike traditional game AI that follows scripted behaviors, Voyager is powered by large language models (specifically GPT-4) and consists of three key innovations: an automatic curriculum that maximizes exploration, a growing skill library that stores reusable code for complex behaviors, and an iterative prompting system that incorporates feedback to improve performance. What makes Voyager special is its ability to learn continuously without human intervention - it sets its own goals, acquires diverse skills, and makes novel discoveries through pure experimentation<d-footnote>Compared to previous approaches, Voyager achieves impressive results: it collects 3.3× more unique items, travels 2.3× further distances, and reaches key technological milestones up to 15.3× faster, all while developing interpretable and transferable skills.</d-footnote>. Most importantly, the skills it develops are interpretable, compositional, and transferable to new scenarios. Voyager can take what it learns in one Minecraft world and apply those capabilities to solve novel challenges in entirely new environments, demonstrating true open-ended learning.
 
 <video src="{{ '/assets/img/voyager.mp4' | relative_url }}" alt="Voyager" class="center" width="100%" autoplay muted loop controls>
@@ -597,7 +602,8 @@ Our first example is [Voyager](https://github.com/MineDojo/Voyager)<d-cite key="
 
 ### The AI Scientist
 
-Perhaps the most ambitious demonstration of open-endedness is [The AI Scientist](https://github.com/SakanaAI/AI-Scientist)<d-cite key="lu2024ai"></d-cite>, developed by [Sakana AI](https://sakana.ai/ai-scientist/) in collaboration with the University of Oxford and University of British Columbia. This groundbreaking system represents the first comprehensive framework for fully automatic scientific discovery, enabling foundation models to perform research independently across the entire research lifecycle. The AI Scientist automates four main processes: 
+Perhaps the most ambitious demonstration of open-endedness is [The AI Scientist](https://github.com/SakanaAI/AI-Scientist)<d-cite key="lu2024ai"></d-cite>, developed by [Sakana AI](https://sakana.ai/ai-scientist/) in collaboration with the University of Oxford and University of British Columbia. This groundbreaking system represents the first comprehensive framework for fully automatic scientific discovery, enabling foundation models to perform research independently across the entire research lifecycle. The AI Scientist automates four main processes:
+
 - **Idea generation** (brainstorming novel research directions and checking novelty via Semantic Scholar)
 - **Experimental iteration** (executing experiments and generating visualizations)
 - **Paper write-up** (producing complete manuscripts in LaTeX)
@@ -619,7 +625,7 @@ Even more impressively, The AI Scientist-v2<d-cite key="yamada2025ai"></d-cite> 
 
 ### AI-Generating Algorithms
 
-[Jeff Clune](https://www.jeffclune.com/) has proposed one of the most ambitious visions: [AI-Generating Algorithms (AI-GAs)](https://alphaxiv.org/abs/1905.10985)<d-cite key="clune2019ai"></d-cite>, representing an alternate paradigm to the dominant "manual AI approach" where researchers attempt to discover and combine individual pieces of intelligence. Instead of hand-designing solutions, AI-GAs automatically learn how to produce general AI, following the clear trend in machine learning where learned solutions eventually replace hand-designed ones. The AI-GA approach rests on 3 pillars: 
+[Jeff Clune](https://www.jeffclune.com/) has proposed one of the most ambitious visions: [AI-Generating Algorithms (AI-GAs)](https://alphaxiv.org/abs/1905.10985)<d-cite key="clune2019ai"></d-cite>, representing an alternate paradigm to the dominant "manual AI approach" where researchers attempt to discover and combine individual pieces of intelligence. Instead of hand-designing solutions, AI-GAs automatically learn how to produce general AI, following the clear trend in machine learning where learned solutions eventually replace hand-designed ones. The AI-GA approach rests on 3 pillars:
 
 1. **Meta-learning architectures** that can automatically discover neural network designs
 2. **Meta-learning the learning algorithms themselves** rather than using fixed optimization methods
@@ -641,7 +647,9 @@ Interested readers can refer to my previous [post](https://richardcsuwandi.githu
 The full vision involves AI that can design not just its software and algorithms, but potentially even its hardware and architecture, making AI-GAs a compelling candidate for achieving more general intelligence through automated discovery rather than manual engineering.
 
 ## Safety in an open-ended world
+
 Now for the elephant in the room: if we build AI systems that can continuously discover new capabilities and behaviors, how do we ensure they remain safe and beneficial? Open-endedness is incredibly powerful, but as they say, "with great power comes great responsibility". By definition, we can't predict what open-ended systems will discover (because that's the whole point!). This creates unique safety questions:
+
 - What if an open-ended system discovers new ways to manipulate humans?
 - How do we prevent it from finding exploits in its environment or constraints?
 - Can we ensure it maintains beneficial goals even as it develops new capabilities?
@@ -660,7 +668,9 @@ The idea is that rather than trying to solve all safety challenges through purel
 </div>
 
 ## Takeaways
+
 Long ago on Earth, life was simple — just single-celled organisms. Then came the [Cambrian Explosion](https://en.wikipedia.org/wiki/Cambrian_explosion)<d-footnote>The Cambrian Explosion was a relatively brief period when most major animal phyla appeared in the fossil record. In just 10-25 million years, life went from simple forms to complex organisms with eyes, shells, and sophisticated body plans—demonstrating nature's capacity for rapid, open-ended innovation.</d-footnote>, a time when life suddenly became much more complex and diverse as creatures of all shapes and sizes began to appear. Now imagine something similar happening with AI. We're getting close to a moment when AI systems won't just be tools — they'll be creative, evolving partners that help us in many different areas. Here's what that could look like:
+
 - **AI Scientists** who keep exploring and making discoveries around the clock
 - **AI Artists** who create new kinds of music, art, and stories we've never seen before
 - **AI Engineers** who design buildings, spaceships, and even new types of computers

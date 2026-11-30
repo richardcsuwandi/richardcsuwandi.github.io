@@ -112,12 +112,13 @@ pagination:
   {% assign tags = post.tags | join: "" %} {% comment %} Used to check if post.tags is empty {% endcomment %}
   {% assign categories = post.categories | join: "" %} {% comment %} Used to check if post.categories is empty {% endcomment %}
 
-  {% assign temp_slugified_tags_array = "" | split: "" %}
-  {% for t in post.tags %}
-    {% capture captured_slug %}{{ t | slugify }}{% endcapture %}
-    {% assign temp_slugified_tags_array = temp_slugified_tags_array | push: captured_slug %}
-  {% endfor %}
-  {% assign post_tags_for_data_attr = temp_slugified_tags_array | join: ',' %}
+{% assign temp_slugified_tags_array = "" | split: "" %}
+{% for t in post.tags %}
+{% capture captured_slug %}{{ t | slugify }}{% endcapture %}
+{% assign temp_slugified_tags_array = temp_slugified_tags_array | push: captured_slug %}
+{% endfor %}
+{% assign post_tags_for_data_attr = temp_slugified_tags_array | join: ',' %}
+
   <div class="col d-flex align-items-stretch blog-post-card" data-tags="{{ post_tags_for_data_attr }}">
     <div class="card w-100">
       <div class="card-body d-flex flex-column">
@@ -141,7 +142,7 @@ pagination:
             {% endif %}
           </h5>
           <p class="card-text small text-muted" style="margin-top: 0.25rem; margin-bottom: 0.75rem; font-size: 1.1rem;">{{ post.description }}</p>
-          
+
           <div class="mt-auto">
             <p class="post-meta" style="font-size: 0.8 rem; color: #888; margin-bottom: 0.75rem;">
               {{ read_time }} min read &nbsp; &middot; &nbsp;
@@ -150,7 +151,7 @@ pagination:
               &nbsp; &middot; &nbsp; {{ post.external_source }}
               {% endif %}
             </p>
-            
+
             {% if tags != "" or categories != "" %}
             <ul class="list-unstyled d-flex flex-wrap" style="padding:0; margin:0; gap: 0.3rem;">
                 {% if tags != "" %}
@@ -178,6 +179,7 @@ pagination:
         </div>
       </div>
     </div>
+
   </div>
 {%- endfor -%}
 </div>
@@ -187,5 +189,5 @@ pagination:
 </div>
 
 {% if page.pagination.enabled %}
-  {% include pagination.liquid %}
+{% include pagination.liquid %}
 {% endif %}

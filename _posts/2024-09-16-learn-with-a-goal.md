@@ -17,10 +17,10 @@ htmlwidgets: true
 #       name: Anonymous
 
 authors:
- - name: Richard Cornelius Suwandi
-   url: "https://richardcsuwandi.github.io/"
-   affiliations:
-     name: The Chinese University of Hong Kong, Shenzhen
+  - name: Richard Cornelius Suwandi
+    url: "https://richardcsuwandi.github.io/"
+    affiliations:
+      name: The Chinese University of Hong Kong, Shenzhen
 
 # must be the exact same name as your blogpost
 bibliography: 2024-09-16-learn-with-a-goal.bib
@@ -118,7 +118,7 @@ _styles: >
     border-radius: 5px 3px 3px 5px;
     position: relative;
   }
-  
+
   /* Title styling for boxes */
   .box-note[title]::before, .box-warning[title]::before, .box-error[title]::before, .box-important[title]::before {
     content: attr(title);
@@ -129,7 +129,7 @@ _styles: >
     padding-bottom: 5px;
     border-bottom: 1px solid rgba(0,0,0,0.1);
   }
-  
+
   d-article .box-note {
     background-color: #f9f9f9;
     border-left-color: #9db2d8;
@@ -137,7 +137,7 @@ _styles: >
   d-article .box-note[title]::before {
     color:rgb(0, 0, 0);
   }
-  
+
   d-article .box-warning {
     background-color: #f9f9f9;
     border-left-color: #f8de92;
@@ -145,7 +145,7 @@ _styles: >
   d-article .box-warning[title]::before {
     color:rgb(0, 0, 0);
   }
-  
+
   d-article .box-error {
     background-color: #f9f9f9;
     border-left-color: #ddb4be;
@@ -153,7 +153,7 @@ _styles: >
   d-article .box-error[title]::before {
     color:rgb(0, 0, 0);
   }
-  
+
   d-article .box-important {
     background-color: #f9f9f9;
     border-left-color: #a8c08a;
@@ -161,7 +161,7 @@ _styles: >
   d-article .box-important[title]::before {
     color:rgb(0, 0, 0);
   }
-  
+
   html[data-theme='dark'] d-article .box-note {
     background-color: #2f2f2f;
     border-left-color: #9db2d8;
@@ -170,7 +170,7 @@ _styles: >
     color:rgb(255, 255, 255);
     border-bottom-color: #686868;
   }
-  
+
   html[data-theme='dark'] d-article .box-warning {
     background-color: #2f2f2f;
     border-left-color: #f8de92;
@@ -179,7 +179,7 @@ _styles: >
     color:rgb(255, 255, 255);
     border-bottom-color: #686868;
   }
-  
+
   html[data-theme='dark'] d-article .box-error {
     background-color: #2f2f2f;
     border-left-color: #ddb4be;
@@ -188,7 +188,7 @@ _styles: >
     color:rgb(255, 255, 255);
     border-bottom-color: #686868;
   }
-  
+
   html[data-theme='dark'] d-article .box-important {
     background-color: #2f2f2f;
     border-left-color: #a8c08a;
@@ -208,7 +208,7 @@ _styles: >
     line-height: 1.2;
     text-align: left;
   }
-  
+
   /* Fix spacing in references section */
   d-citation-list .references .title {
     margin-bottom: -5px;
@@ -474,15 +474,18 @@ _styles: >
     }
   }
 ---
+
 Traditionally, Bayesian optimization (BO) has been perceived as a technique for optimizing expensive objective functions through efficient data sampling, while active learning (AL) is often seen as a way to selectively query data to improve model performance. Recently, Fiore et al. (2024)<d-cite key="di2024active"></d-cite> proposed a unified perspective of BO and AL, arguing that both can be viewed as adaptive sampling schemes guided by common learning principles toward a given optimization goal. In this post, we will explore the key ideas presented in the paper and discuss the implications of this unified perspective.
 
 ## Goal-driven learning
+
 Goal-driven learning<d-cite key="bui2007goal"></d-cite> can described as:
+
 <aside class="l-body box-important" markdown="1" title="Definition">
 A decision-making process in which each decision is made to acquire specific information about the system of interest that contributes the most to achieve a given a goal.
 </aside>
 
-BO and AL can be regarded as goal-driven procedures, where a surrogate model is built to capture the behavior of a system or effectively inform an optimization procedure to minimize the given objective.  This goal-driven process seeks to determine the "best" location of the domain to acquire information about the system, and refine the surrogate model towards the goal. Mathematically, it can be formulated as:
+BO and AL can be regarded as goal-driven procedures, where a surrogate model is built to capture the behavior of a system or effectively inform an optimization procedure to minimize the given objective. This goal-driven process seeks to determine the "best" location of the domain to acquire information about the system, and refine the surrogate model towards the goal. Mathematically, it can be formulated as:
 
 $$
   x^* = \arg \min_{x \in \mathcal{X}} f(R(x))
@@ -491,19 +494,21 @@ $$
 where $$f$$ is the objective and $$R(x)$$ is the response of the system. Here, $$f$$ may represent the error between the surrogate approximation and the response, such that the goal is to minimize the error to improve the accuracy of the surrogate. Alternatively, $$f$$ may also represents a performance indicator based on the response, so the goal is to minimize this indicator to improve the system's performance.
 
 ## Adaptive sampling
+
 BO and AL use adaptive sampling schemes to efficiently accomplish a given goal while adapting to the previously collected information:
+
 - In BO, the goal is to minimize the objective function by iteratively selecting the next location to sample based on the surrogate model. The surrogate model is updated after each sample to refine the approximation and guide the next decision.
 - In AL, the goal is to minimize the generalization error of a model by iteratively selecting the next sample to improve the model's performance. The model is updated after each sample to refine the approximation and guide the next decision.
 
 We can further classify adaptive sampling schemes into three main categories:
 
-| Category | Description |
-|----------|-------------|
-| Adaptive Probing | Methods that do not rely on a surrogate model and directly probe the system to gather information in a sequential manner. |
-| Adaptive Modeling| Methods that compute a surrogate model independently, without using it to inform the sampling process. |
-| Adaptive Learning| Methods that use information from the surrogate model to make decisions and update the model based on those decisions. |
+| Category          | Description                                                                                                               |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Adaptive Probing  | Methods that do not rely on a surrogate model and directly probe the system to gather information in a sequential manner. |
+| Adaptive Modeling | Methods that compute a surrogate model independently, without using it to inform the sampling process.                    |
+| Adaptive Learning | Methods that use information from the surrogate model to make decisions and update the model based on those decisions.    |
 
-The key distinction between these categories lies in the concept of *goal-driven learning*, which is the distinctive element of the adaptive learning class. In this paradigm, the learner actively gathers information from the surrogate model to guide its decisions towards the desired goal, and the surrogate model is consequently improved by the outcome of these decisions.
+The key distinction between these categories lies in the concept of _goal-driven learning_, which is the distinctive element of the adaptive learning class. In this paradigm, the learner actively gathers information from the surrogate model to guide its decisions towards the desired goal, and the surrogate model is consequently improved by the outcome of these decisions.
 
 In contrast, the adaptive probing and adaptive modeling classes do not exhibit this goal-driven learning characteristic. Adaptive probing methods operate without the aid of a surrogate, while adaptive modeling approaches compute a surrogate that is not directly used to inform the sampling process.
 
@@ -513,13 +518,16 @@ In contrast, the adaptive probing and adaptive modeling classes do not exhibit t
 </div>
 
 ## Learning and infill criteria
+
 The strong synergy between AL and BO is rooted in the substantial analogy between the learning criteria that drive the AL procedure and the infill criteria that characterize the BO scheme.
 
 ### Learning criteria
+
 Learning criteria establish a metric for quantifying the gains of all the possible learner decisions, and prescribe an optimal decision based in information acquired from the surrogate model. In AL, there are 3 essential learning criteria<d-cite key="he2014active"></d-cite>:
-1. **Informativeness:** The sampling policy is driven by the goal of acquiring the *most informative samples*, i.e., the ones that are expected to contribute the maximum information.
-2. **Representativeness:** The sampling policy aims to select *samples that are representative* of the target domain, exploiting the structure of the problem to direct queries to locations
-3. **Diversity:** The sampling policy seeks to select *samples that are diverse*, i.e., well-spread across the domain, preventing the concentration of queries in small local regions.
+
+1. **Informativeness:** The sampling policy is driven by the goal of acquiring the _most informative samples_, i.e., the ones that are expected to contribute the maximum information.
+2. **Representativeness:** The sampling policy aims to select _samples that are representative_ of the target domain, exploiting the structure of the problem to direct queries to locations
+3. **Diversity:** The sampling policy seeks to select _samples that are diverse_, i.e., well-spread across the domain, preventing the concentration of queries in small local regions.
 
 <img src="{{ '/assets/img/learning_criteria.png' | relative_url }}" alt="transformer" class="center" width="100%" class="l-body rounded z-depth-1 center">
 <div class="l-gutter caption" markdown="1">
@@ -527,9 +535,11 @@ Learning criteria establish a metric for quantifying the gains of all the possib
 </div>
 
 ### Infill criteria
+
 On the other hand, the infill criteria in BO provides a measure of the information gain that would result from sampling at a particular location. The most common infill criteria are<d-cite key="garnett2023bayesian"></d-cite>:
-1. **Global exploration:** This criterion focuses on choosing samples in regions of *high predictive uncertainty*, enhancing global awareness of the search space. However, this approach may not direct resources optimally towards the specific goal.
-2. **Local exploitation:** This criterion prioritizes choosing samples in regions with *high predictive mean*, focusing the search on promising areas. Yet, it may result in less accurate knowledge of the overall objective function distribution.
+
+1. **Global exploration:** This criterion focuses on choosing samples in regions of _high predictive uncertainty_, enhancing global awareness of the search space. However, this approach may not direct resources optimally towards the specific goal.
+2. **Local exploitation:** This criterion prioritizes choosing samples in regions with _high predictive mean_, focusing the search on promising areas. Yet, it may result in less accurate knowledge of the overall objective function distribution.
 
 <aside class="l-body box-warning" markdown="1" title="Remark">
 Overall, we can observe a strong correspondence between the learning criteria in AL and the infill criteria in BO:
@@ -538,6 +548,7 @@ Overall, we can observe a strong correspondence between the learning criteria in
 </aside>
 
 ## Takeaways
+
 BO and AL have traditionally been viewed as distinct fields with separate goals and methodologies. However, this paper provides a unified perspective that highlights the shared principles underlying both fields. By recognizing the synergy between BO and AL, we can leverage the strengths of each field to develop more powerful and efficient learning algorithms.
 
 ## Citation

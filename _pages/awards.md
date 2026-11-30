@@ -8,6 +8,8 @@ nav_order: 7
 ---
 
 #### Awards
+
 {% for award in site.data.awards %}
+
 - {{ award.title }}, {{ award.year }}
-{% endfor %}
+  {% endfor %}

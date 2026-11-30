@@ -2,7 +2,7 @@
 
 // Global typography and spacing
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 16px;
   line-height: 1.8;
   font-weight: 300;
@@ -17,14 +17,15 @@ a {
   text-decoration: none;
   font-weight: inherit;
   transition: color 0.2s ease;
-  
+
   &:hover {
     color: var(--global-theme-color);
   }
 }
 
 // Make sure bold text is properly displayed
-strong, b {
+strong,
+b {
   font-weight: 600; /* Use proper bold weight */
 }
 
@@ -56,7 +57,12 @@ d-article {
   }
 
   // Heading anchors stay plain (section titles, not inline links)
-  h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
+  h1 a,
+  h2 a,
+  h3 a,
+  h4 a,
+  h5 a,
+  h6 a {
     color: inherit;
     text-decoration: none;
     border-bottom: none;
@@ -78,8 +84,13 @@ d-article {
 }
 
 // Headings with Inter
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Inter', sans-serif;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Inter", sans-serif;
   font-weight: 600;
   line-height: 1.3;
   margin-bottom: 1.5rem;
@@ -291,26 +302,26 @@ p {
   overflow: hidden;
   transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
   margin-bottom: 2rem;
-  
+
   &:hover {
     transform: translateY(-8px);
     box-shadow: 0 15px 30px rgba(14, 165, 233, 0.08);
   }
-  
+
   .card-title {
-    font-family: 'Inter', sans-serif;
+    font-family: "Inter", sans-serif;
     font-size: 1.25rem;
     font-weight: 700;
     margin-bottom: 1rem;
   }
-  
+
   .card-body {
     padding: 1.5rem;
   }
-  
+
   .card-img-top {
     transition: all 0.4s ease;
-    
+
     &:hover {
       transform: scale(1.03);
     }
@@ -319,7 +330,7 @@ p {
 
 // Buttons with modern styling
 .btn {
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
   font-weight: 600;
   letter-spacing: 0.3px;
   padding: 0.6rem 1.25rem;
@@ -329,32 +340,32 @@ p {
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
-  
+
   &:hover {
     transform: translateY(-3px);
     box-shadow: 0 7px 14px rgba(0, 0, 0, 0.1);
   }
-  
+
   &.btn-primary {
     background-color: var(--global-theme-color);
     color: white;
-    
+
     &:hover {
       background-color: var(--global-hover-color);
     }
   }
-  
+
   &.btn-outline-primary {
     background-color: transparent;
     border: 1px solid var(--global-theme-color);
     color: var(--global-theme-color);
-    
+
     &:hover {
       background-color: var(--global-theme-color);
       color: white;
     }
   }
-  
+
   &.btn-sm {
     padding: 0.4rem 0.8rem;
     font-size: 0.875rem;
@@ -367,22 +378,23 @@ p {
   background-color: var(--global-bg-color);
   border-bottom: none;
   box-shadow: 0 2px 15px rgba(0, 0, 0, 0.02);
-  
+
   .navbar-brand {
-    font-family: 'Inter', sans-serif;
+    font-family: "Inter", sans-serif;
     font-weight: 700;
     font-size: 1.3rem;
     letter-spacing: -0.01em;
   }
-  
+
   .navbar-nav .nav-item .nav-link {
     font-weight: 500;
     padding: 0.5rem 1.25rem;
     margin: 0 0.25rem;
     border-radius: 6px;
     transition: all 0.3s ease;
-    
-    &:hover, &.active {
+
+    &:hover,
+    &.active {
       color: #0063c9 !important; // Light mode hover color
       background-color: transparent;
     }
@@ -392,12 +404,12 @@ p {
 // Profile section styling
 .profile {
   margin-bottom: 3rem;
-  
+
   img {
     border-radius: 8px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
     transition: all 0.5s ease;
-    
+
     &:hover {
       transform: scale(1.02);
       box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
@@ -409,19 +421,25 @@ p {
 .social {
   margin-top: 2rem;
   margin-bottom: 2rem;
-  
+
   .contact-icons {
     display: flex;
     justify-content: center;
     gap: 1.5rem;
     margin-bottom: 1.5rem;
   }
-  
-  .fa, .fab, .fas, .fa-solid, .fa-brands, .ai, svg {
+
+  .fa,
+  .fab,
+  .fas,
+  .fa-solid,
+  .fa-brands,
+  .ai,
+  svg {
     transition: all 0.3s ease;
     font-size: 1.5rem;
     opacity: 0.8;
-    
+
     &:hover {
       transform: translateY(-5px);
       opacity: 1;
@@ -436,22 +454,22 @@ footer {
   margin-top: 4rem;
   background-color: var(--global-footer-bg-color);
   border-top: none;
-  
+
   .container {
     display: flex;
     flex-direction: column;
     align-items: center;
   }
-  
+
   a {
     color: var(--global-footer-text-color);
     font-weight: 500;
-    
+
     &:hover {
       color: var(--global-theme-color);
     }
   }
-  
+
   p {
     margin-bottom: 0.5rem;
     font-size: 0.9rem;
@@ -462,19 +480,19 @@ footer {
 .post-list {
   li {
     padding: 2rem 0;
-    
+
     h3 {
       font-size: 1.75rem;
       margin-bottom: 1rem;
     }
-    
+
     .post-meta {
-      font-family: 'Inter', sans-serif;
+      font-family: "Inter", sans-serif;
       font-size: 0.9rem;
       margin-bottom: 1rem;
       color: var(--global-text-color-light);
     }
-    
+
     p {
       margin-bottom: 1.5rem;
     }
@@ -486,13 +504,13 @@ footer {
   ol.bibliography {
     list-style: none;
     padding: 0;
-    
+
     li {
       margin-bottom: 0; // Remove default spacing since cards have their own
       padding-bottom: 0;
     }
   }
-  
+
   // Publication title styling
   .publication-title {
     font-size: 1.6rem !important; // Smaller than default post titles
@@ -500,61 +518,61 @@ footer {
     margin-top: 0 !important; // Remove top margin for better alignment
     margin-bottom: 0.75rem !important; // Adjust padding/spacing
     line-height: 1.3 !important;
-    
+
     a {
       text-decoration: none !important; // Remove underline
-      
+
       &:hover {
         text-decoration: none !important;
         color: var(--global-theme-color);
       }
     }
   }
-  
+
   // Publication authors styling
   .publication-authors {
     font-size: 1.05rem;
     color: var(--global-text-color);
     margin-bottom: 0.5rem;
     line-height: 1.4;
-    
+
     strong {
       font-weight: 600;
     }
-    
+
     .more-authors-toggle {
       text-decoration: underline;
-      
+
       &:hover {
         color: var(--global-theme-color) !important;
       }
     }
   }
-  
+
   // Publication venue styling
   .publication-venue {
     font-size: 1rem;
     color: var(--global-text-color); // Changed from text-color-light to avoid gray
     font-style: italic;
     line-height: 1.3;
-    
+
     em {
       color: var(--global-text-color); // Ensure venue name isn't gray
     }
   }
-  
+
   // Abstract panel styling
   .publication-abstract {
     border-radius: 8px;
     transition: all 0.3s ease;
-    
+
     .abstract-content {
       h5 {
         font-weight: 600;
         font-size: 1rem;
         margin-bottom: 0.75rem;
       }
-      
+
       p {
         font-size: 0.95rem;
         line-height: 1.5;
@@ -562,27 +580,27 @@ footer {
       }
     }
   }
-  
-     // Dark mode abstract styling
-   html[data-theme='dark'] & {
-     .publication-abstract {
-       background-color: var(--global-card-bg-color) !important;
-       
-       .abstract-content {
-         h5 {
-           color: var(--global-text-color);
-         }
-         
-         p {
-           color: var(--global-text-color);
-         }
-       }
-     }
-   }
+
+  // Dark mode abstract styling
+  html[data-theme="dark"] & {
+    .publication-abstract {
+      background-color: var(--global-card-bg-color) !important;
+
+      .abstract-content {
+        h5 {
+          color: var(--global-text-color);
+        }
+
+        p {
+          color: var(--global-text-color);
+        }
+      }
+    }
+  }
 }
 
 // Dark mode body link colors only
-html[data-theme='dark'] {
+html[data-theme="dark"] {
   // Content links: blue, no underline
   .container a:not(.navbar a):not(.nav-link):not(.tag-link):not(.opensource-card):not(.opensource-pacman),
   .container-fluid a:not(.navbar a):not(.nav-link):not(.tag-link):not(.opensource-card):not(.opensource-pacman),
@@ -603,66 +621,69 @@ html[data-theme='dark'] {
   }
 
   // Publication button/links keep readable contrast on dark cards
-  .publications a:not(.navbar a):not(.nav-link):not(.post-title-horizontal a):not(.tag-link):not(.view-paper-badge):not(.alphaxiv-link-badge):not(.github-code-badge):not(.x-thread-badge) {
+  .publications
+    a:not(.navbar a):not(.nav-link):not(.post-title-horizontal a):not(.tag-link):not(.view-paper-badge):not(.alphaxiv-link-badge):not(
+      .github-code-badge
+    ):not(.x-thread-badge) {
     color: var(--global-text-color);
 
     &:hover {
       color: var(--global-theme-color);
     }
   }
-  
-     // Dark mode navbar styling - make it more specific
-   .navbar .navbar-nav .nav-item .nav-link {
-     color: var(--global-text-color) !important;
-     
-     &:hover, &.active {
-       color: #68b2ff !important; // Dark mode hover color
-     }
-   }
-   
-   // Dark mode publication styling
-   .publications {
-     .post-title-horizontal a {
-       color: #ffffff !important; // Light blue for publication titles
-       
-       &:hover {
-         color: #4da3ff !important;
-       }
-     }
-     
-     .tag-link {
-       color: white !important; // White text for tags
-       
-       &:hover {
-         color: white !important; // Keep white text on hover
-       }
-     }
-   }
 
-   // Dark mode blog post content links
-   .blog-post-card a:not(.tag-link):not(.view-paper-badge):not(.alphaxiv-link-badge):not(.github-code-badge):not(.x-thread-badge)
-   {
-     color: #ffffff !important;
-     
-     &:hover {
-       color: #4da3ff !important;
-     }
-   }
-   
-   // Exclude other navbar and header links from this styling
-   .navbar a:not(.nav-link),
-   h1 a,
-   h2 a,
-   h3 a,
-   h4 a,
-   h5 a,
-   h6 a {
-     color: var(--global-text-color) !important;
-     
-     &:hover {
-       color: var(--global-theme-color) !important;
-     }
-   }
+  // Dark mode navbar styling - make it more specific
+  .navbar .navbar-nav .nav-item .nav-link {
+    color: var(--global-text-color) !important;
+
+    &:hover,
+    &.active {
+      color: #68b2ff !important; // Dark mode hover color
+    }
+  }
+
+  // Dark mode publication styling
+  .publications {
+    .post-title-horizontal a {
+      color: #ffffff !important; // Light blue for publication titles
+
+      &:hover {
+        color: #4da3ff !important;
+      }
+    }
+
+    .tag-link {
+      color: white !important; // White text for tags
+
+      &:hover {
+        color: white !important; // Keep white text on hover
+      }
+    }
+  }
+
+  // Dark mode blog post content links
+  .blog-post-card a:not(.tag-link):not(.view-paper-badge):not(.alphaxiv-link-badge):not(.github-code-badge):not(.x-thread-badge) {
+    color: #ffffff !important;
+
+    &:hover {
+      color: #4da3ff !important;
+    }
+  }
+
+  // Exclude other navbar and header links from this styling
+  .navbar a:not(.nav-link),
+  h1 a,
+  h2 a,
+  h3 a,
+  h4 a,
+  h5 a,
+  h6 a {
+    color: var(--global-text-color) !important;
+
+    &:hover {
+      color: var(--global-theme-color) !important;
+    }
+  }
 }
 
 // Projects grid
@@ -670,9 +691,9 @@ html[data-theme='dark'] {
   .grid-item {
     margin-bottom: 2.5rem;
   }
-  
+
   h2.category {
-    font-family: 'Inter', sans-serif;
+    font-family: "Inter", sans-serif;
     font-size: 2rem;
     margin-bottom: 2rem;
     color: var(--global-text-color);
@@ -680,9 +701,9 @@ html[data-theme='dark'] {
     border-bottom: none;
     position: relative;
     padding-bottom: 1rem;
-    
+
     &::after {
-      content: '';
+      content: "";
       position: absolute;
       bottom: 0;
       left: 0;
@@ -704,13 +725,13 @@ pre {
 }
 
 code {
-  font-family: 'Inter', monospace;
+  font-family: "Inter", monospace;
   font-size: 0.9rem;
 }
 
 // Blockquotes
 blockquote {
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
   font-style: italic;
   font-size: 1.1rem;
   line-height: 1.7;
@@ -729,20 +750,20 @@ table {
   border-radius: 6px;
   overflow: hidden;
   box-shadow: 0 3px 15px rgba(0, 0, 0, 0.03);
-  
+
   th {
-    font-family: 'Inter', sans-serif;
+    font-family: "Inter", sans-serif;
     font-weight: 600;
     padding: 1rem;
     background-color: var(--global-footer-bg-color);
     border-bottom: 1px solid var(--global-divider-color);
   }
-  
+
   td {
     padding: 1rem;
     border-bottom: 1px solid var(--global-divider-color);
   }
-  
+
   tr:last-child td {
     border-bottom: none;
   }
@@ -754,8 +775,14 @@ table {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 // Selected text styling
@@ -773,7 +800,7 @@ table {
   padding: 0;
   width: 100%;
   z-index: 1;
-  
+
   h1 {
     position: relative;
     margin: 0;

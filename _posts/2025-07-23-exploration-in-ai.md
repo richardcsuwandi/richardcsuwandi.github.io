@@ -17,10 +17,10 @@ htmlwidgets: true
 #       name: Anonymous
 
 authors:
- - name: Richard Cornelius Suwandi
-   url: "https://richardcsuwandi.github.io/"
-   affiliations:
-     name: The Chinese University of Hong Kong, Shenzhen
+  - name: Richard Cornelius Suwandi
+    url: "https://richardcsuwandi.github.io/"
+    affiliations:
+      name: The Chinese University of Hong Kong, Shenzhen
 
 # must be the exact same name as your blogpost
 bibliography: 2025-07-23-exploration-in-ai.bib
@@ -121,7 +121,7 @@ _styles: >
     border-radius: 5px 3px 3px 5px;
     position: relative;
   }
-  
+
   /* Title styling for boxes */
   .box-note[title]::before, .box-warning[title]::before, .box-error[title]::before, .box-important[title]::before {
     content: attr(title);
@@ -132,7 +132,7 @@ _styles: >
     padding-bottom: 5px;
     border-bottom: 1px solid rgba(0,0,0,0.1);
   }
-  
+
   d-article .box-note {
     background-color: #f9f9f9;
     border-left-color: #9db2d8;
@@ -140,7 +140,7 @@ _styles: >
   d-article .box-note[title]::before {
     color:rgb(0, 0, 0);
   }
-  
+
   d-article .box-warning {
     background-color: #f9f9f9;
     border-left-color: #f8de92;
@@ -148,7 +148,7 @@ _styles: >
   d-article .box-warning[title]::before {
     color:rgb(0, 0, 0);
   }
-  
+
   d-article .box-error {
     background-color: #f9f9f9;
     border-left-color: #ddb4be;
@@ -156,7 +156,7 @@ _styles: >
   d-article .box-error[title]::before {
     color:rgb(0, 0, 0);
   }
-  
+
   d-article .box-important {
     background-color: #f9f9f9;
     border-left-color: #a8c08a;
@@ -164,7 +164,7 @@ _styles: >
   d-article .box-important[title]::before {
     color:rgb(0, 0, 0);
   }
-  
+
   html[data-theme='dark'] d-article .box-note {
     background-color: #2f2f2f;
     border-left-color: #9db2d8;
@@ -173,7 +173,7 @@ _styles: >
     color:rgb(255, 255, 255);
     border-bottom-color: #686868;
   }
-  
+
   html[data-theme='dark'] d-article .box-warning {
     background-color: #2f2f2f;
     border-left-color: #f8de92;
@@ -182,7 +182,7 @@ _styles: >
     color:rgb(255, 255, 255);
     border-bottom-color: #686868;
   }
-  
+
   html[data-theme='dark'] d-article .box-error {
     background-color: #2f2f2f;
     border-left-color: #ddb4be;
@@ -191,7 +191,7 @@ _styles: >
     color:rgb(255, 255, 255);
     border-bottom-color: #686868;
   }
-  
+
   html[data-theme='dark'] d-article .box-important {
     background-color: #2f2f2f;
     border-left-color: #a8c08a;
@@ -211,7 +211,7 @@ _styles: >
     line-height: 1.2;
     text-align: left;
   }
-  
+
   /* Fix spacing in references section */
   d-citation-list .references .title {
     margin-bottom: -5px;
@@ -477,6 +477,7 @@ _styles: >
     }
   }
 ---
+
 One of the most thought-provoking moments for me at [ICML 2025](https://icml.cc/) didn’t come from a new architecture or a scaling law. It emerged from a simple, unsettling question: What happens when AI stops exploring? Recent breakthroughs in AI—especially in LLMs—have been fueled not by curiosity, but by curation. By training on vast amounts of human-generated data, models like LLMs bypass the messy, uncertain process of active exploration. Instead, they absorb a pre-digested version of our collective knowledge, effectively "pre-exploring" the world through the lens of what’s already been written<d-footnote>Eric Jang once called these models excellent "data sponges", as they are really great at memorizing vast amounts of data and can do this quickly by training with batch sizes in the tens of thousands.</d-footnote>. While these models can recombine, paraphrase, and simulate, they rarely discover new things. This is the core mission of the [Exploration in AI Today (EXAIT)](https://exait-workshop.github.io/) Workshop at ICML 2025: to confront the quiet crisis of over-exploitation and re-center exploration to enable progress in modern AI. Because whether it’s a robot learning to walk, a recommender system fighting filter bubbles<d-footnote>"Filter bubbles" refers to the phenomenon where users are only shown familiar content.</d-footnote>, or an AI searching for a drug in a vast space of possible molecules, the path to breakthroughs isn’t paved by more data alone. In this post, we will explore the science of intelligent exploration, from the basics of novelty search to the cutting-edge of open-endedness.
 
 <img src="{{ '/assets/img/exait.png' | relative_url }}" alt="EXAIT Workshop" class="center" width="100%" class="l-body rounded z-depth-1 center">
@@ -530,7 +531,7 @@ One of QD's most striking successes came in robotics, where MAP-Elites generated
 
 {% include youtube.html id="KFDMm666QBU" %}
 
-Another notable QD algorithm is Go-Explore<d-cite key="ecoffet2019go"></d-cite>. Go-Explore works in two phases: first, it systematically explores and remembers promising states—even those that seem irrelevant at first. Then, in a second phase, it robustifies these solutions to ensure they work reliably in the real, noisy environment. By explicitly separating exploration from exploitation, Go-Explore was able to crack [Montezuma's Revenge](https://en.wikipedia.org/wiki/Montezuma%27s_Revenge_(video_game)), discovering not just one way to win, but mapping out a constellation of valuable approaches.
+Another notable QD algorithm is Go-Explore<d-cite key="ecoffet2019go"></d-cite>. Go-Explore works in two phases: first, it systematically explores and remembers promising states—even those that seem irrelevant at first. Then, in a second phase, it robustifies these solutions to ensure they work reliably in the real, noisy environment. By explicitly separating exploration from exploitation, Go-Explore was able to crack [Montezuma's Revenge](<https://en.wikipedia.org/wiki/Montezuma%27s_Revenge_(video_game)>), discovering not just one way to win, but mapping out a constellation of valuable approaches.
 
 {% include youtube.html id="L_E3w_gHBOY" %}
 
@@ -578,7 +579,7 @@ Instead of hand-designing architectures, let evolution discover designs optimize
 
 ### Meta-learning learning algorithms
 
-This involves evolving not just what the network learns, but *how* it learns. Examples include:
+This involves evolving not just what the network learns, but _how_ it learns. Examples include:
 
 - **Learned optimizers**<d-cite key="metz2019understanding"></d-cite>: Instead of using SGD or Adam, train neural networks to optimize other neural networks. These "learned optimizers" can adapt their strategy based on the loss landscape.
 - **Meta-learning with gradient descent**<d-cite key="finn2017model"></d-cite>: Model-agnostic meta-learning (MAML) trains models to be good at learning new tasks with just a few gradient steps.
@@ -636,7 +637,7 @@ The combination of a powerful environment generator and an agent forms a virtuou
 
 ## Exploration is the future
 
-One way to understand the urgency of re-centering exploration in AI is through the lens of the emerging [Software²](https://blog.minch.co/2022/11/15/software-squared.html) paradigm. While traditional deep learning ([Software 2.0](https://karpathy.medium.com/software-2-0-a64152b37c35)) focuses on learning from vast, static datasets, Software² envisions a new generation of AI systems that actively seek out and generate their own training data. This shift—from passively absorbing curated data to actively exploring and producing new, informative experiences—places exploration at the heart of progress. In this view, the ability of an AI to decide *what* data to learn from, and to continually expand its own learning environment, becomes a critical driver of generality and innovation. As we move toward more open-ended and self-improving AI, the science of exploration is poised to become the central engine of advancement.
+One way to understand the urgency of re-centering exploration in AI is through the lens of the emerging [Software²](https://blog.minch.co/2022/11/15/software-squared.html) paradigm. While traditional deep learning ([Software 2.0](https://karpathy.medium.com/software-2-0-a64152b37c35)) focuses on learning from vast, static datasets, Software² envisions a new generation of AI systems that actively seek out and generate their own training data. This shift—from passively absorbing curated data to actively exploring and producing new, informative experiences—places exploration at the heart of progress. In this view, the ability of an AI to decide _what_ data to learn from, and to continually expand its own learning environment, becomes a critical driver of generality and innovation. As we move toward more open-ended and self-improving AI, the science of exploration is poised to become the central engine of advancement.
 
 <img src="{{ '/assets/img/generalized_exp.png' | relative_url }}" alt="Software²" class="center" width="100%" class="l-body rounded z-depth-1 center">
 <div class="l-gutter caption" markdown="1">
@@ -653,7 +654,6 @@ Closely related is the vision articulated in [The Era of Experience](https://sto
 ## Takeaways
 
 Intelligent exploration lies at the heart of discovery, creativity, and adaptation—across science, innovation, and AI. We have just seen that breakthroughs rarely come from following a single, well-trodden path. Instead, they emerge from venturing into the unknown, embracing diversity, and allowing for serendipity and surprise. As AI evolves, the most capable and resilient systems will be those that do more than optimize known patterns—they will actively seek the adjacent possible, generate novel experiences, and expand the frontiers of knowledge. To build truly general and self-improving systems, we must elevate exploration to a first-class principle in AI design. The future belongs to those who explore. Let us design AI that does the same.
-
 
 ## Citation
 

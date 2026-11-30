@@ -168,16 +168,8 @@
       svg.setAttribute("viewBox", "0 0 " + width + " " + height);
       svg.setAttribute("height", height);
       svg.appendChild(svgEl("title", {}, "Temperature changes a synthetic decoder distribution"));
-      svg.appendChild(
-        svgEl(
-          "desc",
-          {},
-          "Probability bars for twelve debugging continuations. Color groups outputs by the hypothesis they test."
-        )
-      );
-      svg.appendChild(
-        svgEl("text", { class: "cev-axis", x: width, y: 14, "text-anchor": "end" }, "probability")
-      );
+      svg.appendChild(svgEl("desc", {}, "Probability bars for twelve debugging continuations. Color groups outputs by the hypothesis they test."));
+      svg.appendChild(svgEl("text", { class: "cev-axis", x: width, y: 14, "text-anchor": "end" }, "probability"));
 
       decoder.forEach(function (item, idx) {
         var y = top + idx * rowHeight;
@@ -205,9 +197,7 @@
         });
         bar.appendChild(svgEl("title", {}, item.label + " · " + hypothesisName));
         svg.appendChild(bar);
-        svg.appendChild(
-          svgEl("text", { class: "cev-svg-value", x: width, y: y + 5 }, formatPercent(p, p < 0.01 ? 1 : 0))
-        );
+        svg.appendChild(svgEl("text", { class: "cev-svg-value", x: width, y: y + 5 }, formatPercent(p, p < 0.01 ? 1 : 0)));
       });
 
       var summary =
@@ -294,13 +284,7 @@
 
       svg.appendChild(svgEl("text", { class: "cev-axis", x: x, y: matrixTop - 7 }, "step 1"));
       if (horizon > 2) {
-        svg.appendChild(
-          svgEl(
-            "text",
-            { class: "cev-axis", x: x + usedWidth, y: matrixTop - 7, "text-anchor": "end" },
-            "step " + horizon
-          )
-        );
+        svg.appendChild(svgEl("text", { class: "cev-axis", x: x + usedWidth, y: matrixTop - 7, "text-anchor": "end" }, "step " + horizon));
       }
 
       matrix.forEach(function (row, rowIndex) {
@@ -366,15 +350,7 @@
         )
       );
 
-      drawPanel(
-        0,
-        0,
-        panelWidth,
-        "Resample every step",
-        localSuccess + " / " + N_DRAWS + " succeeded",
-        simulation.local,
-        horizon
-      );
+      drawPanel(0, 0, panelWidth, "Resample every step", localSuccess + " / " + N_DRAWS + " succeeded", simulation.local, horizon);
 
       if (stacked) {
         svg.appendChild(
@@ -465,9 +441,11 @@
     "spoil sport stage stain stare steam stone store style sugar table teach their thing think tiger " +
     "trade trail train trend trial under value video vital voice waste watch water weird white " +
     "whole woman world worse write young"
-  ).split(" ").filter(function (word) {
-    return word.length === 5 && uniqueCount(word.split("")) === 5;
-  });
+  )
+    .split(" ")
+    .filter(function (word) {
+      return word.length === 5 && uniqueCount(word.split("")) === 5;
+    });
 
   function wordleFeedback(guess, target) {
     return guess.split("").map(function (letter, index) {
@@ -534,9 +512,7 @@
         var attempt = attempts[rowIndex];
         for (var col = 0; col < 5; col++) {
           var visible = attempt && col < attempt.visible;
-          row.appendChild(
-            makeTile(attempt ? attempt.guess[col] : "", attempt ? attempt.feedback[col] : "", visible)
-          );
+          row.appendChild(makeTile(attempt ? attempt.guess[col] : "", attempt ? attempt.feedback[col] : "", visible));
         }
         board.appendChild(row);
       }
@@ -610,11 +586,7 @@
       stepButton.disabled = running || solved() || attempts.length >= 6;
       targetButton.disabled = running;
       revealButton.disabled = running;
-      stepButton.textContent = solved()
-        ? "Solved"
-        : attempts.length >= 6
-          ? "Six episodes used"
-          : "Run episode " + (attempts.length + 1);
+      stepButton.textContent = solved() ? "Solved" : attempts.length >= 6 ? "Six episodes used" : "Run episode " + (attempts.length + 1);
       stateMetric.textContent = running ? "Committing" : solved() ? "Solved" : attempts.length >= 6 ? "Exhausted" : "Ready";
       renderBoard();
       renderKeyboard();
@@ -664,32 +636,42 @@
 
       for (var col = 1; col <= 5; col++) {
         (function (visibleLetters) {
-          setTimeout(function () {
-            if (token !== runToken) return;
-            attempt.visible = visibleLetters;
-            renderBoard();
-          }, delay * (visibleLetters + 1));
+          setTimeout(
+            function () {
+              if (token !== runToken) return;
+              attempt.visible = visibleLetters;
+              renderBoard();
+            },
+            delay * (visibleLetters + 1)
+          );
         })(col);
       }
 
-      setTimeout(function () {
-        if (token !== runToken) return;
-        candidates = candidates.filter(function (candidate) {
-          return sameFeedback(wordleFeedback(currentSample, candidate), feedback);
-        });
-        running = false;
-        setPhase("update");
-        var didSolve = currentSample === target;
-        status.textContent = didSolve
-          ? "The sampled hypothesis matched the environment. The episode receives reward 1."
-          : "Feedback removes inconsistent hypotheses: posterior support contracts from " + before + " to " + candidates.length + ".";
-        setLiveText(
-          live,
-          "Episode " + attempts.length + " guessed " + currentSample.toUpperCase() + ". " +
-            (didSolve ? "It found the target." : "The posterior shrank from " + before + " to " + candidates.length + " words.")
-        );
-        renderSummary();
-      }, delay * 7 + (reducedMotion ? 0 : 100));
+      setTimeout(
+        function () {
+          if (token !== runToken) return;
+          candidates = candidates.filter(function (candidate) {
+            return sameFeedback(wordleFeedback(currentSample, candidate), feedback);
+          });
+          running = false;
+          setPhase("update");
+          var didSolve = currentSample === target;
+          status.textContent = didSolve
+            ? "The sampled hypothesis matched the environment. The episode receives reward 1."
+            : "Feedback removes inconsistent hypotheses: posterior support contracts from " + before + " to " + candidates.length + ".";
+          setLiveText(
+            live,
+            "Episode " +
+              attempts.length +
+              " guessed " +
+              currentSample.toUpperCase() +
+              ". " +
+              (didSolve ? "It found the target." : "The posterior shrank from " + before + " to " + candidates.length + " words.")
+          );
+          renderSummary();
+        },
+        delay * 7 + (reducedMotion ? 0 : 100)
+      );
     }
 
     stepButton.addEventListener("click", runEpisode);
@@ -743,30 +725,30 @@
     flask: [
       { tag: "path", attrs: { d: "M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" } },
       { tag: "path", attrs: { d: "M6.453 15h11.094" } },
-      { tag: "path", attrs: { d: "M8.5 2h7" } }
+      { tag: "path", attrs: { d: "M8.5 2h7" } },
     ],
     radio: [
       { tag: "path", attrs: { d: "M16.247 7.761a6 6 0 0 1 0 8.478" } },
       { tag: "path", attrs: { d: "M19.075 4.933a10 10 0 0 1 0 14.134" } },
       { tag: "path", attrs: { d: "M4.925 19.067a10 10 0 0 1 0-14.134" } },
       { tag: "path", attrs: { d: "M7.753 16.239a6 6 0 0 1 0-8.478" } },
-      { tag: "circle", attrs: { cx: "12", cy: "12", r: "2" } }
+      { tag: "circle", attrs: { cx: "12", cy: "12", r: "2" } },
     ],
     tv: [
       { tag: "path", attrs: { d: "m17 2-5 5-5-5" } },
-      { tag: "rect", attrs: { width: "20", height: "15", x: "2", y: "7", rx: "2" } }
+      { tag: "rect", attrs: { width: "20", height: "15", x: "2", y: "7", rx: "2" } },
     ],
     archive: [
       { tag: "rect", attrs: { width: "20", height: "5", x: "2", y: "3", rx: "1" } },
       { tag: "path", attrs: { d: "M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" } },
-      { tag: "path", attrs: { d: "M10 12h4" } }
+      { tag: "path", attrs: { d: "M10 12h4" } },
     ],
     fork: [
       { tag: "circle", attrs: { cx: "12", cy: "18", r: "3" } },
       { tag: "circle", attrs: { cx: "6", cy: "6", r: "3" } },
       { tag: "circle", attrs: { cx: "18", cy: "6", r: "3" } },
       { tag: "path", attrs: { d: "M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9" } },
-      { tag: "path", attrs: { d: "M12 12v3" } }
+      { tag: "path", attrs: { d: "M12 12v3" } },
     ],
     vault: [
       { tag: "rect", attrs: { width: "18", height: "18", x: "3", y: "3", rx: "2" } },
@@ -778,30 +760,30 @@
       { tag: "path", attrs: { d: "m7.9 16.1 2.7-2.7" } },
       { tag: "circle", attrs: { cx: "16.5", cy: "16.5", r: "0.5", class: "is-fill" } },
       { tag: "path", attrs: { d: "m13.4 13.4 2.7 2.7" } },
-      { tag: "circle", attrs: { cx: "12", cy: "12", r: "2" } }
+      { tag: "circle", attrs: { cx: "12", cy: "12", r: "2" } },
     ],
     lockKey: [
       { tag: "circle", attrs: { cx: "12", cy: "16", r: "1" } },
       { tag: "rect", attrs: { x: "3", y: "10", width: "18", height: "12", rx: "2" } },
-      { tag: "path", attrs: { d: "M7 10V7a5 5 0 0 1 10 0v3" } }
+      { tag: "path", attrs: { d: "M7 10V7a5 5 0 0 1 10 0v3" } },
     ],
     lock: [
       { tag: "rect", attrs: { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2" } },
-      { tag: "path", attrs: { d: "M7 11V7a5 5 0 0 1 10 0v4" } }
+      { tag: "path", attrs: { d: "M7 11V7a5 5 0 0 1 10 0v4" } },
     ],
     door: [
       { tag: "path", attrs: { d: "M10 12h.01" } },
       { tag: "path", attrs: { d: "M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14" } },
-      { tag: "path", attrs: { d: "M2 20h20" } }
+      { tag: "path", attrs: { d: "M2 20h20" } },
     ],
     user: [
       { tag: "path", attrs: { d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" } },
-      { tag: "circle", attrs: { cx: "12", cy: "7", r: "4" } }
+      { tag: "circle", attrs: { cx: "12", cy: "7", r: "4" } },
     ],
     check: [
       { tag: "circle", attrs: { cx: "12", cy: "12", r: "10" } },
-      { tag: "path", attrs: { d: "m9 12 2 2 4-4" } }
-    ]
+      { tag: "path", attrs: { d: "m9 12 2 2 4-4" } },
+    ],
   };
 
   function labHere(episode) {

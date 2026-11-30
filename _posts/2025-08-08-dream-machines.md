@@ -17,10 +17,10 @@ htmlwidgets: true
 #       name: Anonymous
 
 authors:
- - name: Richard Cornelius Suwandi
-   url: "https://richardcsuwandi.github.io/"
-   affiliations:
-     name: The Chinese University of Hong Kong, Shenzhen
+  - name: Richard Cornelius Suwandi
+    url: "https://richardcsuwandi.github.io/"
+    affiliations:
+      name: The Chinese University of Hong Kong, Shenzhen
 
 # must be the exact same name as your blogpost
 bibliography: 2025-08-08-dream-machines.bib
@@ -122,7 +122,7 @@ _styles: >
     border-radius: 5px 3px 3px 5px;
     position: relative;
   }
-  
+
   /* Title styling for boxes */
   .box-note[title]::before, .box-warning[title]::before, .box-error[title]::before, .box-important[title]::before, .box-example[title]::before {
     content: attr(title);
@@ -133,7 +133,7 @@ _styles: >
     padding-bottom: 5px;
     border-bottom: 1px solid rgba(0,0,0,0.1);
   }
-  
+
   d-article .box-note {
     background-color: #f9f9f9;
     border-left-color: #9db2d8;
@@ -141,7 +141,7 @@ _styles: >
   d-article .box-note[title]::before {
     color:rgb(0, 0, 0);
   }
-  
+
   d-article .box-warning {
     background-color: #f9f9f9;
     border-left-color: #f8de92;
@@ -149,7 +149,7 @@ _styles: >
   d-article .box-warning[title]::before {
     color:rgb(0, 0, 0);
   }
-  
+
   d-article .box-error {
     background-color: #f9f9f9;
     border-left-color: #ddb4be;
@@ -157,7 +157,7 @@ _styles: >
   d-article .box-error[title]::before {
     color:rgb(0, 0, 0);
   }
-  
+
   d-article .box-important {
     background-color: #f9f9f9;
     border-left-color: #a8c08a;
@@ -173,8 +173,8 @@ _styles: >
   d-article .box-example[title]::before {
     color:rgb(0, 0, 0);
   }
-  
-  
+
+
   html[data-theme='dark'] d-article .box-note {
     background-color: #2f2f2f;
     border-left-color: #9db2d8;
@@ -183,7 +183,7 @@ _styles: >
     color:rgb(255, 255, 255);
     border-bottom-color: #686868;
   }
-  
+
   html[data-theme='dark'] d-article .box-warning {
     background-color: #2f2f2f;
     border-left-color: #f8de92;
@@ -192,7 +192,7 @@ _styles: >
     color:rgb(255, 255, 255);
     border-bottom-color: #686868;
   }
-  
+
   html[data-theme='dark'] d-article .box-error {
     background-color: #2f2f2f;
     border-left-color: #ddb4be;
@@ -201,7 +201,7 @@ _styles: >
     color:rgb(255, 255, 255);
     border-bottom-color: #686868;
   }
-  
+
   html[data-theme='dark'] d-article .box-important {
     background-color: #2f2f2f;
     border-left-color: #a8c08a;
@@ -231,7 +231,7 @@ _styles: >
     line-height: 1.2;
     text-align: left;
   }
-  
+
   /* References styling: keep link beside title and prevent overlap */
   d-citation-list .references li {
     margin: 0 0 .6rem 0;
@@ -502,7 +502,8 @@ _styles: >
     }
   }
 ---
-A young girl sits, not in front of a screen, but within a world of her own making. With a thought, she conjures a cyberpunk metropolis—a sprawling cityscape alive with neon lights and towering skyscrapers. The air is thick with the scent of rain as crowds of people navigate elevated walkways under umbrellas, their reflections shimmering on wet surfaces below. She slips into the body of a luminous [koi](https://en.wikipedia.org/wiki/Koi), diving through this immersive world from an aquatic perspective. The city comes alive around her, its neon glow reflecting off her scales as she swims past towering buildings and floating advertisements. She is not just playing a game; she is living in a dream—a world that responds to her every whim, a world that learns and grows with her. This is not a scene from a distant science fiction novel. This is the future that "dream machines" like [Genie 3](https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/) are beginning to build, one pixel at a time. 
+
+A young girl sits, not in front of a screen, but within a world of her own making. With a thought, she conjures a cyberpunk metropolis—a sprawling cityscape alive with neon lights and towering skyscrapers. The air is thick with the scent of rain as crowds of people navigate elevated walkways under umbrellas, their reflections shimmering on wet surfaces below. She slips into the body of a luminous [koi](https://en.wikipedia.org/wiki/Koi), diving through this immersive world from an aquatic perspective. The city comes alive around her, its neon glow reflecting off her scales as she swims past towering buildings and floating advertisements. She is not just playing a game; she is living in a dream—a world that responds to her every whim, a world that learns and grows with her. This is not a scene from a distant science fiction novel. This is the future that "dream machines" like [Genie 3](https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/) are beginning to build, one pixel at a time.
 
 <video src="{{ '/assets/img/genie3_koi.mp4' | relative_url }}" alt="Genie 3" class="center" width="100%" autoplay muted loop controls>
   Your browser does not support the video tag.
@@ -515,7 +516,7 @@ These models aren't just tools for creating games. They are engines of experienc
 
 ## The birth of dream machines
 
-For years, AI has dazzled us with its creative abilities, from [writing eloquent stories](https://www.theatlantic.com/technology/archive/2022/12/chatgpt-ai-writing-college-student-essays/672371/) and [generating stunning artwork](https://www.midjourney.com/explore?tab=video_top) to [producing convincing video](https://deepmind.google/models/veo/). But now, with models like Genie, we are witnessing a new kind of breakthrough. Rather than simply creating content to be observed, these models generate *worlds* that can be explored and shaped in real time. For example, we can now generate a 3D world from a single image, and even interact with it in real time. This shift marks the beginning of what NVIDIA's Jensen Huang envisioned—a future where [every single pixel will be generated, not rendered](https://www.youtube.com/watch?v=Y2F8yisiS6E).
+For years, AI has dazzled us with its creative abilities, from [writing eloquent stories](https://www.theatlantic.com/technology/archive/2022/12/chatgpt-ai-writing-college-student-essays/672371/) and [generating stunning artwork](https://www.midjourney.com/explore?tab=video_top) to [producing convincing video](https://deepmind.google/models/veo/). But now, with models like Genie, we are witnessing a new kind of breakthrough. Rather than simply creating content to be observed, these models generate _worlds_ that can be explored and shaped in real time. For example, we can now generate a 3D world from a single image, and even interact with it in real time. This shift marks the beginning of what NVIDIA's Jensen Huang envisioned—a future where [every single pixel will be generated, not rendered](https://www.youtube.com/watch?v=Y2F8yisiS6E).
 
 The path to interactive world generation began with a crucial realization: the most sophisticated video generation models were inadvertently learning to simulate reality. When OpenAI unveiled [Sora](https://openai.com/index/video-generation-models-as-world-simulators/)<d-cite key="videoworldsimulators2024"></d-cite> in early 2024, they explicitly positioned it not just as a video generator, but as a "world simulator"<d-footnote>During that time, OpenAI claimed that scaling video generation models is a promising path towards building general purpose simulators of the physical world.</d-footnote>. What made Sora remarkable wasn't just its visual fidelity, but its apparent understanding of physical laws. Objects moved with convincing momentum, liquids flowed naturally, and complex interactions emerged without explicit programming. The model had learned these behaviors by observing millions of hours of video, internalizing patterns of how the world works at a level that went far beyond surface appearances.
 
@@ -528,11 +529,11 @@ The path to interactive world generation began with a crucial realization: the m
 
 Google's [Veo 3](https://deepmind.google/models/veo/)<d-cite key="veo3"></d-cite> pushed these capabilities further, offering unprecedented creative control through reference images, camera movement specifications, and synchronized audio generation. The result was a new genre of AI-generated content, including entirely novel forms like AI [ASMR](https://en.wikipedia.org/wiki/ASMR) videos that pushed the boundaries of synthetic media.
 
-Yet for all their sophistication, these systems shared a fundamental limitation that highlighted the next frontier. You could watch their generated worlds, but you couldn't inhabit them<d-footnote>While AI models like Sora and Veo can generate stunning, immersive scenes, they lack the interactivity to let users freely explore or alter the environment in real time.</d-footnote>.  This gap between observation and interaction represents one of the most significant challenges in AI today: how do we move from systems that generate convincing simulations to systems that generate inhabitable realities? The answer lies in understanding the so-called "world models"—AI systems that don't just generate plausible content, but maintain consistent internal representations of how worlds work.
+Yet for all their sophistication, these systems shared a fundamental limitation that highlighted the next frontier. You could watch their generated worlds, but you couldn't inhabit them<d-footnote>While AI models like Sora and Veo can generate stunning, immersive scenes, they lack the interactivity to let users freely explore or alter the environment in real time.</d-footnote>. This gap between observation and interaction represents one of the most significant challenges in AI today: how do we move from systems that generate convincing simulations to systems that generate inhabitable realities? The answer lies in understanding the so-called "world models"—AI systems that don't just generate plausible content, but maintain consistent internal representations of how worlds work.
 
 ### What is a "world model"?
 
-Before we dive deeper, let's clarify what we mean by a "world model." 
+Before we dive deeper, let's clarify what we mean by a "world model."
 
 <div class="box-note" markdown="1" title="Definition">
 A world model is a system that can simulate the dynamics of an environment.
@@ -547,7 +548,7 @@ To understand this better, consider the following intuitive example from <d-cite
 Imagine you're playing a baseball game. You have mere milliseconds to decide how to swing—less time than it takes for visual signals to travel from eyes to brain. Yet professional players consistently make contact. How? Their brains have developed predictive models that can anticipate where and when the ball will arrive, allowing for subconscious, reflexive responses based on internal simulations of the ball's trajectory.
 </div>
 
-AI world models also use similar principles to simulate our physical world. They learn the "rules" not through explicit programming, but by *observing countless examples of how things behave*. For instance, a world model might discover that water flows downward and around obstacles, objects cast shadows that change with lighting, and characters maintain consistent appearances from different angles.
+AI world models also use similar principles to simulate our physical world. They learn the "rules" not through explicit programming, but by _observing countless examples of how things behave_. For instance, a world model might discover that water flows downward and around obstacles, objects cast shadows that change with lighting, and characters maintain consistent appearances from different angles.
 
 ### How to build a world model?
 
@@ -572,8 +573,9 @@ The role of the C is to map the current compressed state and predicted future to
 
 ### Learning inside dreams
 
-Perhaps the most remarkable capability of world models is to "learn inside dreams". Instead of learning in the real world, an agent can learn to perform tasks entirely within the simulated environment generated by its own world model. The process works like this: 
-1. The world model observes the real environment and learns its dynamics. 
+Perhaps the most remarkable capability of world models is to "learn inside dreams". Instead of learning in the real world, an agent can learn to perform tasks entirely within the simulated environment generated by its own world model. The process works like this:
+
+1. The world model observes the real environment and learns its dynamics.
 2. The controller trains by taking actions in this learned simulation, experiencing consequences and rewards without ever touching the actual environment.
 3. The trained policy transfers back to reality.
 
@@ -607,7 +609,6 @@ Discovers and learns a discrete action space entirely from observing video trans
 Generates the next frame tokens given the current state and a chosen latent action<d-footnote>This component uses a sophisticated autoregressive architecture based on MaskGIT, which generates video tokens in parallel rather than sequentially.</d-footnote>. When a user selects an action, the dynamics model predicts how the world should change, generating new video tokens that maintain visual and physical consistency with the previous frame.
 </div>
 
-
 <img src="{{ '/assets/img/genie_architecture.png' | relative_url }}" alt="Genie Architecture" class="center" width="100%" class="l-body rounded z-depth-1 center">
 <div class="l-gutter caption" markdown="1">
 **Figure 4.** Genie takes in $T$ frames of video as input, tokenizes them into discrete tokens $\mathbf{z}$ via the video tokenizer, and infers the latent actions $\tilde{\mathbf{a}}$ between each frame with the latent action model. Both are then passed to the dynamics model to generate predictions for the next $T$ frames in an iterative manner.
@@ -626,7 +627,7 @@ The original Genie's transformation of 2D sprite-based games into interactive, e
 
 While the original Genie operated on discrete video tokens in 2D space, Genie 2 employs an **autoregressive latent diffusion model**<d-cite key="rombach2022high"></d-cite> trained on a massive dataset of 3D game videos. This hybrid approach combines the sequential prediction capabilities of autoregressive models with the high-quality generation of diffusion models. The system processes video through a sophisticated **autoencoder**<d-cite key="kingma2013auto"></d-cite> that maps high-resolution 3D scenes into a compressed latent space. Within this space, a large **transformer**<d-cite key="dosovitskiy2020image"></d-cite> dynamics model—similar in structure to large language models but adapted for spatial-temporal prediction—learns to generate coherent sequences of 3D environments. The use of **classifier-free guidance**<d-cite key="ho2022classifier"></d-cite> during inference allows for precise control over action execution, ensuring that user inputs translate reliably into desired environmental changes.
 
-One of Genie 2's most impressive capabilities is its ability to transform **real-world photographs** into interactive 3D environments. Show it a picture of a forest path, and it generates a navigable woodland where grass sways in the wind and leaves rustle overhead. Provide an image of a rushing river, and it creates a dynamic aquatic environment with flowing water and realistic fluid dynamics. This capability suggests that Genie 2 has developed sophisticated *scene understanding* that goes beyond simple pattern matching. The model appears to infer the three-dimensional structure of scenes, the likely physics governing environmental elements, and the potential interaction affordances—all from a single static image.
+One of Genie 2's most impressive capabilities is its ability to transform **real-world photographs** into interactive 3D environments. Show it a picture of a forest path, and it generates a navigable woodland where grass sways in the wind and leaves rustle overhead. Provide an image of a rushing river, and it creates a dynamic aquatic environment with flowing water and realistic fluid dynamics. This capability suggests that Genie 2 has developed sophisticated _scene understanding_ that goes beyond simple pattern matching. The model appears to infer the three-dimensional structure of scenes, the likely physics governing environmental elements, and the potential interaction affordances—all from a single static image.
 
 <video src="{{ '/assets/img/genie2_demo.mp4' | relative_url }}" alt="Genie 2" class="center" width="100%" autoplay muted loop controls>
   Your browser does not support the video tag.
@@ -659,23 +660,24 @@ Genie 3 also introduces **promptable world events**, where you can instantly tra
 
 The progression from Genie 1 to Genie 3 is mind-blowing considering that the timeframe was only about 1.5 years! Here's a table comparing the features of the three generations:
 
-| Feature | Genie 1 | Genie 2 | Genie 3 |
-|---------|---------|---------|---------|
-| **Resolution** | Low (2D sprites) | 360p | 720p |
-| **Control** | Basic 2D actions | Limited keyboard/mouse actions | Navigation + promptable world events |
-| **Interaction latency** | Not real-time | Not real-time | Real-time |
-| **Interaction horizon** | Few seconds | 10–20 seconds | Multiple minutes |
-| **Visual memory** | Minimal consistency | Minimal, scenes changed quickly | Remembers objects and details for ~1 minute |
-| **Scene consistency** | 2D sprite coherence | Frequent visual shifts in 3D | Stable, believable 3D environments |
+| Feature                 | Genie 1             | Genie 2                         | Genie 3                                     |
+| ----------------------- | ------------------- | ------------------------------- | ------------------------------------------- |
+| **Resolution**          | Low (2D sprites)    | 360p                            | 720p                                        |
+| **Control**             | Basic 2D actions    | Limited keyboard/mouse actions  | Navigation + promptable world events        |
+| **Interaction latency** | Not real-time       | Not real-time                   | Real-time                                   |
+| **Interaction horizon** | Few seconds         | 10–20 seconds                   | Multiple minutes                            |
+| **Visual memory**       | Minimal consistency | Minimal, scenes changed quickly | Remembers objects and details for ~1 minute |
+| **Scene consistency**   | 2D sprite coherence | Frequent visual shifts in 3D    | Stable, believable 3D environments          |
 
 ### Waking up to a new reality
 
 We stand at the threshold of a transformative era—one where the ancient human dream of creation becomes as accessible as natural language. The dream machines like Genie represent more than technological achievement. They herald a fundamental shift in how we conceive of digital creation, learning, and experience. Imagine:
-- *AI that learns like life evolved*—trained in vast, dynamic worlds simulating billions of real-world experiences<d-footnote>This what Jeff Clune usually refers to as "Darwinian complete" search spaces, an environment that can generate any possible learning environment. </d-footnote>, accelerating the path to true AGI through immersive, adaptive environments.
-- *Creativity without limits*—filmmakers, artists, and storytellers bringing entire worlds to life from a single sentence, turning imagination into interactive reality in real time.
-- *Education redefined*—students stepping into history, medicine, or engineering challenges through lifelike simulations, mastering skills in safe, personalized, and endlessly adaptable virtual environments.
 
-Yet perhaps the most exciting part is what we *cannot yet* imagine. We are likely only glimpsing the surface<d-footnote>As Tim Rocktäschel tweeted, "we have only scratched the surface of what can be done with prompting and post-training of foundational world models."</d-footnote> of what becomes possible when anyone can conjure interactive worlds from imagination alone. Though the challenges ahead are substantial and real<d-footnote>As DeepMind suggests, the computational costs and accessibility barriers are not the only challenges. There are also ethical concerns about authenticity and potential misuse.</d-footnote>, history suggests a familiar pattern, "the most transformative technologies initially seem impossible, then inevitable". Dream machines appear to be following this well-trodden path, moving rapidly from research curiosity to practical capability. The question is not whether this future will arrive, but how we will shape it as it emerges. The dream machines are awakening, offering unprecedented creative possibilities while challenging fundamental assumptions about reality, creativity, and human-AI collaboration. As we stand at this inflection point, we have the opportunity—and responsibility—to guide this technology toward applications that amplify human creativity, accelerate learning, and expand the boundaries of what we can experience and achieve together.
+- _AI that learns like life evolved_—trained in vast, dynamic worlds simulating billions of real-world experiences<d-footnote>This what Jeff Clune usually refers to as "Darwinian complete" search spaces, an environment that can generate any possible learning environment. </d-footnote>, accelerating the path to true AGI through immersive, adaptive environments.
+- _Creativity without limits_—filmmakers, artists, and storytellers bringing entire worlds to life from a single sentence, turning imagination into interactive reality in real time.
+- _Education redefined_—students stepping into history, medicine, or engineering challenges through lifelike simulations, mastering skills in safe, personalized, and endlessly adaptable virtual environments.
+
+Yet perhaps the most exciting part is what we _cannot yet_ imagine. We are likely only glimpsing the surface<d-footnote>As Tim Rocktäschel tweeted, "we have only scratched the surface of what can be done with prompting and post-training of foundational world models."</d-footnote> of what becomes possible when anyone can conjure interactive worlds from imagination alone. Though the challenges ahead are substantial and real<d-footnote>As DeepMind suggests, the computational costs and accessibility barriers are not the only challenges. There are also ethical concerns about authenticity and potential misuse.</d-footnote>, history suggests a familiar pattern, "the most transformative technologies initially seem impossible, then inevitable". Dream machines appear to be following this well-trodden path, moving rapidly from research curiosity to practical capability. The question is not whether this future will arrive, but how we will shape it as it emerges. The dream machines are awakening, offering unprecedented creative possibilities while challenging fundamental assumptions about reality, creativity, and human-AI collaboration. As we stand at this inflection point, we have the opportunity—and responsibility—to guide this technology toward applications that amplify human creativity, accelerate learning, and expand the boundaries of what we can experience and achieve together.
 
 > If you could dream up any world and bring it to life, what would you create?
 

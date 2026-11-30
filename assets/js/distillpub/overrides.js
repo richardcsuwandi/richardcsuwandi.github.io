@@ -2,17 +2,15 @@ $(document).ready(function () {
   // Function to get the color based on theme
   function getCitationColor() {
     // Match body text so citations are not blue while inline links are black
-    return 'var(--global-text-color)';
+    return "var(--global-text-color)";
   }
-  
+
   // Override styles of the footnotes.
   document.querySelectorAll("d-footnote").forEach(function (footnote) {
     footnote.shadowRoot.querySelector("sup > span").setAttribute("style", `color: ${getCitationColor()};`);
     // Distill's superscript marker has visible left-side bearing. Pull it
     // against the preceding word, then leave a small gap before following text.
-    footnote.shadowRoot
-      .querySelector("style")
-      .sheet.insertRule("sup { margin-left: -0.16em; margin-right: 0.10em; }");
+    footnote.shadowRoot.querySelector("style").sheet.insertRule("sup { margin-left: -0.16em; margin-right: 0.10em; }");
     footnote.shadowRoot
       .querySelector("d-hover-box")
       .shadowRoot.querySelector("style")
@@ -36,11 +34,11 @@ $(document).ready(function () {
       .shadowRoot.querySelector("style")
       .sheet.insertRule(".panel {border-color: var(--global-divider-color) !important;}");
   });
-  
+
   // Listen for theme changes and update citation colors
-  const observer = new MutationObserver(function(mutations) {
-    mutations.forEach(function(mutation) {
-      if (mutation.type === 'attributes' && mutation.attributeName === 'data-theme') {
+  const observer = new MutationObserver(function (mutations) {
+    mutations.forEach(function (mutation) {
+      if (mutation.type === "attributes" && mutation.attributeName === "data-theme") {
         // Re-apply colors when theme changes
         document.querySelectorAll("d-footnote").forEach(function (footnote) {
           footnote.shadowRoot.querySelector("sup > span").setAttribute("style", `color: ${getCitationColor()};`);
@@ -52,7 +50,7 @@ $(document).ready(function () {
           // Remove the old rule and add new one (simple approach)
           for (let i = styleSheet.cssRules.length - 1; i >= 0; i--) {
             const rule = styleSheet.cssRules[i];
-            if (rule.selectorText === 'ul li a:hover') {
+            if (rule.selectorText === "ul li a:hover") {
               styleSheet.deleteRule(i);
               break;
             }
@@ -62,10 +60,10 @@ $(document).ready(function () {
       }
     });
   });
-  
+
   // Observe changes to the html element's data-theme attribute
   observer.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ['data-theme']
+    attributeFilter: ["data-theme"],
   });
 });

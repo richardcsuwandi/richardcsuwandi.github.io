@@ -24,14 +24,14 @@
         {{ page._styles }}
       </style>
     {% endif %}
-    
+
     <!-- Custom byline styling for better spacing -->
     <style type="text/css">
       d-byline {
         max-width: 100% !important;
         width: 100% !important;
       }
-      
+
       /*
         .byline has two children: .authors-affiliations (authors + affiliations) and the published block.
         A 3-column outer grid squeezed the first child and caused overlap with nowrap text.
@@ -96,12 +96,12 @@
           grid-template-columns: minmax(0, 1fr) !important;
         }
       }
-      
+
       /* Additional spacing adjustments */
       d-byline > div {
         margin-right: 0 !important;
       }
-      
+
       /* Fixed table of contents - only on larger screens */
       @media (min-width: 1024px) {
         d-contents {
@@ -113,7 +113,7 @@
           margin-top: 0px !important;
         }
       }
-      
+
       /* Reset TOC positioning on smaller screens */
       @media (max-width: 1023px) {
         d-contents {
@@ -123,7 +123,7 @@
           overflow-y: visible !important;
         }
       }
-      
+
       /* TOC styling: keep entries as links, but render them in body text color */
       d-contents nav a {
         color: var(--global-text-color) !important;
@@ -138,13 +138,18 @@
       d-contents nav > div > a {
         font-weight: bold !important;
       }
-      
+
       d-contents nav ul li a {
         font-weight: normal !important;
       }
-      
+
       /* Add scroll offset for anchor links to account for fixed navbar */
-      h1, h2, h3, h4, h5, h6 {
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
         scroll-margin-top: 100px !important;
       }
     </style>
@@ -233,7 +238,7 @@
       </d-appendix>
 
       <d-bibliography src="{{ page.bibliography | prepend: '/assets/bibliography/' | relative_url }}"></d-bibliography>
-      
+
       {% if site.disqus_shortname and page.disqus_comments %}{% include disqus.liquid %}{% endif %}
       {% if site.giscus.repo and page.giscus_comments %}
         {% include giscus.liquid %}

@@ -1,14 +1,14 @@
 // Terminal-style blog listing
 
-$term-bg:       #0d1117;
-$term-bg-dim:   #161b22;
-$term-border:   #30363d;
-$term-text:     #c9d1d9;
-$term-muted:    #6e7681;
-$term-amber:    #e6a817;
+$term-bg: #0d1117;
+$term-bg-dim: #161b22;
+$term-border: #30363d;
+$term-text: #c9d1d9;
+$term-muted: #6e7681;
+$term-amber: #e6a817;
 $term-amber-bg: #e8a217;
-$term-dark:     #1c1c1c;
-$term-blue:     #58a6ff;
+$term-dark: #1c1c1c;
+$term-blue: #58a6ff;
 
 .blog-terminal-wrapper {
   background-color: $term-bg;
@@ -20,7 +20,7 @@ $term-blue:     #58a6ff;
 }
 
 .blog-terminal {
-  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  font-family: "JetBrains Mono", "Fira Code", "Courier New", monospace;
   background-color: $term-bg;
   color: $term-text;
   width: 100%;
@@ -34,11 +34,22 @@ $term-blue:     #58a6ff;
     font-size: 1rem;
     line-height: 1.5;
 
-    .t-user    { color: $term-amber; font-weight: 700; }
-    .t-sep     { color: $term-text; }
-    .t-path    { color: $term-blue; }
-    .t-dollar  { color: $term-text; }
-    .t-cmd     { color: $term-text; }
+    .t-user {
+      color: $term-amber;
+      font-weight: 700;
+    }
+    .t-sep {
+      color: $term-text;
+    }
+    .t-path {
+      color: $term-blue;
+    }
+    .t-dollar {
+      color: $term-text;
+    }
+    .t-cmd {
+      color: $term-text;
+    }
   }
 
   .terminal-divider {
@@ -54,9 +65,14 @@ $term-blue:     #58a6ff;
     gap: 0.4rem;
     padding: 0.15rem 0 0.4rem 0;
 
-    &.active { display: flex; }
+    &.active {
+      display: flex;
+    }
 
-    .t-search-label { color: $term-amber; font-weight: 700; }
+    .t-search-label {
+      color: $term-amber;
+      font-weight: 700;
+    }
 
     .t-search-input {
       background: transparent;
@@ -71,7 +87,9 @@ $term-blue:     #58a6ff;
   }
 
   // Post rows
-  .terminal-posts { flex: 1; }
+  .terminal-posts {
+    flex: 1;
+  }
 
   .terminal-post-row {
     display: flex;
@@ -115,22 +133,40 @@ $term-blue:     #58a6ff;
       font-weight: 400;
     }
 
-    .t-desc-sep { margin: 0 0.5ch; color: $term-dark; }
-    .t-desc     { color: $term-dark; opacity: 0.85; flex: 1; white-space: normal; }
+    .t-desc-sep {
+      margin: 0 0.5ch;
+      color: $term-dark;
+    }
+    .t-desc {
+      color: $term-dark;
+      opacity: 0.85;
+      flex: 1;
+      white-space: normal;
+    }
 
     &.active,
     &:hover {
       background-color: $term-amber-bg;
       color: $term-dark;
 
-      .t-cursor  { color: $term-dark; }
-      .t-date    { color: $term-dark; }
-      .t-title   { color: $term-dark; }
+      .t-cursor {
+        color: $term-dark;
+      }
+      .t-date {
+        color: $term-dark;
+      }
+      .t-title {
+        color: $term-dark;
+      }
       .t-desc-sep,
-      .t-desc    { display: inline; }
+      .t-desc {
+        display: inline;
+      }
     }
 
-    &.hidden { display: none; }
+    &.hidden {
+      display: none;
+    }
   }
 
   // Status bar
@@ -153,7 +189,9 @@ $term-blue:     #58a6ff;
     }
 
     .t-stat,
-    .t-pos { color: $term-muted; }
+    .t-pos {
+      color: $term-muted;
+    }
 
     .t-hints {
       color: $term-muted;
@@ -170,7 +208,9 @@ $term-blue:     #58a6ff;
 @media (max-width: 600px) {
   .blog-terminal .terminal-post-row {
     .t-desc-sep,
-    .t-desc { display: none !important; }
+    .t-desc {
+      display: none !important;
+    }
 
     .t-title {
       white-space: normal;

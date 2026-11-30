@@ -212,7 +212,8 @@ nav_order: 2
     </div>
   </div>
 
-  {% if job.highlights.size > 0 %}
+{% if job.highlights.size > 0 %}
+
   <ul class="work-highlights">
     {% for point in job.highlights %}
     <li>{{ point }}</li>
@@ -220,7 +221,8 @@ nav_order: 2
   </ul>
   {% endif %}
 
-  {% if job.links.size > 0 %}
+{% if job.links.size > 0 %}
+
   <div class="work-links">
     {% for link in job.links %}
     <a class="work-link-card" href="{{ link.url }}">

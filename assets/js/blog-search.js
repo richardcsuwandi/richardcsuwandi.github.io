@@ -13,7 +13,7 @@
   var state = {
     mode: toolbar.getAttribute("data-mode") || "search",
     query: "",
-    tags: []
+    tags: [],
   };
 
   function normalize(s) {
@@ -74,7 +74,11 @@
     if (state.query) {
       var hay = normalize(card.getAttribute("data-search"));
       var words = normalize(state.query).split(" ").filter(Boolean);
-      if (!words.every(function (word) { return hay.indexOf(word) !== -1; })) {
+      if (
+        !words.every(function (word) {
+          return hay.indexOf(word) !== -1;
+        })
+      ) {
         return false;
       }
     }

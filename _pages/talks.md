@@ -33,21 +33,21 @@ nav_order: 4
 
 {% assign talks_sorted = site.data.talks | sort: "sort_date" | reverse %}
 {% for talk in talks_sorted %}
-  {% assign slides_href = nil %}
-  {% if talk.slides %}
-    {% if talk.slides_kind == "image" %}
-      {% assign slides_href = '/assets/img/talks/' | append: talk.slides | relative_url %}
-    {% elsif talk.slides_kind == "url" %}
-      {% assign slides_href = talk.slides | relative_url %}
-    {% else %}
-      {% assign slides_href = '/assets/pdf/' | append: talk.slides | relative_url %}
-    {% endif %}
-  {% endif %}
-  {% assign poster_href = nil %}
-  {% if talk.poster %}
-    {% assign poster_href = '/assets/pdf/' | append: talk.poster | relative_url %}
-  {% endif %}
-  {% assign thumb_href = slides_href | default: poster_href | default: talk.recording %}
+{% assign slides_href = nil %}
+{% if talk.slides %}
+{% if talk.slides_kind == "image" %}
+{% assign slides_href = '/assets/img/talks/' | append: talk.slides | relative_url %}
+{% elsif talk.slides_kind == "url" %}
+{% assign slides_href = talk.slides | relative_url %}
+{% else %}
+{% assign slides_href = '/assets/pdf/' | append: talk.slides | relative_url %}
+{% endif %}
+{% endif %}
+{% assign poster_href = nil %}
+{% if talk.poster %}
+{% assign poster_href = '/assets/pdf/' | append: talk.poster | relative_url %}
+{% endif %}
+{% assign thumb_href = slides_href | default: poster_href | default: talk.recording %}
 
 <div class="blog-post-card-horizontal paper-card talk-card mb-4"{% if talk.id %} id="{{ talk.id }}"{% endif %}>
   <div class="paper-card-main">
@@ -88,6 +88,7 @@ nav_order: 4
         <img src="{{ '/assets/img/talks/thumbs/' | append: talk.thumbnail | relative_url }}" alt="" class="paper-thumbnail" loading="lazy">
       </a>
     {% endif %}
+
   </div>
 </div>
 {% endfor %}

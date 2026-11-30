@@ -44,23 +44,33 @@ p {
 }
 
 // List items should also use regular weight
-ul, ol, li {
+ul,
+ol,
+li {
   font-weight: $font-weight-regular;
 }
 
 // Italic elements use regular weight (not thinner)
-em, i {
+em,
+i {
   font-weight: $font-weight-regular;
   font-style: italic;
 }
 
 // Bold and strong elements
-strong, b {
+strong,
+b {
   font-weight: $font-weight-semibold;
 }
 
 // Ensure all text elements use regular weight by default
-span, div, td, th, blockquote, figcaption, caption {
+span,
+div,
+td,
+th,
+blockquote,
+figcaption,
+caption {
   font-weight: $font-weight-regular;
 }
 
@@ -74,7 +84,12 @@ d-article div {
 }
 
 // Headings with Inter Bold
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: $font-family-sans-serif;
   font-weight: $font-weight-bold;
   line-height: 1.2;
@@ -132,7 +147,7 @@ a {
   font-weight: inherit; // Match surrounding text; bold stays on strong/b only
   text-decoration: none;
   transition: color 0.2s ease;
-  
+
   &:hover {
     color: var(--global-theme-color);
     text-decoration: none;
@@ -264,11 +279,13 @@ ul.task-list input[type="checkbox"] {
   border: 1px solid var(--global-divider-color);
   border-radius: 8px;
   box-shadow: none;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
   &:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
   }
 
   .card-img {
@@ -312,7 +329,7 @@ ul.task-list input[type="checkbox"] {
   img {
     border-radius: 8px;
     transition: transform 0.3s ease;
-    
+
     &:hover {
       transform: scale(1.02);
     }
@@ -341,7 +358,7 @@ ul.task-list input[type="checkbox"] {
 
 .post-description {
   margin-bottom: 2rem;
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.8;
@@ -442,7 +459,8 @@ ul.task-list input[type="checkbox"] {
     padding-top: 0;
     font-size: 1.7rem;
 
-    @media (max-width: 575.98px) { // Bootstrap sm breakpoint
+    @media (max-width: 575.98px) {
+      // Bootstrap sm breakpoint
       padding-left: 15px;
     }
 
@@ -1280,14 +1298,14 @@ a {
   color: var(--global-text-color);
   text-decoration: none;
   position: relative;
-  
+
   &:hover {
     color: var(--global-hover-color) !important;
     text-decoration: none;
   }
-  
+
   &::after {
-    content: '';
+    content: "";
     position: absolute;
     width: 0;
     height: 0;
@@ -1296,7 +1314,7 @@ a {
     background-color: transparent;
     transition: all 0.2s ease-in-out;
   }
-  
+
   &:hover::after {
     background-color: transparent;
     height: 0;
@@ -1309,7 +1327,7 @@ a {
   &::after {
     height: 0;
   }
-  
+
   &:hover::after {
     height: 0;
   }
@@ -1319,7 +1337,7 @@ a {
   position: relative;
   display: inline;
   z-index: 1;
-  
+
   &::before {
     content: "";
     position: absolute;
@@ -1331,7 +1349,7 @@ a {
     z-index: -1;
     transition: height 0.15s ease-out;
   }
-  
+
   &:hover::before {
     height: 0;
   }
@@ -1339,15 +1357,20 @@ a {
 
 // Typography
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-weight: 500;
   margin-bottom: 1rem;
-  
+
   a {
     &::after {
       height: 0;
     }
-    
+
     &:hover::after {
       height: 0;
     }
@@ -1377,7 +1400,7 @@ h4 {
     &::after {
       height: 0;
     }
-    
+
     &:hover::after {
       height: 0;
     }
@@ -1389,11 +1412,13 @@ h4 {
   border: 1px solid var(--global-divider-color);
   border-radius: 8px;
   box-shadow: none;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
   &:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
   }
 }
 
@@ -1402,7 +1427,7 @@ h4 {
   font-weight: 500;
   padding: 0.5rem 1.25rem;
   transition: all 0.25s ease;
-  
+
   &.btn-sm {
     padding: 0.25rem 0.75rem;
     font-size: 0.875rem;
@@ -1416,7 +1441,7 @@ h4 {
 
 .navbar {
   padding: 1.25rem 0;
-  
+
   .navbar-brand {
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -1436,7 +1461,7 @@ h4 {
 
 .blog-tags {
   margin-bottom: 2rem;
-  
+
   .tag {
     border-radius: 4px;
     padding: 0.25rem 0.75rem;
@@ -1444,7 +1469,7 @@ h4 {
     margin-bottom: 0.5rem;
     background-color: var(--global-footer-bg-color);
     transition: all 0.2s ease;
-    
+
     &:hover {
       background-color: transparent;
       color: var(--global-theme-color);
@@ -1458,8 +1483,14 @@ h4 {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 // Darker text contrast for better readability
@@ -1499,7 +1530,7 @@ footer {
   &::after {
     height: 0 !important;
   }
-  
+
   &:hover::after {
     height: 0 !important;
   }
@@ -1510,7 +1541,7 @@ footer {
   &::after {
     height: 0 !important;
   }
-  
+
   &:hover::after {
     height: 0 !important;
   }
@@ -1535,26 +1566,27 @@ footer {
 .card-img-container {
   position: relative;
   overflow: hidden;
-  
+
   &::after {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.15) 100%);
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.15) 100%);
     opacity: 0;
     transition: opacity 0.3s ease;
   }
-  
+
   &:hover::after {
     opacity: 1;
   }
 }
 
 // Enhance buttons
-.btn:focus, .btn:active {
+.btn:focus,
+.btn:active {
   outline: none !important;
   box-shadow: none !important;
 }
@@ -1564,14 +1596,14 @@ footer {
   text-align: center;
   padding-top: 2rem;
   padding-bottom: 5rem;
-  
+
   h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: "Playfair Display", serif;
     font-weight: 700;
   }
-  
+
   p {
-    font-family: 'Outfit', sans-serif;
+    font-family: "Outfit", sans-serif;
     font-size: 1.25rem;
     color: var(--global-text-color-light);
     max-width: 600px;
@@ -1584,15 +1616,19 @@ img {
   max-width: 100%;
   height: auto;
   border-radius: 8px;
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
 }
 
 // Custom back to top button
 #back-to-top {
   border-radius: 50%;
   color: white;
-  transition: transform 0.3s ease, background-color 0.3s ease;
-  
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease;
+
   &:hover {
     transform: translateY(-5px);
   }

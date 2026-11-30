@@ -17,7 +17,11 @@ layout: default
 <div class="post">
   <header class="post-header card" style="margin-bottom: 2rem; overflow: hidden; /* ensures image corners are clipped if card has border-radius */">
     {% if page.image %}
-      <img src="{{ page.image }}" alt="{{ page.title | escape }} header image" style="width:100%; display: block; max-height:300px; object-fit: cover;">
+      <img
+        src="{{ page.image }}"
+        alt="{{ page.title | escape }} header image"
+        style="width:100%; display: block; max-height:300px; object-fit: cover;"
+      >
     {% endif %}
     <div class="card-content-inner" style="padding: 1.5rem;">
       <h1 class="post-title" style="margin-top: {% if page.image %} 1rem {% else %} 0 {% endif %}; font-size: 2.2em;">
@@ -41,7 +45,9 @@ layout: default
               {% for tag_item in current_post_tags %}
                 <li style="background-color: #f1f1f1; padding: 0.3rem 0.8rem; border-radius: 16px; font-size: 0.875em; line-height: 1.4;">
                   {% if url_beginning == '/blog/' %}
-                    <a href="{{ tag_item | slugify | prepend: '/blog/tag/' | prepend: site.baseurl }}" style="text-decoration: none; color: #333;"> <i class="fa-solid fa-hashtag fa-sm" style="margin-right: 3px;"></i>{{ tag_item }}</a>
+                    <a href="{{ tag_item | slugify | prepend: '/blog/tag/' | prepend: site.baseurl }}" style="text-decoration: none; color: #333;">
+                      <i class="fa-solid fa-hashtag fa-sm" style="margin-right: 3px;"></i>{{ tag_item -}}
+                    </a>
                   {% else %}
                     <span style="color: #333;"><i class="fa-solid fa-hashtag fa-sm" style="margin-right: 3px;"></i>{{ tag_item }}</span>
                   {% endif %}
@@ -54,13 +60,16 @@ layout: default
             <ul class="course-terms" style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.6rem;">
               {% for category_item in current_post_categories %}
                 <li style="background-color: #e8e8e8; padding: 0.3rem 0.8rem; border-radius: 16px; font-size: 0.875em; line-height: 1.4;">
-                   {% if url_beginning == '/blog/' %}
-                     <a href="{{ category_item | slugify | prepend: '/blog/category/' | prepend: site.baseurl }}" style="text-decoration: none; color: #333;">
-                       <i class="fa-solid fa-tag fa-sm" style="margin-right: 3px;"></i>{{ category_item }}
-                     </a>
-                   {% else %}
-                     <span style="color: #333;"><i class="fa-solid fa-tag fa-sm" style="margin-right: 3px;"></i>{{ category_item }}</span>
-                   {% endif %}
+                  {% if url_beginning == '/blog/' %}
+                    <a
+                      href="{{ category_item | slugify | prepend: '/blog/category/' | prepend: site.baseurl }}"
+                      style="text-decoration: none; color: #333;"
+                    >
+                      <i class="fa-solid fa-tag fa-sm" style="margin-right: 3px;"></i>{{ category_item }}
+                    </a>
+                  {% else %}
+                    <span style="color: #333;"><i class="fa-solid fa-tag fa-sm" style="margin-right: 3px;"></i>{{ category_item }}</span>
+                  {% endif %}
                 </li>
               {% endfor %}
             </ul>

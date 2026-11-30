@@ -12,10 +12,10 @@ htmlwidgets: true
 exploration_viz: true
 
 authors:
- - name: Richard Cornelius Suwandi
-   url: "https://richardcsuwandi.github.io/"
-   affiliations:
-     name: The Chinese University of Hong Kong, Shenzhen
+  - name: Richard Cornelius Suwandi
+    url: "https://richardcsuwandi.github.io/"
+    affiliations:
+      name: The Chinese University of Hong Kong, Shenzhen
 
 bibliography: 2026-09-03-bayesian-exploration-llm-agents.bib
 
@@ -105,7 +105,6 @@ _styles: >
   @media (max-width: 700px) {
     .curious-agent-figure img { min-width: 720px; }
   }
-
 ---
 
 <div class="box-note" markdown="1" title="Summary">
@@ -189,18 +188,18 @@ The toy decoder below is a next-action distribution for a debugging session. Sev
 
 Exploration is therefore not a property of an isolated completion but of a **policy interacting with an uncertain environment over time**. The relevant question is not “how unpredictable is the next output?” but “how does this action change what the agent will know and be able to do later?”
 
-This is why random action selection is often called *dithering*. Dithering moves, but it need not make progress. In a coding task, an agent that randomly alternates between editing the parser, changing dependencies, and weakening tests displays behavioral variety. An agent that hypothesizes a parser bug, constructs a discriminating test, and follows the resulting evidence displays exploration.
+This is why random action selection is often called _dithering_. Dithering moves, but it need not make progress. In a coding task, an agent that randomly alternates between editing the parser, changing dependencies, and weakening tests displays behavioral variety. An agent that hypothesizes a parser bug, constructs a discriminating test, and follows the resulting evidence displays exploration.
 
 ### Four notions of uncertainty
 
 Discussions of “uncertainty” in LLMs often slide between several different quantities. Separating them prevents a high-entropy decoder from being mistaken for a curious agent.
 
-| Quantity | Distribution or question | What it tells us | What it does not tell us |
-|---|---|---|---|
-| Token entropy | $$H(X_t\mid x_{1:t-1},c)$$ | How diffuse the next-token distribution is | Whether different tokens imply different actions |
-| Semantic uncertainty | Entropy over meaning-equivalent answer classes | Whether the model supports competing answers | Which answer should be tested in the world |
-| Epistemic uncertainty | $$p(\theta\mid H_t)$$ over environment hypotheses | What the agent does not know but may learn | Whether learning it is worth the cost |
-| Decision value | Expected utility or regret after an observation | Whether information can improve future action | How to represent or obtain that information |
+| Quantity              | Distribution or question                          | What it tells us                              | What it does not tell us                         |
+| --------------------- | ------------------------------------------------- | --------------------------------------------- | ------------------------------------------------ |
+| Token entropy         | $$H(X_t\mid x_{1:t-1},c)$$                        | How diffuse the next-token distribution is    | Whether different tokens imply different actions |
+| Semantic uncertainty  | Entropy over meaning-equivalent answer classes    | Whether the model supports competing answers  | Which answer should be tested in the world       |
+| Epistemic uncertainty | $$p(\theta\mid H_t)$$ over environment hypotheses | What the agent does not know but may learn    | Whether learning it is worth the cost            |
+| Decision value        | Expected utility or regret after an observation   | Whether information can improve future action | How to represent or obtain that information      |
 
 <div class="l-gutter caption" markdown="1">
 **Table 1.** Four notions of uncertainty that are related but not interchangeable. Temperature directly modifies only the first.
@@ -528,6 +527,7 @@ Put together, this is an agent with four explicit layers.
 </div>
 
 Together, these layers create three kinds of coherence:
+
 - **Hypothesis coherence.** Consecutive actions test the same account of the world.
 - **Objective coherence.** The agent preserves what it is trying to learn long enough for its actions to accumulate meaning.
 - **Evidential coherence.** Observations become support or contradiction for explicit hypotheses instead of undifferentiated additions to a transcript.
@@ -566,13 +566,13 @@ $$
 
 Information gathering enters these value functions through its effect on later decisions, not through information gain alone. This rule turns commitment into a test with explicit interruption conditions.
 
-| Layer | A coding agent | A scientific agent | An open-world game agent |
-|---|---|---|---|
-| Belief state | Candidate bug mechanisms | Competing causal models | Hypotheses about hidden dynamics |
-| Informative action | Minimal discriminating test | Experiment separating predictions | Action revealing a transition rule |
-| Empowering action | Build a reusable test harness | Calibrate a general instrument | Acquire a reusable skill or resource |
-| Commitment horizon | Debugging episode | Experimental campaign | Quest or trajectory segment |
-| Update | Eliminate inconsistent causes | Revise model probabilities | Update map, rules, and affordances |
+| Layer              | A coding agent                | A scientific agent                | An open-world game agent             |
+| ------------------ | ----------------------------- | --------------------------------- | ------------------------------------ |
+| Belief state       | Candidate bug mechanisms      | Competing causal models           | Hypotheses about hidden dynamics     |
+| Informative action | Minimal discriminating test   | Experiment separating predictions | Action revealing a transition rule   |
+| Empowering action  | Build a reusable test harness | Calibrate a general instrument    | Acquire a reusable skill or resource |
+| Commitment horizon | Debugging episode             | Experimental campaign             | Quest or trajectory segment          |
+| Update             | Eliminate inconsistent causes | Revise model probabilities        | Update map, rules, and affordances   |
 
 <div class="l-gutter caption" markdown="1">
 **Table 2.** The same architecture applies across domains once the belief, action, feedback, and commitment horizon are made explicit.
@@ -662,10 +662,10 @@ $$
 $$
 
 | Reading accuracy $$\alpha$$ | Stepwise for $$L=3,5,7$$ | Blind commit | Read then commit | Net value after cost $$c=0.10$$ |
-|---|---:|---:|---:|---:|
-| 0.90 | 0.125, 0.031, 0.008 | 0.500 | 0.900 | **0.800** |
-| 0.70 | 0.125, 0.031, 0.008 | 0.500 | 0.700 | **0.600** |
-| 0.55 | 0.125, 0.031, 0.008 | **0.500** | 0.550 | 0.450 |
+| --------------------------- | -----------------------: | -----------: | ---------------: | ------------------------------: |
+| 0.90                        |      0.125, 0.031, 0.008 |        0.500 |            0.900 |                       **0.800** |
+| 0.70                        |      0.125, 0.031, 0.008 |        0.500 |            0.700 |                       **0.600** |
+| 0.55                        |      0.125, 0.031, 0.008 |    **0.500** |            0.550 |                           0.450 |
 
 <div class="l-gutter caption" markdown="1">
 **Table 3.** Exact success probabilities under a uniform prior over two complementary lock codes. The final column subtracts an illustrative diagnostic cost of 0.10. These are analytical values, not estimates from sampled episodes.

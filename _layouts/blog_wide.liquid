@@ -44,33 +44,35 @@
     <!-- Content -->
     <div class="container-fluid" px-4 role="main">
       <div class="row justify-content-center">
-        <!-- <div class="col-md-2"> --> <!-- Sidebar - Commented out -->
-          <!-- {% include tags_sidebar.liquid %} -->
+        <!-- <div class="col-md-2"> -->
+        <!-- Sidebar - Commented out -->
+        <!-- {% include tags_sidebar.liquid %} -->
         <!-- </div> -->
-        <div class="col-md-9"> <!-- Main content - Perfectly centered -->
+        <div class="col-md-9">
+          <!-- Main content - Perfectly centered -->
           {% include blog_toolbar.liquid %}
-          {% assign featured_posts = site.posts | where: "featured", "true" %}
+          {% assign featured_posts = site.posts | where: 'featured', 'true' %}
           {% if featured_posts.size > 0 %}
-          <div class="featured-posts mb-5">
-            {% for post in featured_posts %}
-            {% if post.external_source == blank %}
-              {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
-            {% else %}
-              {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
-            {% endif %}
+            <div class="featured-posts mb-5">
+              {% for post in featured_posts %}
+                {% if post.external_source == blank %}
+                  {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
+                {% else %}
+                  {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
+                {% endif %}
 
-            {% assign temp_slugified_tags_array = "" | split: "" %}
-            {% for t in post.tags %}
-              {% capture captured_slug %}{{ t | slugify }}{% endcapture %}
-              {% assign temp_slugified_tags_array = temp_slugified_tags_array | push: captured_slug %}
-            {% endfor %}
-            {% assign post_tags_for_data_attr = temp_slugified_tags_array | join: ',' %}
-            {% capture post_search_text %}{{ post.title }} {{ post.description }} {{ post.tags | join: ' ' }} {{ post.content | strip_html | strip_newlines | truncate: 2500 }}{% endcapture %}
+                {% assign temp_slugified_tags_array = '' | split: '' %}
+                {% for t in post.tags %}
+                  {% capture captured_slug %}{{ t | slugify }}{% endcapture %}
+                  {% assign temp_slugified_tags_array = temp_slugified_tags_array | push: captured_slug %}
+                {% endfor %}
+                {% assign post_tags_for_data_attr = temp_slugified_tags_array | join: ',' %}
+                {% capture post_search_text %}{{ post.title }} {{ post.description }} {{ post.tags | join: ' ' }} {{ post.content | strip_html | strip_newlines | truncate: 2500 }}{% endcapture %}
 
-            {% include blog_post_card.liquid %}
-            {% endfor %}
-          </div>
-          <hr>
+                {% include blog_post_card.liquid %}
+              {% endfor %}
+            </div>
+            <hr>
           {% endif %}
 
           <!-- Regular Posts -->
@@ -82,7 +84,7 @@
                 {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
               {% endif %}
 
-              {% assign temp_slugified_tags_array = "" | split: "" %}
+              {% assign temp_slugified_tags_array = '' | split: '' %}
               {% for t in post.tags %}
                 {% capture captured_slug %}{{ t | slugify }}{% endcapture %}
                 {% assign temp_slugified_tags_array = temp_slugified_tags_array | push: captured_slug %}
@@ -130,10 +132,10 @@
     {% include scripts/imageLayouts.liquid %}
     {% include scripts/jekyll_tabs.liquid %}
     {% include scripts/back_to_top.liquid %}
-    
+
     <!-- Custom scripts -->
     <script src="{{ '/assets/js/navbar-scroll.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/blog-search.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/motion.js' | relative_url }}"></script>
   </body>
-</html> 
+</html>

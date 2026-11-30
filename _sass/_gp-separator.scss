@@ -29,7 +29,7 @@
   }
 }
 
-html[data-theme='dark'] .gp-separator {
+html[data-theme="dark"] .gp-separator {
   // The light-mode accent is too dark to read against the dark background.
   --gp-accent: #{$blue-color};
   --gp-band: rgba(104, 178, 255, 0.14);

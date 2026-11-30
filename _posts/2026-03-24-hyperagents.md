@@ -17,10 +17,10 @@ htmlwidgets: true
 #       name: Anonymous
 
 authors:
- - name: Richard Cornelius Suwandi
-   url: "https://richardcsuwandi.github.io/"
-   affiliations:
-     name: The Chinese University of Hong Kong, Shenzhen
+  - name: Richard Cornelius Suwandi
+    url: "https://richardcsuwandi.github.io/"
+    affiliations:
+      name: The Chinese University of Hong Kong, Shenzhen
 
 # must be the exact same name as your blogpost
 bibliography: 2026-03-24-hyperagents.bib
@@ -486,13 +486,13 @@ _styles: >
 
 In my [previous post](https://richardcsuwandi.github.io/blog/2025/dgm/) on the [Darwin-Gödel Machine (DGM)](https://sakana.ai/dgm/), we have explored how an AI agent can iteratively rewrite its own code, evolving better tools and strategies without humans redesigning it from scratch. But there's a limitation hiding in the DGM's design that only becomes apparent when you step outside coding. The DGM's self-improvement process is driven by a handcrafted **instruction-generation mechanism**: a fixed piece of logic, designed by humans, that looks at the agent's past performance and decides what to improve next. This mechanism never changes. It's the ghost in the machine, always guiding the evolution but immune to it.
 
-Think of a student who reviews their own notes, rewrites summaries, and redoes practice problems after every poor result. That's the DGM. But the student's *study method* (when to review, how to identify gaps, how to prioritize) was set by a teacher at the start of the semester and locked forever. No matter how much the student improves at the subject, the method stays fixed. What if the student could also redesign *how they study*?
+Think of a student who reviews their own notes, rewrites summaries, and redoes practice problems after every poor result. That's the DGM. But the student's _study method_ (when to review, how to identify gaps, how to prioritize) was set by a teacher at the start of the semester and locked forever. No matter how much the student improves at the subject, the method stays fixed. What if the student could also redesign _how they study_?
 
 That's the question **Hyperagents** <d-cite key="zhang2026hyperagents"></d-cite> try to answer.
 
 ## The bottleneck of self-improvement
 
-The DGM works because of a convenient alignment: *improving at coding also makes you better at modifying code*. The two skills are essentially the same. A better coder writes more targeted edits, proposes more focused changes, and understands codebases more deeply. So when the agent improves at coding tasks, it simultaneously improves at self-modification. However, this alignment does not hold in other domains. Improving at a given task (such as analysis, design, or evaluation) does not necessarily make you better at modifying the code that controls the improvement process itself. The required skills are different.
+The DGM works because of a convenient alignment: _improving at coding also makes you better at modifying code_. The two skills are essentially the same. A better coder writes more targeted edits, proposes more focused changes, and understands codebases more deeply. So when the agent improves at coding tasks, it simultaneously improves at self-modification. However, this alignment does not hold in other domains. Improving at a given task (such as analysis, design, or evaluation) does not necessarily make you better at modifying the code that controls the improvement process itself. The required skills are different.
 
 So there's a ceiling: the mechanism for self-improvement remains stuck at the quality set by its original human design. The agent might get better at the domain task, but not at improving its own methods for self-improvement. And this challenge is not unique to the DGM. Almost all existing self-improving AI systems have a fixed meta-level:
 
@@ -503,7 +503,8 @@ Almost all existing self-improving AI systems have a fixed meta-level:
 - **AlphaEvolve** <d-cite key="deepmind2025alphaevolve"></d-cite> evolves algorithms through an evolutionary loop, but the loop itself is entirely human-engineered.
 - **AlphaZero** <d-cite key="silver2017mastering"></d-cite> achieves superhuman performance via self-play<d-footnote>Self-play is a training method where an AI system improves by playing against versions of itself rather than relying on human gameplay data. This approach allows the agent to continually encounter new strategies and learn from its own mistakes, resulting in progressively stronger performance.</d-footnote>, but the underlying training algorithm is designed by humans and never modified.
 
-In every case, the *mechanism of improvement* remains frozen. The agent gets better at the task, but the process that drives improvement never does. Progress is ultimately bounded by the quality of human engineering at the meta level.
+In every case, the _mechanism of improvement_ remains frozen. The agent gets better at the task, but the process that drives improvement never does. Progress is ultimately bounded by the quality of human engineering at the meta level.
+
 </aside>
 
 ## Hyperagents
@@ -523,7 +524,7 @@ The framework defines three things:
 **Figure 1.** DGM (top) vs. DGM-Hyperagents (bottom): fixed instruction generation versus one editable program that includes the meta agent.
 </div>
 
-The diagram is the architectural contrast in one glance. In DGM, the same coding agent is both task solver and modifier, but *how* it proposes improvements is frozen in a hand-written instruction generator. In DGM-H, task and meta logic live in one codebase, so the meta agent can change its own improvement process, not only the task policy—in principle for any computable task.
+The diagram is the architectural contrast in one glance. In DGM, the same coding agent is both task solver and modifier, but _how_ it proposes improvements is frozen in a hand-written instruction generator. In DGM-H, task and meta logic live in one codebase, so the meta agent can change its own improvement process, not only the task policy—in principle for any computable task.
 
 Since the hyperagent is implemented in Python, which is Turing-complete<d-footnote>A programming language is Turing-complete if, given enough resources, it can compute anything that is computable by any other general-purpose computer. Most modern languages, including Python, are Turing-complete, meaning they can theoretically simulate any other computation.</d-footnote> and can edit any part of its own codebase, it can in principle build any computable machine. Therefore, there is no ceiling on the performance of the hyperagent.
 
@@ -531,7 +532,7 @@ Since the hyperagent is implemented in Python, which is Turing-complete<d-footno
 
 Hyperagents can improve not only how they solve tasks, but also how they generate future improvements, since the meta agent is part of the same editable program. This enables **metacognitive self-modification**—the agent can computationally update the very process that produces future updates. Drawing from cognitive science, where metacognition means thinking about and regulating one’s own thinking, Hyperagents perform this at the level of code: the meta agent can modify itself, not just the task logic. This means the process for generating improvements can itself evolve over time, independently of task performance. Unlike the original DGM architecture, which required the agent to get better at self-modification only by improving at the underlying task, Hyperagents remove this constraint: the meta agent, being just another editable component, can autonomously become better at proposing improvements, no matter what the task domain is.
 
-This raises a natural question: if the meta agent can rewrite itself, do we now need a “meta-meta” agent to oversee those changes, and so on in an infinite hierarchy? Hyperagents resolve this by making the entire system *self-referential*. Rather than introducing higher and higher levels (meta, meta-meta, etc.), the entire program is empowered to edit itself at any level. It’s like asking, “who reviews the reviewer?” In this framework, the reviewer—and everything else—can modify itself. There is no separate hierarchy and no infinite regress, because the program is both the executor and the improver all in one.
+This raises a natural question: if the meta agent can rewrite itself, do we now need a “meta-meta” agent to oversee those changes, and so on in an infinite hierarchy? Hyperagents resolve this by making the entire system _self-referential_. Rather than introducing higher and higher levels (meta, meta-meta, etc.), the entire program is empowered to edit itself at any level. It’s like asking, “who reviews the reviewer?” In this framework, the reviewer—and everything else—can modify itself. There is no separate hierarchy and no infinite regress, because the program is both the executor and the improver all in one.
 
 ### How DGM-Hyperagents works
 
@@ -543,7 +544,7 @@ The loop has two phases:
 
 2. **Evaluation:** The new hyperagent is tested on the target tasks, scored, and added to the archive as a potential parent for future generations.
 
-The starting point is deliberately minimal: a bash tool, a file editor, and a single LLM call doing double duty as both task solver and meta agent. No hand-coded strategies, no domain-specific prompts. The system starts from scratch and figures the rest out.<d-footnote>The  outer loop (parent selection and evaluation protocol) is kept fixed and cannot be self-modified. This is a deliberate safety choice, not a hard constraint of the framework. Keeping it fixed ensures the system cannot redefine what "better" means or game its own evaluation. The paper notes preliminary experiments where the outer loop is also modified, with comparable results, leaving full outer-loop self-modification for future work.</d-footnote>
+The starting point is deliberately minimal: a bash tool, a file editor, and a single LLM call doing double duty as both task solver and meta agent. No hand-coded strategies, no domain-specific prompts. The system starts from scratch and figures the rest out.<d-footnote>The outer loop (parent selection and evaluation protocol) is kept fixed and cannot be self-modified. This is a deliberate safety choice, not a hard constraint of the framework. Keeping it fixed ensures the system cannot redefine what "better" means or game its own evaluation. The paper notes preliminary experiments where the outer loop is also modified, with comparable results, leaving full outer-loop self-modification for future work.</d-footnote>
 
 ## What DGM-H discovers on its own
 
@@ -581,7 +582,7 @@ class PerformanceTracker:
 
 **Persistent memory:** Beyond logging scores, DGM-H learns to write down synthesized insights, causal hypotheses, and plans that get consulted in future iterations. Essentially, it builds and maintains its own research journal. A real example from the paper:
 
-> *"Gen55: best accuracy but too harsh. Gen64: improved balance but lower accuracy. Need to combine Gen55's critical reasoning with Gen64's balance."*
+> _"Gen55: best accuracy but too harsh. Gen64: improved balance but lower accuracy. Need to combine Gen55's critical reasoning with Gen64's balance."_
 
 The system wrote that. Then acted on it.
 
@@ -616,13 +617,13 @@ A manually customized DGM variant (DGM-custom), where engineers hand-wrote domai
 
 The ablation studies confirm that both components are essential:<d-footnote>The ablation removes one component at a time. "DGM-H w/o self-improve" keeps open-ended exploration but fixes the meta agent, removing its ability to self-modify. "DGM-H w/o open-ended exploration" keeps self-modification but replaces the archive-based probabilistic selection with greedy selection. Both variants score 0.0 on paper review, showing that neither component alone is sufficient: effective improvement requires both the diversity from exploration and the adaptability from meta-level self-modification.</d-footnote>
 
-| Method | Paper review (test) | Robotics (test) |
-|---|---|---|
-| DGM (no customization) | 0.0 | 0.0 |
-| DGM-custom (human-engineered) | 0.590 | 0.348 |
-| DGM-H w/o self-improve | 0.0 | 0.213 |
-| DGM-H w/o open-ended exploration | 0.0 | 0.116 |
-| **DGM-H (full)** | **0.710** | **0.372** |
+| Method                           | Paper review (test) | Robotics (test) |
+| -------------------------------- | ------------------- | --------------- |
+| DGM (no customization)           | 0.0                 | 0.0             |
+| DGM-custom (human-engineered)    | 0.590               | 0.348           |
+| DGM-H w/o self-improve           | 0.0                 | 0.213           |
+| DGM-H w/o open-ended exploration | 0.0                 | 0.116           |
+| **DGM-H (full)**                 | **0.710**           | **0.372**       |
 
 ### Meta-level transfer
 
@@ -635,7 +636,7 @@ DGM-H is optimized on paper review and robotics. Then, without any further modif
 **Figure 3.** Meta-level transfer to IMO-style math grading after optimizing only on paper review and robotics.
 </div>
 
-Each curve is **imp@50** starting from a meta agent *transferred* into math without further self-modification on that domain (**w/o self-improve + transfer** for the DGM-H line). The hyperagent checkpoint is the only one that gains on IMO grading; the initial and DGM-custom transfers stay flat.
+Each curve is **imp@50** starting from a meta agent _transferred_ into math without further self-modification on that domain (**w/o self-improve + transfer** for the DGM-H line). The hyperagent checkpoint is the only one that gains on IMO grading; the initial and DGM-custom transfers stay flat.
 
 The results:
 
@@ -643,11 +644,11 @@ The results:
 - DGM-custom transfer agents: imp@50 ≈ 0.0. Their improvements were domain-specific and don't carry over.
 - DGM-H transfer hyperagents: imp@50 = **0.630**.
 
-That 0.630 from a meta agent never trained on math is the central result of this section. DGM-custom learned tricks specific to paper review and robotics. DGM-H learned *how to self-improve*, which turns out to be domain-agnostic.
+That 0.630 from a meta agent never trained on math is the central result of this section. DGM-custom learned tricks specific to paper review and robotics. DGM-H learned _how to self-improve_, which turns out to be domain-agnostic.
 
 ### Compounding self-improvements
 
-Transfer shows that DGM-H's meta agent generalizes. But the deeper question is whether those improvements can *build on each other*: whether running DGM-H again, starting from a prior run's output, yields more than starting fresh.
+Transfer shows that DGM-H's meta agent generalizes. But the deeper question is whether those improvements can _build on each other_: whether running DGM-H again, starting from a prior run's output, yields more than starting fresh.
 
 To test this, the authors take transfer hyperagents selected from prior DGM-H runs on paper review and robotics, then use them as the starting point for a brand new 200-iteration run on Olympiad-level math grading. The comparison is straightforward: does beginning from an already-improved meta agent give you a head start?
 
@@ -669,13 +670,13 @@ The transfer agent consistently achieves higher median performance and higher co
 
 The clearest way to situate Hyperagents is through what each system evolves and what stays fixed:
 
-| System | What evolves | Improvement mechanism | Domain |
-|---|---|---|---|
-| Gödel Machine <d-cite key="schmidhuber2003godel"></d-cite> | Agent weights + code | Formal proof of benefit | Theoretical |
-| DGM <d-cite key="zhang2025darwingodelmachineopenended"></d-cite> | Agent code | Fixed handcrafted prompt | Coding |
-| ADAS <d-cite key="hu2025adas"></d-cite> | Agent prompts/workflows | Fixed LLM meta agent | General (fixed meta) |
-| AlphaEvolve <d-cite key="deepmind2025alphaevolve"></d-cite> | Algorithms/code | Fixed evolutionary loop | Coding and math |
-| AlphaZero <d-cite key="silver2017mastering"></d-cite> | Game-playing policy | Fixed self-play + RL | Games |
+| System                                                           | What evolves                | Improvement mechanism         | Domain                  |
+| ---------------------------------------------------------------- | --------------------------- | ----------------------------- | ----------------------- |
+| Gödel Machine <d-cite key="schmidhuber2003godel"></d-cite>       | Agent weights + code        | Formal proof of benefit       | Theoretical             |
+| DGM <d-cite key="zhang2025darwingodelmachineopenended"></d-cite> | Agent code                  | Fixed handcrafted prompt      | Coding                  |
+| ADAS <d-cite key="hu2025adas"></d-cite>                          | Agent prompts/workflows     | Fixed LLM meta agent          | General (fixed meta)    |
+| AlphaEvolve <d-cite key="deepmind2025alphaevolve"></d-cite>      | Algorithms/code             | Fixed evolutionary loop       | Coding and math         |
+| AlphaZero <d-cite key="silver2017mastering"></d-cite>            | Game-playing policy         | Fixed self-play + RL          | Games                   |
 | **DGM-Hyperagents** <d-cite key="zhang2026hyperagents"></d-cite> | **Agent code + meta agent** | **Editable, self-modifiable** | **Any computable task** |
 
 There's also a connection to earlier work on self-referential meta-learning <d-cite key="kirsch2022self"></d-cite>, which studied systems that learn to improve the mechanisms by which learning occurs, though in neural networks via weight updates rather than code. Hyperagents do the same thing at the program level using language models, making the approach practically applicable outside controlled training environments.
@@ -696,16 +697,15 @@ The authors address this through several practical safeguards: sandboxed executi
 
 But there's a harder question underneath. As these systems improve faster, human oversight may not scale. The speed of self-improvement could outpace the speed at which humans can meaningfully audit or correct what's happening. The authors name this directly rather than glossing over it.
 
-There's something worth dwelling on: the outer loop stays fixed not because it's technically necessary, but because making it editable would make the whole thing harder to trust. That tradeoff is central to the challenge. We might call it a recursive alignment problem: just as we need AI systems to stay aligned as they improve at tasks, we also need them to stay aligned as they improve at *improving*. Sandboxing and human oversight are a reasonable first step, but they're not a long-term answer.
+There's something worth dwelling on: the outer loop stays fixed not because it's technically necessary, but because making it editable would make the whole thing harder to trust. That tradeoff is central to the challenge. We might call it a recursive alignment problem: just as we need AI systems to stay aligned as they improve at tasks, we also need them to stay aligned as they improve at _improving_. Sandboxing and human oversight are a reasonable first step, but they're not a long-term answer.
 
 ## Takeaways
 
-Look at what this line of work has been doing, step by step. The [Gödel Machine](https://en.wikipedia.org/wiki/G%C3%B6del_machine) asked: *can an AI rewrite itself when it can prove the rewrite is better?* DGM asked: *can it skip the proof and just try?* Hyperagents ask: *can it get better at trying?* Each step moves the whole question up a level, rather than refining the previous answer. The ceiling keeps moving.
+Look at what this line of work has been doing, step by step. The [Gödel Machine](https://en.wikipedia.org/wiki/G%C3%B6del_machine) asked: _can an AI rewrite itself when it can prove the rewrite is better?_ DGM asked: _can it skip the proof and just try?_ Hyperagents ask: _can it get better at trying?_ Each step moves the whole question up a level, rather than refining the previous answer. The ceiling keeps moving.
 
-Three open questions feel most pressing to me. Can we read what the meta agent has actually *learned* about how to improve, not just what changes it made? Lineage trees give us a record; they don't give us mechanistic understanding. Do the compounding gains keep building, or do they saturate? One domain hop is not enough to know. And who designs the next outer loop? As these systems grow more capable in domains humans understand less well, keeping the evaluation protocol human-engineered is both the safest and the most limiting choice. At some point those two things will be in direct tension.
+Three open questions feel most pressing to me. Can we read what the meta agent has actually _learned_ about how to improve, not just what changes it made? Lineage trees give us a record; they don't give us mechanistic understanding. Do the compounding gains keep building, or do they saturate? One domain hop is not enough to know. And who designs the next outer loop? As these systems grow more capable in domains humans understand less well, keeping the evaluation protocol human-engineered is both the safest and the most limiting choice. At some point those two things will be in direct tension.
 
 In the [DGM post](https://richardcsuwandi.github.io/blog/2025/dgm/), I framed that work as an early step toward [Life 3.0](https://en.wikipedia.org/wiki/Life_3.0): intelligence that can redesign not just its behavior but its underlying architecture. Hyperagents take this one step further. DGM was about redesigning the design. This is about redesigning the designer. The scale is still modest, the outer loop still depends on human judgment, and a lot of the hard questions remain open. But a system that started with a bash tool and a single LLM call invented its own infrastructure for self-improvement, then transferred it to a domain it had never seen. Whether the process of improvement can itself become open-ended is the right question now, and I don't think we know the answer yet.
-
 
 ## Citation
 

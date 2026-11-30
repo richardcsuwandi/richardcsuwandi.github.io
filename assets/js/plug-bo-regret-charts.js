@@ -13,29 +13,24 @@
     "sara-lenz-turbo": "var(--cat-8)",
     "sara-only": "var(--cat-5)",
   };
-  const FALLBACK = [
-    "var(--cat-1)",
-    "var(--cat-2)",
-    "var(--cat-3)",
-    "var(--cat-4)",
-    "var(--cat-5)",
-    "var(--cat-6)",
-    "var(--cat-7)",
-    "var(--cat-8)",
-  ];
+  const FALLBACK = ["var(--cat-1)", "var(--cat-2)", "var(--cat-3)", "var(--cat-4)", "var(--cat-5)", "var(--cat-6)", "var(--cat-7)", "var(--cat-8)"];
 
   function colorOf(name, i) {
     return COLORS[name] || FALLBACK[i % FALLBACK.length];
   }
 
   function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;",
-    }[c]));
+    return String(s).replace(
+      /[&<>"']/g,
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c]
+    );
   }
 
   function fmtNum(n, digits = 4) {
@@ -240,7 +235,10 @@
           const trace = plotTraces[name];
           const idx = Math.min(clamped, trace.length - 1);
           const v = trace[idx];
-          const color = colorOf(name, series.findIndex((s) => s.name === name));
+          const color = colorOf(
+            name,
+            series.findIndex((s) => s.name === name)
+          );
           dots += `<circle class="hover-dot" cx="${X(clamped)}" cy="${Y(v)}" r="4.5" style="fill:${color}"></circle>`;
           tipRows += `<div><span style="color:${color}">●</span> ${escapeHtml(name)}: ${fmtNum(v)}</div>`;
         });
@@ -371,7 +369,9 @@
 
       container.innerHTML = `
         ${statsHtml}
-        <svg class="regret-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(container.getAttribute("aria-label") || "lenz call type over normalized trial progress")}">
+        <svg class="regret-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(
+          container.getAttribute("aria-label") || "lenz call type over normalized trial progress"
+        )}">
           ${grid}
           <line class="baseline" x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}"></line>
           <line class="baseline" x1="${x0}" x2="${x0}" y1="${y0}" y2="${y1}"></line>

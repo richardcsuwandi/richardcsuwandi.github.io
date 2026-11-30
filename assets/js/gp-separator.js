@@ -52,13 +52,7 @@
   }
 
   function objective(t) {
-    return (
-      0.95 * bump(t, 0.66, 0.09) +
-      0.6 * bump(t, 0.2, 0.12) +
-      0.5 * bump(t, 0.93, 0.07) -
-      0.55 * bump(t, 0.44, 0.1) -
-      0.35 * bump(t, 0.04, 0.09)
-    );
+    return 0.95 * bump(t, 0.66, 0.09) + 0.6 * bump(t, 0.2, 0.12) + 0.5 * bump(t, 0.93, 0.07) - 0.55 * bump(t, 0.44, 0.1) - 0.35 * bump(t, 0.04, 0.09);
   }
 
   // ---------------------------------------------------------------------------
@@ -110,8 +104,7 @@
     var sign = z < 0 ? -1 : 1;
     var a = Math.abs(z) / Math.SQRT2;
     var t = 1 / (1 + 0.3275911 * a);
-    var poly =
-      t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429))));
+    var poly = t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429))));
     var erf = 1 - poly * Math.exp(-a * a);
     return 0.5 * (1 + sign * erf);
   }
@@ -414,8 +407,7 @@
         y: height - geom.padY,
         "text-anchor": "end",
       });
-      hint.textContent =
-        state.xs.length >= MAX_OBS ? "budget spent — reload to restart" : "click anywhere to sample the objective";
+      hint.textContent = state.xs.length >= MAX_OBS ? "budget spent — reload to restart" : "click anywhere to sample the objective";
       svg.appendChild(hint);
     }
   }
