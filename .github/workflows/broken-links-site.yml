@@ -19,6 +19,10 @@ jobs:
         with:
           ruby-version: "3.2.11"
           bundler-cache: true
+      - name: Install ImageMagick
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes imagemagick
       - name: Update _config.yml ⚙️
         uses: fjogeleit/yaml-update-action@main
         with:
@@ -42,5 +46,8 @@ jobs:
         uses: lycheeverse/lychee-action@v1.9.0
         with:
           fail: true
-          # only check local links
-          args: --offline --remap '_site(/?.*)/assets/(.*) _site/assets/$2' --verbose --no-progress '_site/**/*.html'
+          # Offline mode joins some /assets links onto the page directory.
+          # Fold the site-wide asset folders back to _site/assets.
+          # Paper and project pages keep their own assets/, figures/, and video/.
+          # /people/ is the unused al-folio placeholder and points at a missing prof_pic.jpg.
+          args: --offline --exclude-path '_site/people' --remap '_site/.*/assets/(img|css|js|pdf|bibliography|data|fonts|json|html|audio|plotly|webfonts|jupyter)/(.*) _site/assets/$1/$2' --verbose --no-progress '_site/**/*.html'
