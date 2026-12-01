@@ -2,6 +2,16 @@
 # Research/work experience shown on the Work page (_pages/work.md).
 # `highlights` may contain inline <a> links to the relevant project/paper page.
 
+- company: AIXI Labs
+  role: Research Fellow
+  location: "United States (Hybrid)"
+  dates: Dec 2026 – Present
+  logo: /assets/img/logos/aixi.png
+  highlights:
+    - Conducting research on the theory and science of universal algorithmic intelligence (UAI)
+    - Analyzing the capabilities of artificial superintelligence (ASI) and developing methods to mitigate the associated safety risks
+    - Contributing to foundational AI safety research and translating theoretical concepts into practical frameworks for real-world agents
+
 - company: "ByteDance (Douyin), Creation & Music Recommendation Team"
   role: Research Intern
   location: Shenzhen, China

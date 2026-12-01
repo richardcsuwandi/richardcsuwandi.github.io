@@ -12,6 +12,12 @@ profile:
 
 # "Background" list under the intro, newest first. `what` may contain HTML links. Logos live in assets/img/logos.
 background:
+  - org: AIXI Labs
+    logo: aixi.png
+    url: https://www.aixi.uk/
+    role: Research Fellow
+    when: 2026
+    what: Theory and science of <a href="https://uaiasi.com/">universal algorithmic intelligence</a> (UAI), including the capabilities and safety risks of artificial superintelligence (ASI)
   - org: ByteDance (Douyin)
     logo: bytedance.png
     url: https://www.bytedance.com/en/
