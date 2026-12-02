@@ -118,7 +118,7 @@
 
             {% if page.background %}
               <div class="background-section">
-                <h2>Background</h2>
+                <div class="home-head"><h2>Background</h2></div>
                 <ul class="background-list">
                   {% for item in page.background %}
                     <li>
@@ -146,10 +146,11 @@
             {% endif %}
 
             {% if page.questions %}
-              <h2>Questions I'm thinking about</h2>
-              <div class="question-cards">
+              <div class="home-head" data-reveal><h2>Questions I'm thinking about</h2></div>
+              <div class="question-cards" data-reveal>
                 {% for q in page.questions %}
                   <div class="question-card">
+                    <span class="question-number" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
                     {% if q.glyph == 'adapt' %}
                       <svg viewBox="0 0 44 22" aria-hidden="true">
                         <path class="q-accent" d="M2 16 C10 4,18 4,22 11 S34 20,42 6"/><path class="q-faint q-dash" d="M2 16 C10 10,18 12,22 14 S34 14,42 12"/>
@@ -176,17 +177,22 @@
 
           <!-- News -->
           {% if page.news and site.announcements.enabled %}
-            <h2>News</h2>
-            {% include news.liquid limit=true %}
+            <div class="home-head" data-reveal>
+              <h2>News</h2>
+              <a class="home-head-link" href="{{ '/news/' | relative_url }}">All news &rarr;</a>
+            </div>
+            <div data-reveal>{% include news.liquid limit=true %}</div>
           {% endif %}
 
           <!-- Selected papers -->
           {% if page.selected_papers %}
-            <h2>
-              <a href="{{ '/research/' | relative_url }}" style="color: inherit">Research</a>
-            </h2>
+            <div class="home-head" data-reveal>
+              <h2><a href="{{ '/research/' | relative_url }}" style="color: inherit">Research</a></h2>
+              <a class="home-head-link" href="{{ '/research/' | relative_url }}">All research &rarr;</a>
+            </div>
             <div
               class="about-scroll about-research-scroll"
+              data-reveal
               id="research-list"
               tabindex="0"
               role="region"
@@ -194,14 +200,19 @@
             >
               {% include selected_papers.liquid %}
             </div>
-            <p class="about-view-all"><a href="{{ '/research/' | relative_url }}">View all research &rarr;</a></p>
           {% endif %}
 
           <!-- Open-Source Contributions Section -->
           {% if site.data.opensource %}
-            <h2>Projects</h2>
+            <div class="home-head" data-reveal>
+              <h2>Projects</h2>
+              <a class="home-head-link" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer"
+                >GitHub &rarr;</a
+              >
+            </div>
             <div
               class="about-scroll about-projects-scroll"
+              data-reveal
               id="projects-list"
               tabindex="0"
               role="region"
@@ -218,9 +229,10 @@
 
           <!-- Latest posts -->
           {% if site.latest_posts.enabled %}
-            <h2>
-              <a href="{{ '/blog/' | relative_url }}" style="color: inherit">Latest Blog Posts</a>
-            </h2>
+            <div class="home-head" data-reveal>
+              <h2><a href="{{ '/blog/' | relative_url }}" style="color: inherit">Latest Blog Posts</a></h2>
+              <a class="home-head-link" href="{{ '/blog/' | relative_url }}">All posts &rarr;</a>
+            </div>
             {% include latest_posts.liquid %}
           {% endif %}
 
@@ -297,6 +309,7 @@
     <script src="{{ '/assets/js/navbar-scroll.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/disclosures.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/motion.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/home-polish.js' | relative_url }}"></script>
     <script>
       // Fade the bottom edge of scroll boxes while more content sits below.
       document.querySelectorAll('.about-scroll, .news-container').forEach(function (box) {
