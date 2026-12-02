@@ -36,6 +36,12 @@ background:
     role: Research Engineer Intern
     when: 2025
     what: <a href="/papers/zap/">Scalable black-box optimization</a> for 5G systems
+  - org: CUHK-Shenzhen
+    logo: cuhk.png
+    url: https://sai.cuhk.edu.cn/en/
+    role: PhD in Computer and Information Engineering
+    when: 2023-Present
+    what: Advised by <a href="https://sai.cuhk.edu.cn/en/teacher/97">Prof. Feng Yin</a> and <a href="https://sai.cuhk.edu.cn/en/teacher/83">Prof. Tsung-Hui Chang</a>
   - org: Shenzhen Research Institute of Big Data (SRIBD)
     logo: sribd.png
     url: https://www.sribd.cn/en
