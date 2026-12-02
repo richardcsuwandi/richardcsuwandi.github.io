@@ -864,6 +864,35 @@ html[data-theme-setting="dark"],
     margin-right: auto;
     text-align: left;
   }
+
+  // The photo column stacks above the bio. Pull Community out of that column
+  // so it follows Background instead of preceding it.
+  .post article {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .profile,
+  .clearfix {
+    display: contents;
+  }
+
+  .clearfix::before,
+  .clearfix::after {
+    content: none;
+  }
+
+  .profile-community {
+    order: 1;
+    width: 100%;
+    max-width: none;
+    margin-top: 1.75rem;
+  }
+
+  .clearfix > :not(.profile-lead):not(.background-section),
+  .post article > :not(.profile):not(.clearfix) {
+    order: 2;
+  }
 }
 
 // Phones: a smaller portrait keeps the first line of the bio on the first screen.
