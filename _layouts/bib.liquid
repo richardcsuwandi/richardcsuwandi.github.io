@@ -82,12 +82,9 @@
           {% assign venue_name = entry.school %}
         {% endif %}
         {% if venue_name != '' -%}
-          <em>{{ venue_name }}</em>
-        {%- endif %}
+          <em>{{ venue_name }}</em>,
+        {% endif %}
         <span class="paper-card-year">
-          {%- if venue_name != '' -%}
-            <span class="paper-card-sep" aria-hidden="true">·</span>
-          {% endif -%}
           {%- if entry.month -%}
             {%- assign month_names = 'Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec' | split: ',' -%}
             {%- assign month_index = entry.month | minus: 1 -%}

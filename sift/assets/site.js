@@ -87,7 +87,7 @@ const demoScripts = {
     cmd: "/organize",
     run: function (screen) {
       appendCliLine(screen, "cli-plan", "38 proposed changes &nbsp; <span>ORGANIZE</span>");
-      appendCliLine(screen, "cli-answer", "Invoices/ &middot; Screenshots/ &middot; Papers/ &middot; Software/");
+      appendCliLine(screen, "cli-answer", "Invoices/, Screenshots/, Papers/, Software/");
     }
   },
   review: {
@@ -95,7 +95,7 @@ const demoScripts = {
     cmd: "move installers into Software",
     run: function (screen) {
       appendCliLine(screen, "cli-plan", "3 proposed changes &nbsp; <span>MOVE</span>");
-      appendCliLine(screen, "cli-review", "Apply 3 selected changes? <b>[y]</b> yes · <b>[n]</b> no · <b>[t N]</b> toggle · <b>[e N]</b> edit");
+      appendCliLine(screen, "cli-review", "Apply 3 selected changes? <b>[y]</b> yes, <b>[n]</b> no, <b>[t N]</b> toggle, <b>[e N]</b> edit");
       window.setTimeout(function () {
         appendCliLine(screen, "cli-answer", "Applied. Type <code>/undo</code> to restore the previous state, including files sent to the Trash.");
       }, 900);

@@ -195,7 +195,7 @@
           height: 8,
           rx: 4,
         });
-        bar.appendChild(svgEl("title", {}, item.label + " · " + hypothesisName));
+        bar.appendChild(svgEl("title", {}, item.label + ", " + hypothesisName));
         svg.appendChild(bar);
         svg.appendChild(svgEl("text", { class: "cev-svg-value", x: width, y: y + 5 }, formatPercent(p, p < 0.01 ? 1 : 0)));
       });
@@ -580,7 +580,7 @@
       supportMetric.textContent = candidates.length + " words";
       massMetric.textContent = formatPercent(1 / candidates.length, candidates.length > 20 ? 1 : 0);
       sampleNode.textContent = currentSample ? currentSample.toUpperCase() : "-";
-      secretNode.textContent = revealed || solved() || attempts.length === 6 ? "Target · " + target.toUpperCase() : "Target hidden";
+      secretNode.textContent = revealed || solved() || attempts.length === 6 ? "Target, " + target.toUpperCase() : "Target hidden";
       revealButton.textContent = revealed ? "Hide target" : "Reveal target";
       revealButton.setAttribute("aria-pressed", revealed ? "true" : "false");
       stepButton.disabled = running || solved() || attempts.length >= 6;

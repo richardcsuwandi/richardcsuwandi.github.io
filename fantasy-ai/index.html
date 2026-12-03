@@ -1215,7 +1215,7 @@
             name.textContent = person.name;
             const handle = document.createElement("small");
             handle.className = "handle";
-            handle.textContent = `@${person.handle} · ${followersFormat.format(person.followers)} followers`;
+            handle.textContent = `@${person.handle}, ${followersFormat.format(person.followers)} followers`;
             handle.title = person.approximateFollowers ? handle.textContent : `${person.followers.toLocaleString("en-US")} followers`;
             name.append(handle);
             const priceTag = document.createElement("span");

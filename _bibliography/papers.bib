@@ -86,11 +86,13 @@
 }
 
 @inproceedings{suwandi2027akd,
+  home={8},
   title={Agentic Kernel Discovery for High-Dimensional Structured Inputs},
   author={Suwandi, Richard Cornelius and Yin, Feng},
   booktitle={6th Annual AAAI Workshop on AI to Accelerate Science and Engineering (AI2ASE)},
   year={2027},
   selected={true},
+  preview={akd.png},
   tldr={We propose an agentic kernel discovery method for high-dimensional structured inputs. A coding agent writes representation programs, and construction contracts keep the resulting kernels valid. We applied it to molecules, DNA sequences, and proteins. The selected kernels improve geometric mean predictive density by about 9% on DNA, 6% to 12% on molecules, and 4% on drug--target affinities over the best hand-designed reference, and they also outperform references with pretrained embeddings on average.},
   abstract={Structured inputs such as molecules, DNA sequences, and proteins are central to scientific discovery, but measuring their properties is costly. Gaussian processes use kernels to relate these inputs, enabling prediction and uncertainty quantification from limited observations. These kernels must capture input structure while remaining positive semidefinite, a requirement that many structural similarity measures fail to meet. We extend Kernel Autoresearch to structured inputs by letting a coding agent write representation programs while construction contracts ensure that these programs produce valid kernels. We select programs on development data and freeze them before evaluating transfer to held-out datasets. Compared with the best hand-designed reference, the selected kernels improve geometric mean predictive density by about 9% on DNA, 6% to 12% on molecules, and 4% on drug--target affinities. The selected kernels also outperform references that include pretrained embeddings on average. On protein datasets, the kernels improve predictions only with the larger training set. Ablations show that reverse-complement averaging and the kernel mixture account for most of the DNA gains. Beyond the selected programs, 43 of 45 archived molecular programs outperform the hand-designed references on average across held-out datasets. These results support using coding agents to learn effective representations for structured scientific data while preserving kernel validity.}
 }
