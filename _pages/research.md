@@ -153,11 +153,14 @@ A search can only use an assumption that it is able to propose. My most develope
 
 [Kernel Autoresearch (Kernaut)](#suwandi2026kernaut) extends this from compositions to programs and treats kernel design as open-ended model discovery. Coding agents write kernels as code. Construction contracts make sure that every accepted program is a valid kernel, and a quality-diversity archive keeps high-performing kernels whose behavior differs. As a result, the search keeps a varied set of strong designs instead of a single one.
 
+[Agentic Kernel Discovery](#suwandi2027akd) is a method for high-dimensional structured inputs. A coding agent writes representation programs, and construction contracts keep the resulting kernels valid. We applied it to molecules, DNA sequences, and proteins. The selected kernels improve geometric mean predictive density by about 9% on DNA, 6% to 12% on molecules, and 4% on drug--target affinities over the best hand-designed reference, and they also outperform references with pretrained embeddings on average.
+
 The same idea applies when an agent proposes a whole workflow instead of a kernel. [LLM4Chip-R1](#li2026llm4chip) has a language model write and debug electromagnetic simulation code and configure the optimizer, so users without photonics expertise can build inverse-design pipelines for photonic-crystal surface-emitting lasers.
 
 <div class="publications research-pubs">
 {% bibliography --group_by none --query @*[key=suwandi2025cake]* %}
 {% bibliography --group_by none --query @*[key=suwandi2026kernaut]* %}
+{% bibliography --group_by none --query @*[key=suwandi2027akd]* %}
 {% bibliography --group_by none --query @*[key=li2026llm4chip]* %}
 </div>
 
