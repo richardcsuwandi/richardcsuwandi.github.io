@@ -33,7 +33,7 @@
     </g>
     <rect x="410" y="366" width="290" height="72" rx="16" fill="#fff1ec" stroke="#e5aa93"/>
     <text x="555" y="394" text-anchor="middle" class="label" fill="#a64d2e">FAILED CHECK</text>
-    <text x="555" y="420" text-anchor="middle" class="body" fill="#71341f">traceback · failing case · timeout</text>
+    <text x="555" y="420" text-anchor="middle" class="body" fill="#71341f">traceback, failing case, timeout</text>
     <path d="M555 314v45" class="line" marker-end="url(#arrow)"/>
     <rect x="570" y="327" width="42" height="22" rx="11" fill="#fff"/><text x="591" y="342" text-anchor="middle" class="num" fill="#a64d2e">fail</text>
     <path d="M410 402H335c-43 0-51-29-51-81" class="line" marker-end="url(#arrow)"/>

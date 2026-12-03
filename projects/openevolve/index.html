@@ -125,7 +125,7 @@
           <div class="content-block prose"><p>Connected components is worth showing directly, since "a different algorithmic strategy" undersells what happened. The seed program called a library routine. The best evolved candidate replaced it with a hand-written union-find:</p></div>
           <div class="content-block code-compare">
             <div class="code-compare-panel before">
-              <span class="code-compare-label">Before · seed program</span>
+              <span class="code-compare-label">Before, seed program</span>
               <pre><code><span class="k">def</span> <span class="nf">solve</span>(problem):
     <span class="k">try</span>:
         n = problem.get(<span class="s2">"num_nodes"</span>, <span class="mi">0</span>)
@@ -140,7 +140,7 @@
               <p class="code-compare-meta">Delegates to NetworkX's own component counter. Correct, but pays for a general-purpose graph library.</p>
             </div>
             <div class="code-compare-panel after">
-              <span class="code-compare-label">After · evolved program</span>
+              <span class="code-compare-label">After, evolved program</span>
               <pre><code><span class="k">def</span> <span class="nf">solve</span>(problem):
     <span class="k">try</span>:
         edges = problem.get(<span class="s2">"edges"</span>, [])

@@ -119,8 +119,8 @@
       <text x="129" y="71" text-anchor="middle" class="body" fill="var(--text)">choose the signal now</text>
       <path d="M262 53H314" class="arrow"/>
       <text x="338" y="37" class="small">condition on</text>
-      <text x="338" y="62" class="mono">belief · budget · bottleneck</text>
-      <text x="338" y="84" class="mono">task value · cost · risk</text>
+      <text x="338" y="62" class="mono">belief, budget, bottleneck</text>
+      <text x="338" y="84" class="mono">task value, cost, risk</text>
       <path d="M718 53H770" class="arrow"/>
       <rect x="791" y="22" width="247" height="62" rx="12" fill="var(--blue-soft)"/>
       <text x="914.5" y="48" text-anchor="middle" class="small">output</text>

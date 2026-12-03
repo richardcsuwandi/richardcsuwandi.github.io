@@ -1,6 +1,6 @@
 <div class="publications selected-papers-list">
   {% comment %}
-    Homepage papers are the entries with home={n} in papers.bib, shown in order of n (1 to 7).
+    Homepage papers are the entries with home={n} in papers.bib, shown in order of n (1 to 8).
     jekyll-scholar ignores a per-call sort, so each slot is its own query.
   {% endcomment %}
   {% bibliography --group_by none --query @*[home=1] %}
@@ -10,6 +10,7 @@
   {% bibliography --group_by none --query @*[home=5] %}
   {% bibliography --group_by none --query @*[home=6] %}
   {% bibliography --group_by none --query @*[home=7] %}
+  {% bibliography --group_by none --query @*[home=8] %}
 </div>
 
 <style>

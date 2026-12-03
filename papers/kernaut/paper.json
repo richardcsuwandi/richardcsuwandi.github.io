@@ -1,6 +1,6 @@
 {
   "title": "Kernel Autoresearch for Open-Ended Model Discovery",
-  "venue": "Preprint · 2026",
+  "venue": "Preprint, 2026",
   "description": "Kernaut discovers reusable kernel programs through coding agents, PSD-preserving construction contracts, and a quality-diversity archive.",
   "canonical_url": "https://richardcsuwandi.github.io/papers/kernaut/",
   "keywords": ["Kernaut", "kernel learning", "program synthesis", "Gaussian processes", "model discovery", "coding agents"],

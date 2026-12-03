@@ -32,10 +32,10 @@
       <rect x="327" y="250" width="210" height="70" rx="14" fill="#fff" stroke="#cbd5e1"/>
       <rect x="562" y="250" width="210" height="70" rx="14" fill="#fff" stroke="#cbd5e1"/>
       <rect x="797" y="250" width="210" height="70" rx="14" fill="#fff" stroke="#cbd5e1"/>
-      <text x="197" y="281" text-anchor="middle" class="head" font-size="16" fill="#2d3748">Tool registry</text><text x="197" y="303" text-anchor="middle" class="body">terminal · browser · files</text>
+      <text x="197" y="281" text-anchor="middle" class="head" font-size="16" fill="#2d3748">Tool registry</text><text x="197" y="303" text-anchor="middle" class="body">terminal, browser, files</text>
       <text x="432" y="281" text-anchor="middle" class="head" font-size="16" fill="#2d3748">Skills</text><text x="432" y="303" text-anchor="middle" class="body">reusable workflows</text>
       <text x="667" y="281" text-anchor="middle" class="head" font-size="16" fill="#2d3748">Workspace</text><text x="667" y="303" text-anchor="middle" class="body">repository + live state</text>
-      <text x="902" y="281" text-anchor="middle" class="head" font-size="16" fill="#2d3748">Memory + lifecycle</text><text x="902" y="303" text-anchor="middle" class="body">sessions · hooks · handoffs</text>
+      <text x="902" y="281" text-anchor="middle" class="head" font-size="16" fill="#2d3748">Memory + lifecycle</text><text x="902" y="303" text-anchor="middle" class="body">sessions, hooks, handoffs</text>
     </g>
 
     <path d="M550 320v34M550 354H297v29M550 354h253v29" class="line"/>
@@ -62,6 +62,6 @@
 
     <path d="M297 522v24h253M803 522v24H550v19" class="line" marker-end="url(#arrowBlue)"/>
     <rect x="300" y="558" width="500" height="38" rx="19" fill="#25384b"/>
-    <text x="550" y="582" text-anchor="middle" class="chip" fill="#fff">normalized report  ·  findings  ·  metrics  ·  runnable artifacts</text>
+    <text x="550" y="582" text-anchor="middle" class="chip" fill="#fff">normalized report, findings, metrics, runnable artifacts</text>
   </g>
 </svg>

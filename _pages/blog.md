@@ -84,7 +84,7 @@ pagination:
                     {% assign year = post.date | date: "%Y" %}
 
                     <p class="post-meta">
-                      {{ read_time }} min read &nbsp; &middot; &nbsp;
+                      {{ read_time }} min read,
                       <a href="{{ year | prepend: '/blog/' | prepend: site.baseurl}}">
                         <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
                     </p>
@@ -145,11 +145,7 @@ pagination:
 
           <div class="mt-auto">
             <p class="post-meta" style="font-size: 0.8 rem; color: #888; margin-bottom: 0.75rem;">
-              {{ read_time }} min read &nbsp; &middot; &nbsp;
-              {{ post.date | date: '%b %-d, %Y' }}
-              {% if post.external_source %}
-              &nbsp; &middot; &nbsp; {{ post.external_source }}
-              {% endif %}
+              {{ read_time }} min read, {{ post.date | date: '%b %-d, %Y' }}{% if post.external_source %}, {{ post.external_source }}{% endif %}
             </p>
 
             {% if tags != "" or categories != "" %}

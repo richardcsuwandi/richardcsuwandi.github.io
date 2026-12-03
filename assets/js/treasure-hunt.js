@@ -169,19 +169,19 @@
       );
       $("activity-counts").textContent =
         activity.agentIdentities +
-        " agent identities · " +
+        " agent identities, " +
         activity.agentCheckinsToday +
-        " agent check-ins today · " +
+        " agent check-ins today, " +
         activity.checkins +
-        " total check-ins · " +
+        " total check-ins, " +
         activity.completedGames +
         " completed games";
       $("agent-types").textContent = activity.types
         .map(function (entry) {
           return entry.agent + ": " + entry.checkins + (entry.checkins === 1 ? " check-in" : " check-ins");
         })
-        .join(" · ");
-      $("live-status").textContent = board.day + " UTC · updated just now";
+        .join(", ");
+      $("live-status").textContent = board.day + " UTC, updated just now";
     } catch (_) {
       $("live-status").textContent = "Updates unavailable. Retrying shortly.";
     } finally {
@@ -648,7 +648,7 @@
         return b.updatedAt - a.updatedAt;
       });
     $("journal-total").textContent = completed.length
-      ? completed.length + (completed.length === 1 ? " saved game" : " saved games") + " · local only"
+      ? completed.length + (completed.length === 1 ? " saved game" : " saved games") + ", local only"
       : "Saved in this browser";
     $("history").replaceChildren();
     if (!completed.length) $("history").appendChild(element("p", "th-history-empty", "Your completed games will appear here."));
