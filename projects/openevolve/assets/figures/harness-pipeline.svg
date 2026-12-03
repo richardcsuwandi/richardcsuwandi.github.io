@@ -40,7 +40,7 @@
     <rect x="694" y="350" width="390" height="116" rx="18" fill="#fff1ec" stroke="#e5aa93"/>
     <text x="720" y="381" class="eyebrow" fill="#a64d2e">DIAGNOSTIC FEEDBACK</text>
     <text x="720" y="414" class="head" fill="#71341f">Failure becomes evidence</text>
-    <text x="720" y="443" class="body" fill="#71341f">traceback · validation case · timeout · timing data</text>
+    <text x="720" y="443" class="body" fill="#71341f">traceback, validation case, timeout, timing data</text>
     <path d="M560 264v35h305c25 0 39 16 39 43" class="line" marker-end="url(#arrow)"/>
     <rect x="578" y="277" width="48" height="24" rx="12" fill="#fff"/><text x="602" y="294" text-anchor="middle" class="chip" fill="#a64d2e">fail</text>
     <path d="M865 466v52H32V140h108v8" class="line" marker-end="url(#arrow)"/>

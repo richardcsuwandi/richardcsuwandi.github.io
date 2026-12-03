@@ -731,7 +731,7 @@ sift ~/Downloads</code></pre>
     scrollDown(screen);
   }
   function printPlan(screen, summary, tag, items) {
-    var list = items.map(function (i) { return '&middot;&nbsp;' + i; }).join('<br>');
+    var list = items.join(', ');
     screen.appendChild(el('cli-plan', summary + ' &nbsp; <span>' + tag + '</span>'));
     screen.appendChild(el('cli-answer', list));
     screen.appendChild(el('cli-answer', 'Apply? <b>[y]</b> yes, <b>[n]</b> no, <b>[t N]</b> toggle'));

@@ -42,7 +42,7 @@
     <text x="528" y="227" class="step">Runtime score</text>
     <text x="528" y="257" class="detail" fill="#c4b8ac">measure only valid programs</text>
 
-    <text x="685" y="322" text-anchor="middle" class="note" fill="#9aa5ae">30 tasks · one evaluation contract</text>
+    <text x="685" y="322" text-anchor="middle" class="note" fill="#9aa5ae">30 tasks, one evaluation contract</text>
     <text x="450" y="208" text-anchor="middle" class="arrow" fill="#c9d0d6">←</text>
   </g>
 </svg>
