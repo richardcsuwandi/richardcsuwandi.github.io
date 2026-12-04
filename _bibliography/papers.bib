@@ -1,27 +1,8 @@
 ---
 ---
 
-@misc{suwandi2026universal,
-  home={1},
-  title={Approximate Universal Prediction under Interaction},
-  author={Suwandi, Richard Cornelius},
-  year={2026},
-  eprint={2610.33842},
-  archivePrefix={arXiv},
-  primaryClass={cs.LG},
-  presentation={preprint},
-  selected={true},
-  publisher={arXiv},
-  preview={universal-prediction.gif},
-  website={https://arxiv.org/abs/2610.33842},
-  paper={https://arxiv.org/abs/2610.33842},
-  alphaxiv={https://www.alphaxiv.org/abs/2610.33842},
-  tldr={An agent that plans with an approximate universal predictor chooses where that predictor is tested, and can be drawn toward branches where the model is optimistic. Inside one fixed universal mixture, excess prediction error of order κη 2^K(μ) is sharp, and for bounded returns the value error is the probability of a poorly covered branch plus a square-root term in the training KL budget.},
-  abstract={Bayesian mixtures, and Solomonoff induction in particular, provide an idealized model of prediction learned by minimizing population log loss, and they underlie universal agents such as AIXI. An agent that plans with an approximation of such a predictor decides where that predictor is evaluated, and a planner can be drawn toward branches on which its model is optimistic. We study which approximation guarantees survive this feedback. For normalized finite-horizon causal mixtures, the transfer coefficient factors into a policy likelihood ratio and task evidence available before each prediction, so task rarity and action-branch rarity can compound. Within one fixed universal mixture, infinitely many computable environments admit excess prediction error of order κη 2^K(μ), where η is the training KL budget and κ measures policy coverage. This order is sharp, and for each target a computable predictor attains it at a suitable finite horizon, so computability alone does not remove the penalty. For bounded returns, value error is controlled by the probability of entering a poorly covered branch plus a square-root term in η. Both terms are necessary, and finite maximum coverage ratios are not required. Motivated by the mentor override of Golden Handcuffs, we derive margins for preserving deferral decisions and conditional KL budgets with an unavoidable inverse-history-probability penalty, and a counterexample separates agreement of deferral decisions from task-wise event avoidance. The guarantees apply to any predictor architecture that meets explicit population approximation and coverage conditions, which gives concrete targets for implementing idealized universal agents.}
-}
-
 @misc{suwandi2026kernaut,
-  home={2},
+  home={1},
   title={Kernel Autoresearch for Open-Ended Model Discovery},
   author={Suwandi, Richard Cornelius and Yin, Feng and Murphy, Kevin},
   year={2026},
@@ -41,6 +22,25 @@
   abstract={Kernels encode the inductive bias of a wide range of machine learning models, yet automated kernel design faces a fundamental dilemma. A fixed grammar of base kernels and operators guarantees validity but limits the search to structures expressible by those building blocks. Conversely, unrestricted programs remove this limitation but no longer guarantee validity. In our stress tests, 22–58% of LLM-generated kernels that pass numerical checks on random inputs fail when evaluated at different scales or dimensions. We propose Kernel Autoresearch (Kernaut), which treats kernel design as open-ended model discovery. Coding agents write kernels as programs, while construction contracts ensure that every accepted kernel is valid. A quality-diversity archive retains high-performing kernels with distinct behaviors, and novelty screening steers agents toward functionally new candidates. Our experiments demonstrate that the discovered kernels encode reusable inductive biases that generalize to unseen tasks. On held-out black-box optimization families, a discovered kernel outperforms a meta-learned deep kernel trained on the same episodes. Furthermore, kernels discovered from ten enzyme-kinetic rate laws achieve lower error than tuned ARD and deep kernel baselines on five unseen mechanisms. The discovered kernels are also interpretable programs that human researchers can refine: a human-refined version of one further reduces the held-out predictive error by 5.7% and optimization regret by 7.8%.}
 }
 
+@article{suwandi2025cake,
+  home={2},
+  title={Adaptive Kernel Design for Bayesian Optimization Is a Piece of CAKE with LLMs},
+  author={Richard Cornelius Suwandi and Feng Yin and Juntao Wang and Renjie Li and Tsung-Hui Chang and Sergios Theodoridis},
+  journal={39th Conference on Neural Information Processing Systems (NeurIPS)}, 
+  year={2025},
+  website={https://richardcsuwandi.github.io/papers/cake/},
+  paper={https://openreview.net/forum?id=BOEZYnC8nR},
+  alphaxiv={https://www.alphaxiv.org/abs/2509.17998},
+  thread={https://x.com/richardcsuwandi/status/1970856650048462946},
+  code={https://github.com/richardcsuwandi/cake},
+  poster={neurips2025_poster.pdf},
+  slides={neurips2025_slides.pdf},
+  preview={cake.png},
+  selected={true},
+  tldr={A poorly chosen GP kernel slows Bayesian optimization. CAKE uses an LLM to evolve kernels during the search, and BAKER picks which one to query next, improving hyperparameter optimization, controller tuning, and photonic chip design.},
+  open_question={CAKE adaptively rewrites the kernel during the search, so the surrogate itself changes as data arrive. Classical regret analysis assumes a fixed function class, so deriving bounds when the kernel evolves every round remains open.},
+  abstract={The efficiency of Bayesian optimization (BO) relies heavily on the choice of the Gaussian process (GP) kernel, which plays a central role in balancing exploration and exploitation under limited evaluation budgets. Traditional BO methods often rely on fixed or heuristic kernel selection strategies, which can result in slow convergence or suboptimal solutions when the chosen kernel is poorly suited to the underlying objective function. To address this limitation, we propose a freshly-baked Context-Aware Kernel Evolution (CAKE) to enhance BO with large language models (LLMs). Concretely, CAKE leverages LLMs as the crossover and mutation operators to adaptively generate and refine GP kernels based on the observed data throughout the optimization process. To maximize the power of CAKE, we further propose BIC-Acquisition Kernel Ranking (BAKER) to select the most effective kernel through balancing the model fit measured by the Bayesian information criterion (BIC) with the expected improvement at each iteration of BO. Extensive experiments demonstrate that our fresh CAKE-based BO method consistently outperforms established baselines across a range of real-world tasks, including hyperparameter optimization, controller tuning, and photonic chip design. Our code is publicly available at https://github.com/richardcsuwandi/cake.}
+}
 
 
 @misc{suwandi2026qed,
@@ -65,7 +65,7 @@
 }
 
 @inproceedings{suwandi2026grape,
-  home={5},
+  home={3},
   title={GRAPE: Gradient Refinement and Progress-Aware Exploitation for Query-Efficient High-Dimensional Bayesian Optimization},
   author={Suwandi, Richard Cornelius and Yin, Feng},
   booktitle={41st Annual AAAI Conference on Artificial Intelligence (AAAI)},
@@ -85,8 +85,9 @@
   abstract={Optimizing expensive, high-dimensional black-box functions remains a central challenge in modern machine learning and scientific discovery. While local Bayesian optimization mitigates the curse of dimensionality, existing techniques often prioritize the probability of descent over the magnitude of progress. This leads to overly conservative steps that yield negligible improvement, wasting queries on directions that are nearly certain to descend but offer little decrease. We introduce Gradient Refinement and Progress-Aware Exploitation (GRAPE), a two-stage framework that first sharpens the local gradient posterior via a closed-form acquisition function, then selects update directions by maximizing the expected decrease conditional on descent. Theoretical analysis proves that this gradient refinement stage monotonically minimizes local uncertainty and that the progress-aware direction converges to true steepest descent as the posterior sharpens. Empirically, GRAPE demonstrates superior query efficiency across high-dimensional tasks: in black-box adversarial attacks, it achieves an average 5.4× speedup over baselines, and on large language model prompt optimization tasks, it outperforms the second best method by a reduction of 3.8 log-units in the final average regret.}
 }
 
+
 @inproceedings{suwandi2027akd,
-  home={8},
+  home={4},
   title={Agentic Kernel Discovery for High-Dimensional Structured Inputs},
   author={Suwandi, Richard Cornelius and Yin, Feng},
   booktitle={6th Annual AAAI Workshop on AI to Accelerate Science and Engineering (AI2ASE)},
@@ -97,41 +98,9 @@
   abstract={Structured inputs such as molecules, DNA sequences, and proteins are central to scientific discovery, but measuring their properties is costly. Gaussian processes use kernels to relate these inputs, enabling prediction and uncertainty quantification from limited observations. These kernels must capture input structure while remaining positive semidefinite, a requirement that many structural similarity measures fail to meet. We extend Kernel Autoresearch to structured inputs by letting a coding agent write representation programs while construction contracts ensure that these programs produce valid kernels. We select programs on development data and freeze them before evaluating transfer to held-out datasets. Compared with the best hand-designed reference, the selected kernels improve geometric mean predictive density by about 9% on DNA, 6% to 12% on molecules, and 4% on drug--target affinities. The selected kernels also outperform references that include pretrained embeddings on average. On protein datasets, the kernels improve predictions only with the larger training set. Ablations show that reverse-complement averaging and the kernel mixture account for most of the DNA gains. Beyond the selected programs, 43 of 45 archived molecular programs outperform the hand-designed references on average across held-out datasets. These results support using coding agents to learn effective representations for structured scientific data while preserving kernel validity.}
 }
 
-@article{li2026mimomamba,
-  title={MIMOMamba: From Scalar Duality to Matrix-Valued Attention},
-  author={Li, Yanbo and Suwandi, Richard Cornelius and Yin, Feng and Sun, Yiyong and Huang, Wei and Pu, Wenqiang},
-  journal={43rd International Conference on Machine Learning (ICML)},
-  year={2026},
-  selected={true},
-  organization={ICML},
-  preview={mimomamba.png},
-  website={https://richardcsuwandi.github.io/papers/mimomamba/},
-  paper={https://openreview.net/forum?id=UmQ07sj13y},
-  alphaxiv={https://www.alphaxiv.org/abs/2607.mimomamba-matrix-valued-attention},
-  tldr={Mamba's state-space duality is limited to single-input systems, so dimensions cannot mix inside the state. MIMOMamba extends it to MIMO with a matrix polynomial, matching or beating Transformers at about one-third the parameters.},
-  open_question={A matrix polynomial restores the commutativity that scalar Mamba gets from an identity constraint, so channels can mix inside the state instead of staying decoupled. Deriving which cross-channel mixing patterns that algebra can express, and which still need attention, remains open.},
-  abstract={The state space duality (SSD) framework, central to modern state-space models (SSMs) such as Mamba, has established an efficient attention-like mechanism by leveraging the commutative property of linear recurrences. However, existing formulations are limited to single-input single-output (SISO) systems that enforce commutativity with a restrictive scalar-identity constraint, which prevents cross-dimensional interactions within the state dynamics. In this work, we generalize SSD to the MIMO setting by introducing a matrix polynomial parameterization. This approach not only provides a principled way to ensure commutativity for generalized duality but also induces a shared algebraic structure across state transitions, thereby significantly reducing parameter redundancy. Building on this foundation, we present MIMOMamba, a multi-head SSM architecture that captures rich cross-dimensional dynamics while retaining linear-time training. Empirical results on a sequence modeling benchmark show that MIMOMamba matches or exceeds the performance of standard Transformers with only approximately one-third the parameters of the baseline.}
-}
-
-
-@article{li2026llm4chip,
-  home={7},
-  author_limit={4},
-  title={LLM4Chip-R1: LLM-Guided Construction of Inverse-Design Workflows for PCSEL Optimization},
-  author={Li, Renjie and Zhang, Ceyao and Mao, Sixuan and Suwandi, Richard Cornelius and Zhou, Xiyuan and Gu, Shangding and Li, Ke and Yin, Feng and Theodoridis, Sergios and Zhang, Zhaoyu},
-  journal={IEEE Journal of Selected Topics in Quantum Electronics},
-  year={2026},
-  preview={llm4chip.png},
-  subtitle = {true},
-  paper={https://ieeexplore.ieee.org/abstract/document/11802856},
-  tldr={Building photonic inverse-design workflows takes deep domain expertise. LLM4Chip-R1 has an LLM write and debug the simulation code and configure the optimizer, and users built working pipelines in 80% of attempts without manual coding, reaching a PCSEL with a 10× higher Q-factor.},
-  open_question={The LLM turns a user's intent into simulation and optimization code that runs in most attempts, but code that runs is not necessarily physically correct. Deriving how to verify that a generated simulation setup is physically valid, and that the discovered PCSEL design holds up beyond the cases tested, remains open.},
-  abstract={Artificial intelligence (AI) has advanced semiconductor device design, but constructing simulation and optimization workflows still requires substantial domain expertise. We introduce LLM4Chip-R1, a large language model (LLM) framework for human-supervised construction of photonic inverse-design workflows. The LLM generates and debugs electromagnetic simulation code, configures reinforcement learning (RL) optimizers, and assists with workflow execution. Five users of varying experience built executable simulation–optimization pipelines in 32 of 40 attempts (80%) without manual coding. Applied to photonic-crystal surface-emitting lasers (PCSELs), the framework discovers a PCSEL candidate with a Q-factor of 37,000, 10× higher than the initial design, and normalized radiation loss nearly 18× lower. Substituting Bayesian optimization (BO) for RL improved the observed Q–wavelength tradeoff in repeated runs, demonstrating support for different optimizers. A fine-tuned vision–language model (VLM) showed preliminary prediction accuracy for wavelength, divergence angle, and beam quality on 40 unseen devices. These results demonstrate that LLMs can assist in constructing and operating photonic inverse-design workflows and motivate further evaluation of their physical validity, reproducibility, and generalizability.}
-}
-
 
 @inproceedings{suwandi2026breaking,
-  home={4},
+  home={5},
   title={Breaking the Curse of Dimensionality in Gaussian Process Training With Zeroth-Order Adaptive Perturbation},
   author={Suwandi, Richard Cornelius and Yin, Feng and Chang, Tsung-Hui},
   booktitle={51th IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
@@ -148,6 +117,57 @@
   tldr={Training a Gaussian process gets expensive as the number of hyperparameters grows. ZAP estimates the full gradient from two loss evaluations, independent of dimension, with about 20x lower error and 118x less optimization time.},
   open_question={Two simultaneous Bernoulli probes recover the full hyperparameter gradient from two loss evaluations, independent of how many kernel parameters there are, whereas finite differences would need two evaluations per parameter. ZAP shows that this two-point estimator is asymptotically unbiased and that the iterates reach a stationary point of the GP marginal likelihood, so deriving a finite-sample error bound for the estimator, and a convergence rate for the hyperparameters, remains open.},
   abstract={Hyperparameter optimization remains a core challenge in training Gaussian processes (GPs), primarily due to the high computational cost and numerical instabilities associated with gradient-based optimizers. These issues are exacerbated in high-dimensional spaces, where the optimization landscapes become increasingly complex and difficult to navigate efficiently. We propose zeroth-order adaptive perturbation (ZAP), a scalable gradient-free algorithm that leverages simultaneous perturbations sampled from a Bernoulli distribution to obtain accurate gradient estimates with only two function evaluations per iteration, regardless of the hyperparameter dimensionality. Our theoretical analysis establishes that the gradient estimator is asymptotically unbiased and that ZAP converges to a stationary point under standard assumptions. Empirically, ZAP outperforms state-of-the-art gradient-based and gradient-free baselines on real-world datasets, achieving an average of 20 times reduction in mean-squared-error and a 118 times speedup in optimization time.}
+}
+
+@article{li2026llm4chip,
+  home={6},
+  author_limit={6},
+  title={LLM4Chip-R1: LLM-Guided Construction of Inverse-Design Workflows for PCSEL Optimization},
+  author={Li, Renjie and Zhang, Ceyao and Mao, Sixuan and Suwandi, Richard Cornelius and Zhou, Xiyuan and Gu, Shangding and Li, Ke and Yin, Feng and Theodoridis, Sergios and Zhang, Zhaoyu},
+  journal={IEEE Journal of Selected Topics in Quantum Electronics},
+  year={2026},
+  preview={llm4chip.png},
+  subtitle = {true},
+  paper={https://ieeexplore.ieee.org/abstract/document/11802856},
+  tldr={Building photonic inverse-design workflows takes deep domain expertise. LLM4Chip-R1 has an LLM write and debug the simulation code and configure the optimizer, and users built working pipelines in 80% of attempts without manual coding, reaching a PCSEL with a 10× higher Q-factor.},
+  open_question={The LLM turns a user's intent into simulation and optimization code that runs in most attempts, but code that runs is not necessarily physically correct. Deriving how to verify that a generated simulation setup is physically valid, and that the discovered PCSEL design holds up beyond the cases tested, remains open.},
+  abstract={Artificial intelligence (AI) has advanced semiconductor device design, but constructing simulation and optimization workflows still requires substantial domain expertise. We introduce LLM4Chip-R1, a large language model (LLM) framework for human-supervised construction of photonic inverse-design workflows. The LLM generates and debugs electromagnetic simulation code, configures reinforcement learning (RL) optimizers, and assists with workflow execution. Five users of varying experience built executable simulation–optimization pipelines in 32 of 40 attempts (80%) without manual coding. Applied to photonic-crystal surface-emitting lasers (PCSELs), the framework discovers a PCSEL candidate with a Q-factor of 37,000, 10× higher than the initial design, and normalized radiation loss nearly 18× lower. Substituting Bayesian optimization (BO) for RL improved the observed Q–wavelength tradeoff in repeated runs, demonstrating support for different optimizers. A fine-tuned vision–language model (VLM) showed preliminary prediction accuracy for wavelength, divergence angle, and beam quality on 40 unseen devices. These results demonstrate that LLMs can assist in constructing and operating photonic inverse-design workflows and motivate further evaluation of their physical validity, reproducibility, and generalizability.}
+}
+
+@misc{suwandi2026universal,
+  home={7},
+  title={Approximate Universal Prediction under Interaction},
+  author={Suwandi, Richard Cornelius},
+  year={2026},
+  eprint={2610.33842},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  presentation={preprint},
+  selected={true},
+  publisher={arXiv},
+  preview={universal-prediction.gif},
+  website={https://arxiv.org/abs/2610.33842},
+  paper={https://arxiv.org/abs/2610.33842},
+  alphaxiv={https://www.alphaxiv.org/abs/2610.33842},
+  tldr={An agent that plans with an approximate universal predictor chooses where that predictor is tested, and can be drawn toward branches where the model is optimistic. Inside one fixed universal mixture, excess prediction error of order κη 2^K(μ) is sharp, and for bounded returns the value error is the probability of a poorly covered branch plus a square-root term in the training KL budget.},
+  abstract={Bayesian mixtures, and Solomonoff induction in particular, provide an idealized model of prediction learned by minimizing population log loss, and they underlie universal agents such as AIXI. An agent that plans with an approximation of such a predictor decides where that predictor is evaluated, and a planner can be drawn toward branches on which its model is optimistic. We study which approximation guarantees survive this feedback. For normalized finite-horizon causal mixtures, the transfer coefficient factors into a policy likelihood ratio and task evidence available before each prediction, so task rarity and action-branch rarity can compound. Within one fixed universal mixture, infinitely many computable environments admit excess prediction error of order κη 2^K(μ), where η is the training KL budget and κ measures policy coverage. This order is sharp, and for each target a computable predictor attains it at a suitable finite horizon, so computability alone does not remove the penalty. For bounded returns, value error is controlled by the probability of entering a poorly covered branch plus a square-root term in η. Both terms are necessary, and finite maximum coverage ratios are not required. Motivated by the mentor override of Golden Handcuffs, we derive margins for preserving deferral decisions and conditional KL budgets with an unavoidable inverse-history-probability penalty, and a counterexample separates agreement of deferral decisions from task-wise event avoidance. The guarantees apply to any predictor architecture that meets explicit population approximation and coverage conditions, which gives concrete targets for implementing idealized universal agents.}
+}
+
+
+@article{li2026mimomamba,
+  title={MIMOMamba: From Scalar Duality to Matrix-Valued Attention},
+  author={Li, Yanbo and Suwandi, Richard Cornelius and Yin, Feng and Sun, Yiyong and Huang, Wei and Pu, Wenqiang},
+  journal={43rd International Conference on Machine Learning (ICML)},
+  year={2026},
+  selected={true},
+  organization={ICML},
+  preview={mimomamba.png},
+  website={https://richardcsuwandi.github.io/papers/mimomamba/},
+  paper={https://openreview.net/forum?id=UmQ07sj13y},
+  alphaxiv={https://www.alphaxiv.org/abs/2607.mimomamba-matrix-valued-attention},
+  tldr={Mamba's state-space duality is limited to single-input systems, so dimensions cannot mix inside the state. MIMOMamba extends it to MIMO with a matrix polynomial, matching or beating Transformers at about one-third the parameters.},
+  open_question={A matrix polynomial restores the commutativity that scalar Mamba gets from an identity constraint, so channels can mix inside the state instead of staying decoupled. Deriving which cross-channel mixing patterns that algebra can express, and which still need attention, remains open.},
+  abstract={The state space duality (SSD) framework, central to modern state-space models (SSMs) such as Mamba, has established an efficient attention-like mechanism by leveraging the commutative property of linear recurrences. However, existing formulations are limited to single-input single-output (SISO) systems that enforce commutativity with a restrictive scalar-identity constraint, which prevents cross-dimensional interactions within the state dynamics. In this work, we generalize SSD to the MIMO setting by introducing a matrix polynomial parameterization. This approach not only provides a principled way to ensure commutativity for generalized duality but also induces a shared algebraic structure across state transitions, thereby significantly reducing parameter redundancy. Building on this foundation, we present MIMOMamba, a multi-head SSM architecture that captures rich cross-dimensional dynamics while retaining linear-time training. Empirical results on a sequence modeling benchmark show that MIMOMamba matches or exceeds the performance of standard Transformers with only approximately one-third the parameters of the baseline.}
 }
 
 @inproceedings{wang2021demystifying,
@@ -187,25 +207,6 @@
   abstract={Kernel design for Gaussian processes (GPs) along with the associated hyper-parameter optimization is a challenging problem. In this paper, we propose a novel grid spectral mixture (GSM) kernel design for GPs that can automatically fit multidimensional data with affordable model complexity and superior modeling capability. To alleviate the computational complexity due to the curse of dimensionality, we leverage a multicore computing environment to optimize the kernel hyper-parameters in a distributed manner. We further propose a doubly distributed learning algorithm based on the alternating direction method of multipliers (ADMM) which enables multiple agents to learn the kernel hyper-parameters collaboratively. The doubly distributed learning algorithm is shown to be effective in reducing the overall computational complexity while preserving data privacy during the learning process. Experiments on various one-dimensional and multidimensional data sets demonstrate that the proposed kernel design yields superior training and prediction performance compared to its competitors.}
 }
 
-@article{suwandi2025cake,
-  home={3},
-  title={Adaptive Kernel Design for Bayesian Optimization Is a Piece of CAKE with LLMs},
-  author={Richard Cornelius Suwandi and Feng Yin and Juntao Wang and Renjie Li and Tsung-Hui Chang and Sergios Theodoridis},
-  journal={39th Conference on Neural Information Processing Systems (NeurIPS)}, 
-  year={2025},
-  website={https://richardcsuwandi.github.io/papers/cake/},
-  paper={https://openreview.net/forum?id=BOEZYnC8nR},
-  alphaxiv={https://www.alphaxiv.org/abs/2509.17998},
-  thread={https://x.com/richardcsuwandi/status/1970856650048462946},
-  code={https://github.com/richardcsuwandi/cake},
-  poster={neurips2025_poster.pdf},
-  slides={neurips2025_slides.pdf},
-  preview={cake.png},
-  selected={true},
-  tldr={A poorly chosen GP kernel slows Bayesian optimization. CAKE uses an LLM to evolve kernels during the search, and BAKER picks which one to query next, improving hyperparameter optimization, controller tuning, and photonic chip design.},
-  open_question={CAKE adaptively rewrites the kernel during the search, so the surrogate itself changes as data arrive. Classical regret analysis assumes a fixed function class, so deriving bounds when the kernel evolves every round remains open.},
-  abstract={The efficiency of Bayesian optimization (BO) relies heavily on the choice of the Gaussian process (GP) kernel, which plays a central role in balancing exploration and exploitation under limited evaluation budgets. Traditional BO methods often rely on fixed or heuristic kernel selection strategies, which can result in slow convergence or suboptimal solutions when the chosen kernel is poorly suited to the underlying objective function. To address this limitation, we propose a freshly-baked Context-Aware Kernel Evolution (CAKE) to enhance BO with large language models (LLMs). Concretely, CAKE leverages LLMs as the crossover and mutation operators to adaptively generate and refine GP kernels based on the observed data throughout the optimization process. To maximize the power of CAKE, we further propose BIC-Acquisition Kernel Ranking (BAKER) to select the most effective kernel through balancing the model fit measured by the Bayesian information criterion (BIC) with the expected improvement at each iteration of BO. Extensive experiments demonstrate that our fresh CAKE-based BO method consistently outperforms established baselines across a range of real-world tasks, including hyperparameter optimization, controller tuning, and photonic chip design. Our code is publicly available at https://github.com/richardcsuwandi/cake.}
-}
 
 
 @article{suwandi2023gaussian,
