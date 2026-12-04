@@ -2,6 +2,14 @@
 # Used by: _pages/talks.md
 # thumbnail: a file in assets/img/talks/thumbs/, made with scripts/talk_thumbnail.sh
 
+- date: "December 3, 2026"
+  sort_date: 2026-12-03
+  id: automl-seminar-2026
+  title: "Automated Model Discovery via Open-Ended Program Evolution"
+  venue: '<a href="https://automl-seminars.github.io/" target="_blank" rel="noopener noreferrer">AutoML Seminar</a> (Virtual)'
+  slides: automl_seminar2026_slides.pdf
+  thumbnail: automl_seminar2026.jpg
+
 - date: "November 27, 2026"
   sort_date: 2026-11-27
   id: apac-devfest-2026
