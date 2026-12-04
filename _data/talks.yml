@@ -9,6 +9,7 @@
   venue: '<a href="https://automl-seminars.github.io/" target="_blank" rel="noopener noreferrer">AutoML Seminar</a> (Virtual)'
   slides: automl_seminar2026_slides.pdf
   thumbnail: automl_seminar2026.jpg
+  recording: https://youtu.be/RES-Oe_RsU0
 
 - date: "November 27, 2026"
   sort_date: 2026-11-27
