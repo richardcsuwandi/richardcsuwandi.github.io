@@ -162,7 +162,7 @@ score = <span class="mf">0.7</span> * correctness + <span class="mf">0.3</span> 
           <div class="content-block prose"><p>Here is the actual change, abridged to the two <code>compute</code> methods that decide the algorithm:</p></div>
           <div class="content-block code-compare">
             <div class="code-compare-panel before">
-              <span class="code-compare-label">Before · seed program</span>
+              <span class="code-compare-label">Before, seed program</span>
               <pre><code>    <span class="k">def</span> <span class="nf">compute</span>(self, values):
         values = np.asarray(values, dtype=np.float64)
         series = pd.Series(values)
@@ -178,7 +178,7 @@ score = <span class="mf">0.7</span> * correctness + <span class="mf">0.3</span> 
               <p class="code-compare-meta">pandas' own C-based skiplist, <em>O(n log w)</em>. Correct by construction, but general-purpose.</p>
             </div>
             <div class="code-compare-panel after">
-              <span class="code-compare-label">After · evolved program</span>
+              <span class="code-compare-label">After, evolved program</span>
               <pre><code><span class="nd">@njit</span>(nopython=<span class="nb">True</span>, nogil=<span class="nb">True</span>)
 <span class="k">def</span> <span class="nf">_numba_rolling_rank</span>(values, window_size, method_code, ascending, pct, min_periods):
     n = len(values)
