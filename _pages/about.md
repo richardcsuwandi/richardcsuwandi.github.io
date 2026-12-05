@@ -10,6 +10,10 @@ profile:
   image_circular: false # crops the image to make it circular
   more_info:
 
+# Quiet left-rule note under the intro bio, before Background (Markdown).
+job_market: >-
+  I'm on the job market for full-time Research Scientist / Research Engineer roles in industry. Feel free to [email me](mailto:rcsuwandi@gmail.com) or [view my CV](/assets/pdf/CV_Richard_Cornelius_Suwandi.pdf).
+
 # "Background" list under the intro, newest first. `what` may contain HTML links. Logos live in assets/img/logos.
 background:
   - org: AIXI Labs
