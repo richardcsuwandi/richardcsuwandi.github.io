@@ -214,6 +214,18 @@
   line-height: 1.65;
 }
 
+// Quiet note under the bio. A thin left rule only, in the same type as the intro.
+.job-market {
+  margin: 1.35rem 0 0;
+  padding: 0.15rem 0 0.15rem 1.05rem;
+  border-left: 2px solid var(--global-text-color);
+  background: transparent;
+  color: var(--global-text-color);
+  font-size: 1.1rem;
+  font-weight: $font-weight-medium;
+  line-height: 1.6;
+}
+
 .profile-subhead {
   margin: 1.8rem 0 0.6rem;
   color: var(--global-text-color-light);
@@ -285,6 +297,7 @@
 
 // Body links use the site's blue content-link look (defined in _custom.scss).
 .profile-lead,
+.job-market,
 .background-what,
 .profile-closing,
 .news-highlight-body,
@@ -585,7 +598,8 @@ a.background-org:hover {
     font-size: 1.4rem;
   }
 
-  .profile-lead p {
+  .profile-lead p,
+  .job-market {
     font-size: 1.02rem;
   }
 

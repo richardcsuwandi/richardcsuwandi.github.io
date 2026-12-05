@@ -116,6 +116,10 @@
           <div class="clearfix">
             <div class="profile-lead">{{ content }}</div>
 
+            {% if page.job_market %}
+              <p class="job-market">{{ page.job_market | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+            {% endif %}
+
             {% if page.background %}
               <div class="background-section">
                 <div class="home-head"><h2>Background</h2></div>

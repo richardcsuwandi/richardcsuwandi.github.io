@@ -866,7 +866,8 @@ html[data-theme-setting="dark"],
   }
 
   // The photo column stacks above the bio. Pull Community out of that column
-  // so it follows Background instead of preceding it.
+  // so it follows Background instead of preceding it. The job-market note
+  // stays under the bio, ahead of Background.
   .post article {
     display: flex;
     flex-direction: column;
@@ -889,7 +890,7 @@ html[data-theme-setting="dark"],
     margin-top: 1.75rem;
   }
 
-  .clearfix > :not(.profile-lead):not(.background-section),
+  .clearfix > :not(.profile-lead):not(.job-market):not(.background-section),
   .post article > :not(.profile):not(.clearfix) {
     order: 2;
   }
