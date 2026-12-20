@@ -86,8 +86,25 @@
 }
 
 
-@inproceedings{suwandi2027akd,
+@inproceedings{suwandi2026spct,
   home={4},
+  title={Agentic Kernel Discovery for Automated Wireless Traffic Forecasting},
+  author={Suwandi, Richard Cornelius and Wang, Ao and Yin, Feng},
+  booktitle={IEEE International Conference on Signal Processing and Communication Technology (SPCT)},
+  year={2026},
+  organization={IEEE},
+  presentation={oral},
+  award={BEST PAPER},
+  selected={true},
+  preview={spct.png},
+  slides={spct2026_slides.pdf},
+  tldr={An agentic kernel discovery framework discovers novel, interpretable Gaussian process kernels for wireless traffic forecasting. The search keeps a compact model of daily recurrence and recent change, and the fitted kernel forecasts without further agent calls.},
+  open_question={The evaluation covers one network over seven days, and the matched searches stay inside a bounded kernel family. Evaluating the frozen pipeline on later weeks and other networks remains open.},
+  abstract={Accurate short-term traffic forecasts help wireless networks allocate capacity and save energy. We use Kernel Autoresearch (Kernaut) to automate the design of Gaussian process (GP) kernels for uplink traffic. A large language model (LLM) coding agent proposes kernel programs and uses forecast errors from a fixed evaluation procedure to guide the search. We evaluate 30 cells and 273 grids from one network over seven days. The selected D2M kernel combines a daily periodic term with two Matérn components. On the test day, D2M lowers five-minute mean absolute error (MAE) by 8.8% on cells and 12.7% on grids relative to their daily GP baselines. It also lowers grid hourly-total MAE by 20.2%. Matched comparisons against random search use equal candidate budgets and shared initialization across ten kernel forms. The LLM lowers mean test MAE by 1.22% on cells and 1.52% on grids, winning ten and seven pairs. The cell improvement is statistically significant after accounting for the cell and grid comparisons (p=0.0039). Calibration on a separate data block moves grid coverage from 81.92% to 79.26% at the nominal 80% level. It also reduces mean width by 9.56% and interval score by 1.31%. These results support a compact, interpretable forecasting model and a measurable benefit from adaptive cell kernel search. Forecasting requires no further LLM calls.}
+}
+
+@inproceedings{suwandi2027akd,
+  home={6},
   title={Agentic Kernel Discovery for High-Dimensional Structured Inputs},
   author={Suwandi, Richard Cornelius and Yin, Feng},
   booktitle={6th Annual AAAI Workshop on AI to Accelerate Science and Engineering (AI2ASE)},

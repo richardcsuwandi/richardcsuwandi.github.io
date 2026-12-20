@@ -5,6 +5,11 @@
 #
 # To add a new award, add an entry with year, title, and description fields
 
+- year: "2026"
+  title: "Best Paper Award, IEEE International Conference on Signal Processing and Communication Technology (SPCT)"
+  description: "Awarded for Agentic Kernel Discovery for Automated Wireless Traffic Forecasting at SPCT 2026 in Shenzhen."
+  logo: "/assets/img/venues/ieee.png"
+
 - year: "2025"
   title: "2nd Prize Award, Doctoral Research and AI Conference, CUHK-Shenzhen"
   description: "Awarded for research presented at the Doctoral Research and AI Conference at CUHK-Shenzhen."

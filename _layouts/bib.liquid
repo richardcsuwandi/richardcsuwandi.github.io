@@ -68,6 +68,9 @@
         {% endif %}
       </div>
       <div class="publication-venue paper-card-venue">
+        {% if entry.award %}
+          <span class="presentation-badge presentation-badge-award">{{ entry.award }}</span>
+        {% endif %}
         {% if presentation_kind == 'oral' %}
           <span class="presentation-badge presentation-badge-oral">ORAL</span>
         {% elsif presentation_kind == 'preprint' %}

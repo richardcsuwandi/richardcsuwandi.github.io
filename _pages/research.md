@@ -155,12 +155,15 @@ A search can only use an assumption that it is able to propose. My most develope
 
 [Agentic Kernel Discovery](#suwandi2027akd) is a method for high-dimensional structured inputs. A coding agent writes representation programs, and construction contracts keep the resulting kernels valid. We applied it to molecules, DNA sequences, and proteins. The selected kernels improve geometric mean predictive density by about 9% on DNA, 6% to 12% on molecules, and 4% on drug--target affinities over the best hand-designed reference, and they also outperform references with pretrained embeddings on average.
 
+The same search also fits a forecasting kernel. [Agentic Kernel Discovery for wireless traffic](#suwandi2026spct) uses Kernaut to choose a Gaussian process kernel for uplink traffic. The selected D2M kernel combines a daily periodic term with two Matérn components. On the test day it lowers five-minute mean absolute error by 8.8% on cells and 12.7% on grids relative to a daily periodic baseline. The paper received the Best Paper Award at SPCT 2026.
+
 The same idea applies when an agent proposes a whole workflow instead of a kernel. [LLM4Chip-R1](#li2026llm4chip) has a language model write and debug electromagnetic simulation code and configure the optimizer, so users without photonics expertise can build inverse-design pipelines for photonic-crystal surface-emitting lasers.
 
 <div class="publications research-pubs">
 {% bibliography --group_by none --query @*[key=suwandi2025cake]* %}
 {% bibliography --group_by none --query @*[key=suwandi2026kernaut]* %}
 {% bibliography --group_by none --query @*[key=suwandi2027akd]* %}
+{% bibliography --group_by none --query @*[key=suwandi2026spct]* %}
 {% bibliography --group_by none --query @*[key=li2026llm4chip]* %}
 </div>
 

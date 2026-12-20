@@ -2,6 +2,16 @@
 # Used by: _pages/talks.md
 # thumbnail: a file in assets/img/talks/thumbs/, made with scripts/talk_thumbnail.sh
 
+- date: "December 20, 2026"
+  sort_date: 2026-12-20
+  id: spct-2026
+  title: "Agentic Kernel Discovery for Automated Wireless Traffic Forecasting"
+  venue: '<a href="https://www.icspct.com/" target="_blank" rel="noopener noreferrer">IEEE International Conference on Signal Processing and Communication Technology (SPCT)</a>, Shenzhen, China'
+  slides: spct2026_slides.pdf
+  thumbnail: spct2026.jpg
+  presentation: oral
+  award: "BEST PAPER"
+
 - date: "December 3, 2026"
   sort_date: 2026-12-03
   id: automl-seminar-2026
