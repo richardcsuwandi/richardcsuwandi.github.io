@@ -34,9 +34,9 @@ background:
     role: Research Scientist Intern
     when: 2025
     what: <a href="/projects/openevolve/">Evolutionary coding agents</a> for algorithm discovery and <a href="/projects/kai/">codebase optimization</a>
-  - org: Huawei
+  - org: Huawei Noah's Ark Lab
     logo: huawei.png
-    url: https://www.huawei.com/en
+    url: https://www.noahlab.com.hk/en
     role: Research Engineer Intern
     when: 2025
     what: <a href="/papers/zap/">Scalable black-box optimization</a> for 5G systems
