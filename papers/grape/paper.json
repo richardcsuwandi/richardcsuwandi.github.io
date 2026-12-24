@@ -2,7 +2,7 @@
   "title": "GRAPE: Gradient Refinement and Progress-Aware Exploitation for Query-Efficient High-Dimensional Bayesian Optimization",
   "description": "GRAPE first sharpens the local gradient posterior of a Gaussian process, then moves in the direction with the largest expected decrease, giving a 5.4x speedup on adversarial attacks and 3.8 log-units better regret on LLM prompt optimization.",
   "canonical_url": "https://richardcsuwandi.github.io/papers/grape/",
-  "venue": "AAAI 2027",
+  "venue": "AAAI 2027 (Oral)",
   "badges": [
     {
       "kind": "paper",
