@@ -21,7 +21,7 @@ background:
     url: https://www.aixi.uk/
     role: Research Fellow
     when: 2026
-    what: Theory and science of <a href="https://uaiasi.com/">universal algorithmic intelligence</a> (UAI), including the capabilities and safety risks of artificial superintelligence (ASI)
+    what: 'Theory and science of <a href="https://uaiasi.com/">universal algorithmic intelligence</a> (UAI), focusing on in-context learning and out-of-distribution generalization in Transformers. Supervisors: Cole Wyeth, Aram Ebtekar, Marcus Hutter, Michael K. Cohen'
   - org: ByteDance (Douyin)
     logo: bytedance.png
     url: https://www.bytedance.com/en/

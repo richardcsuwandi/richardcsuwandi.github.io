@@ -123,6 +123,13 @@ nav_order: 2
     color: var(--global-text-color-light, #888);
 }
 
+.work-supervisors {
+    margin: 0.85rem 0 0 0;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: var(--global-text-color, #333);
+}
+
 .work-highlights {
     margin: 1rem 0 0 0;
     padding-left: 1.2rem;
@@ -211,6 +218,11 @@ nav_order: 2
       <div class="work-location">{{ job.location }}</div>
     </div>
   </div>
+
+{% if job.supervisors %}
+
+  <p class="work-supervisors">Supervisors: {{ job.supervisors }}</p>
+  {% endif %}
 
 {% if job.highlights.size > 0 %}
 

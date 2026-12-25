@@ -7,10 +7,11 @@
   location: "United States (Hybrid)"
   dates: Dec 2026 – Present
   logo: /assets/img/logos/aixi.png
+  supervisors: "Cole Wyeth, Aram Ebtekar, Marcus Hutter, Michael K. Cohen"
   highlights:
-    - Conducting research on the theory and science of universal algorithmic intelligence (UAI)
-    - Analyzing the capabilities of artificial superintelligence (ASI) and developing methods to mitigate the associated safety risks
-    - Contributing to foundational AI safety research and translating theoretical concepts into practical frameworks for real-world agents
+    - Conducting research on the theory and science of <a href="https://uaiasi.com/">universal algorithmic intelligence (UAI)</a>, focusing on in-context learning (ICL) and out-of-distribution (OoD) generalization in Transformers.
+    - Analyzing artificial superintelligence (ASI) capabilities and alignment risks by studying how architectural inductive bias and pretraining shape emergent agent behavior.
+    - Translating foundational AI safety theory, including <a href="https://arxiv.org/abs/2604.13609">Golden Handcuffs</a> for safe and mentor-guided exploration, into practical safety frameworks for real-world AI agents.
 
 - company: "ByteDance (Douyin), Creation & Music Recommendation Team"
   role: Research Intern
